@@ -46,8 +46,6 @@ function getServerSnapshot(): ThemeMode {
 
 function subscribe(onChange: () => void) {
   if (typeof window === "undefined") return () => {};
-  // Ensure DOM attribute matches resolved theme on mount
-  applyDocumentTheme(resolveBrowserTheme());
 
   const onStorage = (event: StorageEvent) => {
     if (event.key === THEME_STORAGE_KEY || event.key === null) {
@@ -79,6 +77,9 @@ function subscribe(onChange: () => void) {
   window.addEventListener("storage", onStorage);
   window.addEventListener(THEME_CHANGE_EVENT, onChange);
   media?.addEventListener?.("change", onMediaChange);
+
+  // Recover changes made after the initial page script ran but before hydration.
+  applyDocumentTheme(resolveStoredOrSystemTheme());
 
   return () => {
     window.removeEventListener("storage", onStorage);

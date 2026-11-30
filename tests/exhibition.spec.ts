@@ -234,6 +234,39 @@ test("dark mode toggle switches theme, syncs across tabs, and persists across re
   await expect(page.locator("html")).toHaveAttribute("data-theme", initialTheme ?? "light");
 });
 
+test("theme catches up when another tab changes it before hydration", async ({ page, context }) => {
+  await page.evaluate(() => localStorage.setItem("sparkhub:theme", "light"));
+  const secondTab = await context.newPage();
+  let resumeScripts!: () => void;
+  const scriptsPaused = new Promise<void>((resolve) => {
+    resumeScripts = resolve;
+  });
+  await secondTab.route("**/_next/static/**", async (route) => {
+    if (route.request().resourceType() === "script") await scriptsPaused;
+    await route.continue();
+  });
+
+  try {
+    await secondTab.goto("/", { waitUntil: "commit" });
+    await expect(secondTab.locator("html")).toHaveAttribute("data-theme", "light");
+    const storageChange = await secondTab.evaluateHandle(() => ({
+      received: new Promise<void>((resolve) => {
+        window.addEventListener("storage", (event) => {
+          if (event.key === "sparkhub:theme" && event.newValue === "dark") resolve();
+        });
+      }),
+    }));
+    await page.evaluate(() => localStorage.setItem("sparkhub:theme", "dark"));
+    await storageChange.evaluate(({ received }) => received);
+  } finally {
+    resumeScripts();
+  }
+
+  await expect(secondTab.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(secondTab.getByRole("button", { name: "切换深色或浅色模式" }))
+    .toHaveAttribute("title", "切换为浅色纸本模式");
+});
+
 test("invalid cat and source URL query params fall back to all without emptying sections", async ({ page }) => {
   await page.goto("/?cat=nonexistent_category&source=nonexistent_source");
   await expect(page.locator("#featured h3")).toHaveCount(6);
