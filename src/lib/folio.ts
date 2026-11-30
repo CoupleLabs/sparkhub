@@ -20,7 +20,7 @@ export interface FolioItem {
 }
 
 export const DEFAULT_SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://naijoug.github.io/sparkhub/";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://couplelabs.github.io/sparkhub/";
 
 export function getFolioItems(likedIds: readonly string[]): FolioItem[] {
   if (likedIds.length === 0) return [];
