@@ -3,7 +3,7 @@ import type { HackathonEdition } from "./hackathons";
 import type { HackathonProductDetail } from "./hackathon-details";
 
 /**
- * Normalized base site URL without trailing slash (e.g. "https://naijoug.github.io/sparkhub").
+ * Base site URL without a trailing slash.
  */
 export const SITE_URL = DEFAULT_SITE_URL.replace(/\/+$/, "");
 

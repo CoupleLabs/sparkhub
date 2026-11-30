@@ -68,7 +68,7 @@ SparkHub 是一座专注于数字界面美学、先锋创客实验与生成式�
   - `#141312` 黑曜石暗房 (Obsidian Darkroom)
 - **字体与版式**: 现代社论 Serif (`Instrument Serif` / `Playfair Display` / `Songti SC`) + 无衬线 (`Inter` / `PingFang SC`) + 馆藏等宽编号 (`JetBrains Mono`)
 - **语言**: TypeScript (全链路类型安全)
-- **自动化部署**: GitHub Actions (`.github/workflows/deploy.yml`) 推送 `main` 分支后自动构建并发布至 GitHub Pages ([https://naijoug.github.io/sparkhub/](https://naijoug.github.io/sparkhub/))
+- **自动化部署**: 推送 `main` 分支后，GitHub Actions (`.github/workflows/deploy.yml`) 读取 GitHub Pages 的站点地址和路径，构建并发布至 [https://couplelabs.github.io/sparkhub/](https://couplelabs.github.io/sparkhub/)。
 
 ---
 
