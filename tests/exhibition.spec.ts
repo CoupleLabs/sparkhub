@@ -392,6 +392,7 @@ for (const width of [1280, 390]) {
 for (const width of [1280, 390]) {
   test(`edition filters and project detail preserve the return state at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("VexoHacks");
     await page.locator("#hackathons").getByRole("link", { name: /VexoHacks/ }).click();
     await expect(page.getByRole("status")).toContainText("显示 6");
     await page.getByLabel("标签", {exact:true}).selectOption("隐私设计");
@@ -415,6 +416,7 @@ for (const width of [1280, 390]) {
 for (const width of [1280, 390]) {
   test(`Gemma selection shows track awards, media links and returns at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("Google Gemma");
     await page.locator("#hackathons").getByRole("link", { name: /Google Gemma 硬件黑客松/ }).click();
     await expect(page.getByRole("link", { name: /29 个公开 LiteRT 项目/ })).toBeVisible();
     await expect(page.getByRole("status")).toContainText("显示 6");
@@ -472,9 +474,9 @@ for (const width of [1280, 390]) {
   test(`current-year homepage keeps 2024 Gemini competition in a separate archive at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const wing = page.locator("#hackathons");
-    await expect(wing.getByRole("heading", { name: "今年的黑客松与设计大赛" })).toBeVisible();
+    await expect(wing.getByRole("heading", { name: /^(今年的|最近收录的)黑客松与设计大赛$/ })).toBeVisible();
     await expect(wing.getByRole("link", { name: /Gemini API 全球开发者大赛/ })).toHaveCount(0);
-    await expect(wing.getByRole("link", { name: /Build Your Own AI Companion/ })).toBeVisible();
+    await expect(wing.locator("li a").first()).toBeVisible();
     await wing.getByRole("link", { name: /往届赛事归档/ }).click();
     await expect(page.getByRole("heading", { name: "2024 年" })).toBeVisible();
     await page.getByRole("link", { name: /Gemini API 全球开发者大赛/ }).click();
@@ -601,6 +603,7 @@ for (const width of [1280, 390]) {
     await bookmark.click();
     await expect(bookmark).toHaveAttribute("aria-pressed", "true");
     await page.reload();
+    await expect(search).toHaveValue("人工复核");
     await expect(bookmark).toHaveAttribute("aria-pressed", "true");
     await search.fill("版本对照");
     const image = curations.locator("article").filter({ has: page.getByRole("heading", { name: /^Layerive/ }) });
@@ -615,3 +618,63 @@ for (const width of [1280, 390]) {
     }
   });
 }
+
+for (const width of [1280, 390]) {
+  test(`search and save indexed projects across editions at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const query = page.getByRole("textbox", { name: "全馆检索", exact: true });
+    const wing = page.locator("#hackathons");
+    await query.fill("多物体识别");
+    await expect(wing.getByRole("link", { name: /^Capy Kondo/ })).toBeVisible();
+    await wing.getByRole("link", { name: /^OtaghDB/ }).click();
+    const bookmark = page.getByRole("button", { name: "收藏 OtaghDB", exact: true });
+    await bookmark.click();
+    await expect(bookmark).toHaveAttribute("aria-pressed", "true");
+    await page.reload();
+    await expect(bookmark).toHaveAttribute("aria-pressed", "true");
+    await page.getByTitle("打开我的策展画夹").click();
+    const dialog = page.getByRole("dialog");
+    const path = "/hackathons/huskyhack-toronto-2026/projects/otaghdb";
+    await expect(dialog.getByRole("link", { name: /作品详情/ })).toHaveAttribute("href", new RegExp(path + "$"));
+    const pending = page.waitForEvent("download");
+    await dialog.getByRole("button", { name: /导出策展笔记/ }).click();
+    const download = await pending;
+    const note = await readFile((await download.path())!, "utf8");
+    expect(note).toContain(path);
+    expect(note).toContain("https://github.com/A-Shalchian/otaghdb/");
+    await dialog.getByRole("link", { name: /作品详情/ }).click();
+    await expect(dialog).toHaveCount(0);
+    await page.goto("/");
+    await page.getByRole("button", { name: /只看已收藏/ }).click();
+    await expect(wing.getByRole("link", { name: /^OtaghDB/ })).toBeVisible();
+    await expect(wing.getByRole("link", { name: /^Capy Kondo/ })).toHaveCount(0);
+    await wing.getByRole("button", { name: "收藏 OtaghDB", exact: true }).click();
+    await expect(wing.getByRole("link", { name: /^OtaghDB/ })).toHaveCount(0);
+  });
+}
+
+test("a failed project search can be retried with the current query", async ({ page }) => {
+  await page.route("**/project-index.json", route => route.abort(), { times: 1 });
+  const search = page.getByRole("textbox", { name: "全馆检索", exact: true });
+  await search.fill("otagh");
+  await page.getByRole("button", { name: "作品索引加载失败，重试" }).click();
+  await expect(page.locator("#hackathons").getByRole("link", { name: /^OtaghDB/ })).toBeVisible();
+  await expect(page.locator("main [role=status]")).toContainText("黑客松 [1]");
+});
+
+test("the folio keeps existing bookmarks visible and exports only a complete list", async ({ page }) => {
+  await page.evaluate(key => {
+    localStorage.setItem(key, JSON.stringify(["1", "/hackathons/huskyhack-toronto-2026/projects/otaghdb"]));
+  }, storageKey);
+  await page.reload();
+  await page.route("**/project-index.json", route => route.abort(), { times: 1 });
+  await page.getByTitle("打开我的策展画夹").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: featuredTitle })).toBeVisible();
+  const retry = dialog.getByRole("button", { name: /作品索引加载失败/ });
+  await expect(retry).toBeVisible();
+  await expect(dialog.getByRole("button", { name: /导出策展笔记/ })).toHaveCount(0);
+  await retry.click();
+  await expect(dialog.getByRole("heading", { name: "OtaghDB" })).toBeVisible();
+  await expect(dialog.getByRole("button", { name: /导出策展笔记/ })).toBeVisible();
+});

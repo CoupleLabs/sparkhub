@@ -1,3 +1,4 @@
+import type { SearchableProject } from "./project-index";
 import {
   aiContestCards,
   dailyCurations,
@@ -16,13 +17,14 @@ export interface FolioItem {
   summary: string;
   tags: string[];
   href?: string;
+  detailPath?: string;
   accent: "accent" | "purple" | "green" | "yellow";
 }
 
 export const DEFAULT_SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://couplelabs.github.io/sparkhub/";
 
-export function getFolioItems(likedIds: readonly string[]): FolioItem[] {
+export function getFolioItems(likedIds: readonly string[], projects: readonly SearchableProject[] = []): FolioItem[] {
   if (likedIds.length === 0) return [];
   const likedSet = new Set(likedIds);
   const list: FolioItem[] = [];
@@ -78,6 +80,16 @@ export function getFolioItems(likedIds: readonly string[]): FolioItem[] {
     }
   });
 
+  for (const project of projects) {
+    if (likedSet.has(project.path)) {
+      list.push({
+        id: project.path, type: "hackathon", typeLabel: "赛事作品", catalogNo: "PROJECT",
+        title: project.name, authorOrHost: project.editionName, summary: project.summary,
+        href: project.sourceUrl, tags: project.tags, detailPath: project.path, accent: "accent",
+      });
+    }
+  }
+
   aiContestCards.forEach((a) => {
     if (likedSet.has(a.id)) {
       list.push({
@@ -132,6 +144,7 @@ export function buildFolioMarkdown(
     if (item.tags.length > 0) {
       md += `- **标签**：${item.tags.map((t) => `#${t}`).join(" ")}\n`;
     }
+    if (item.detailPath) md += `- **作品详情**：${siteUrl.replace(/\/+$/, "")}${item.detailPath}\n`;
     if (item.href) {
       md += `- **直达链接**：${item.href}\n`;
     }

@@ -1,3 +1,4 @@
+import ProductBookmarkButton, { DetailFolioButton } from "@/components/ProductBookmarkButton";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,11 +31,12 @@ export default async function ProjectDetail({ params }: Props) {
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   return <main className="mx-auto min-h-screen max-w-[880px] space-y-8 px-5 py-8 text-dark sm:px-12 sm:py-12">
     <nav aria-label="项目导航" className="flex items-center justify-between text-sm">
-      <EditionReturnLink editionId={id} /><ThemeToggleButton />
+      <EditionReturnLink editionId={id} /><div className="flex items-center gap-2"><DetailFolioButton /><ThemeToggleButton /></div>
     </nav>
     <header className="space-y-3 border-b border-border pb-6">
       <p className="text-sm text-secondary">{edition.name} · {edition.kind === "design-award" ? "设计赛事作品" : "参赛原型"}</p>
       <h1 className="font-editorial text-4xl font-bold">{project.name}</h1>
+      <ProductBookmarkButton productId={projectPath(id, slug)} productTitle={project.name} />
       {project.award && <p className="text-sm font-semibold text-accent">{project.award.label}</p>}
       <ul aria-label="项目标签" className="flex flex-wrap gap-2">
         {project.tags.map(tag => <li key={tag}><Link href={`/hackathons/${id}?tag=${encodeURIComponent(tag)}`} className="inline-block rounded-full border border-border px-2 py-1 text-xs">#{tag}</Link></li>)}

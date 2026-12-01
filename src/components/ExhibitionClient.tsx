@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -22,7 +22,7 @@ import { ViewDensityMode, WingId } from "@/lib/filters";
 import { useCuratorialFolio } from "@/lib/useCuratorialFolio";
 import { useExhibitionFilters } from "@/lib/useExhibitionFilters";
 
-import type { ProjectEditionSummary } from "@/lib/project-index";
+import { homeCompetitionEditions, type ProjectEditionSummary } from "@/lib/project-index";
 
 const CuratorialFolioModal = dynamic(
   () => import("@/components/CuratorialFolioModal")
@@ -42,6 +42,7 @@ export default function ExhibitionClient({
   indexedEditions: ProjectEditionSummary[];
   competitionYear: number;
 }) {
+  const editions = useMemo(() => homeCompetitionEditions(indexedEditions, competitionYear), [indexedEditions, competitionYear]);
   const [folioOpen, setFolioOpen] = useState(false);
   const [inspectingDossier, setInspectingDossier] =
     useState<DossierInspectItem | null>(null);
@@ -68,10 +69,13 @@ export default function ExhibitionClient({
     setViewMode,
     favoritesOnly,
     setFavoritesOnly,
+    directory,
+    matchingEditions,
+    matchingProjects,
     searchStats,
     handleToggleTag,
     handleHeaderNavigate,
-  } = useExhibitionFilters(likedIds, indexedEditions);
+  } = useExhibitionFilters(likedIds, editions);
 
   return (
     <>
@@ -90,7 +94,7 @@ export default function ExhibitionClient({
 
         <QuickViewToolbar
           activeWing={activeWing}
-          editionCount={indexedEditions.length}
+          editionCount={editions.featured.length}
           onSelectWing={setActiveWing}
           favoritesOnly={favoritesOnly}
           onToggleFavoritesOnly={() => setFavoritesOnly((prev) => !prev)}
@@ -103,6 +107,7 @@ export default function ExhibitionClient({
           <SearchTelemetryBar
             searchQuery={deferredSearchQuery}
             stats={searchStats}
+            projectsPending={!directory.projects}
             onNavigateSection={handleHeaderNavigate}
             onResetSearch={() => setSearchQuery("")}
           />
@@ -149,7 +154,9 @@ export default function ExhibitionClient({
         )}
 
         {(activeWing === "all" || activeWing === "hackathons") && (
-          <HackathonSection indexedEditions={indexedEditions} year={competitionYear}
+          <HackathonSection
+            projects={matchingProjects} directory={directory} editions={matchingEditions}
+            recent={editions.showingRecent} year={competitionYear}
             searchQuery={deferredSearchQuery} favoritesOnly={favoritesOnly}
           />
         )}

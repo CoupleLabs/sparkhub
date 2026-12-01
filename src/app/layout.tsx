@@ -1,3 +1,5 @@
+import ProjectBookmarkProvider from "@/components/ProjectBookmarkProvider";
+import { searchableProjects } from "@/lib/project-catalog";
 import type { Metadata } from "next";
 import {
   buildCanonicalUrl,
@@ -77,7 +79,9 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col text-dark">{children}</body>
+      <body className="min-h-full flex flex-col text-dark">
+        <ProjectBookmarkProvider ids={searchableProjects.map(project => project.path)}>{children}</ProjectBookmarkProvider>
+      </body>
     </html>
   );
 }

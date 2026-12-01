@@ -1,4 +1,5 @@
-import { projectEditions } from "@/lib/project-catalog";
+import { homeCompetitionEditions } from "@/lib/project-index";
+import { projectEditions, projectEditionSummaries } from "@/lib/project-catalog";
 import { editionFilterQuery, filterProjectSummaries, relatedProjects, splitCompetitionEditions } from "@/lib/project-index";
 import { test, expect } from "@playwright/test";
 import {
@@ -332,6 +333,16 @@ test("homepage separates current year from archive, sorts by the latest source d
   expect(splitCompetitionEditions(original, 2026).archived.map(entry => entry.id)).toEqual(["old"]);
   expect(splitCompetitionEditions(original, 2027).archived[0].id).toBe("latest");
   expect(original[0].id).toBe("old");
+});
+
+test("an empty competition year shows the latest three archived editions", () => {
+  const latestYear = Math.max(...projectEditions.map(e => Number((e.endDate ?? e.date).slice(0, 4))));
+  const archived = splitCompetitionEditions(projectEditionSummaries, latestYear + 1).archived;
+  const fallback = homeCompetitionEditions(projectEditionSummaries, latestYear + 1);
+  expect(fallback.showingRecent).toBe(true);
+  expect(fallback.featured).toEqual(archived.slice(0, 3));
+  expect(fallback.searchable).toEqual(archived);
+  expect(homeCompetitionEditions([], latestYear).featured).toEqual([]);
 });
 
 test("Figma Make-a-thon separates category awards and links musical gesture experiments", () => {
