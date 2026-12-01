@@ -9,12 +9,12 @@ import {
   useState,
 } from "react";
 import { CurationCategory } from "./data";
+import { matchEditionTitle, type ProjectEditionSummary } from "./project-index";
 import { PlatformCategory } from "./hackathons";
 import {
   filterAIContestCards,
   filterDailyCurations,
   filterFeaturedCards,
-  filterHackathonProducts,
   filterSources,
   parseFilterSearchParams,
   serializeFilterSearchParams,
@@ -32,7 +32,7 @@ export interface SearchTelemetryStats {
   sourceCount: number;
 }
 
-export function useExhibitionFilters(likedIds: string[]) {
+export function useExhibitionFilters(likedIds: string[], editions: ProjectEditionSummary[]) {
   const [activeCategory, setActiveCategory] = useState("all");
   const [dailyCategory, setDailyCategory] = useState<CurationCategory>("all");
   const [hackathonPlatform, setHackathonPlatform] =
@@ -120,12 +120,7 @@ export function useExhibitionFilters(likedIds: string[]) {
       likedIds
     ).length;
 
-    const hackathonCount = filterHackathonProducts(
-      normalizedQuery,
-      hackathonPlatform,
-      favoritesOnly,
-      likedIds
-    ).length;
+    const hackathonCount = favoritesOnly ? 0 : matchEditionTitle(editions, normalizedQuery).length;
 
     const aiCount = filterAIContestCards(
       normalizedQuery,
@@ -152,7 +147,7 @@ export function useExhibitionFilters(likedIds: string[]) {
     normalizedQuery,
     activeCategory,
     dailyCategory,
-    hackathonPlatform,
+    editions,
     sourceSection,
     favoritesOnly,
     likedIds,

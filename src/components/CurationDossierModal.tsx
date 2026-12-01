@@ -127,6 +127,13 @@ export default function CurationDossierModal({
             >
               {item.title}
             </h3>
+            {item.eventDate && item.eventSource && (
+              <p className="text-xs font-mono-meta text-secondary">
+                举办日 <time dateTime={item.eventDate}>{item.eventDate}</time>
+                {" · "}
+                <a className="relative underline underline-offset-2" href={item.eventSource} target="_blank" rel="noopener noreferrer">活动官方说明 ↗</a>
+              </p>
+            )}
           </div>
 
           {/* Curator Note Pullquote */}

@@ -1,3 +1,4 @@
+import { november30Curations } from "../content/curations/2026-11-30";
 import { CURATORIAL_GRADIENTS, CuratorialGradient } from "./palettes";
 
 export type AccentTone = "accent" | "purple" | "green" | "yellow";
@@ -9,7 +10,7 @@ export interface DesignCard {
   subtitle: string;
   author: string;
   categoryId: string;
-  year: string;
+  year?: string;
   medium: string;
   image: CuratorialGradient;
   artMotif: "bauhaus" | "kinetic" | "topography" | "prism" | "orbital" | "editorial" | "matrix";
@@ -36,21 +37,25 @@ export interface AIContestCard {
 
 export type CurationCategory = "all" | "product" | "event" | "website";
 
-export interface DailyCurationItem {
+interface CurationFields {
   id: string;
   issueNo: string;
-  category: Exclude<CurationCategory, "all">;
   categoryLabel: string;
   title: string;
   creatorOrHost: string;
   summary: string;
   curatorNote: string;
-  dateAdded: string;
   tags: string[];
   accent: AccentTone;
   href: string;
   sourceName: string;
 }
+
+export type DailyCurationItem = CurationFields & (
+  | { category: "event"; eventDate?: never; eventSource?: never }
+  | { category: "event"; eventDate: string; eventSource: string }
+  | { category: "product" | "website"; eventDate?: never; eventSource?: never }
+);
 
 export interface Category {
   id: string;
@@ -92,7 +97,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "受瑞士网格主义启发的超高密度量化交易与多维资产图谱界面",
     author: "Atelier Nord · Zurich",
     categoryId: "web",
-    year: "2026",
     medium: "Design System · Web UI",
     image: gradients[0],
     artMotif: "bauhaus",
@@ -114,7 +118,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "将非线性推理节点转化为星轨拓扑的生成式交互界面探索",
     author: "AILab Creative · Tokyo",
     categoryId: "interaction",
-    year: "2026",
     medium: "Generative UI · Interaction",
     image: gradients[1],
     artMotif: "orbital",
@@ -134,7 +137,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "将纸质艺术书刊的留白、衬线排印与微阻尼触控手势引入移动电商",
     author: "PixelCraft · Paris",
     categoryId: "mobile",
-    year: "2026",
     medium: "Mobile Editorial · iOS",
     image: gradients[2],
     artMotif: "editorial",
@@ -154,7 +156,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "以建筑立面模数与低饱和矿物色阶重构复杂 SaaS 多租户管理架构",
     author: "TechUI Lab · Berlin",
     categoryId: "brand",
-    year: "2026",
     medium: "Enterprise Identity · System",
     image: gradients[3],
     artMotif: "prism",
@@ -174,7 +175,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "采集昼夜心率变异性与呼吸波形，生成如同流体雕塑般的健康视觉志",
     author: "FitDesign Studio · Stockholm",
     categoryId: "motion",
-    year: "2026",
     medium: "Data Art · Kinetic UI",
     image: gradients[4],
     artMotif: "kinetic",
@@ -195,7 +195,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "致敬乌尔姆造型学院版式传统，融合边注索引与矢量版画插图的知识库",
     author: "EduUX Press · Basel",
     categoryId: "illustration",
-    year: "2026",
     medium: "Editorial Web · Illustration",
     image: gradients[5],
     artMotif: "topography",
@@ -215,7 +214,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "基于实时光线追踪与声场粒子折射的 WebGL 沉浸式建筑漫游装置",
     author: "Studio Kinetix · London",
     categoryId: "3d",
-    year: "2026",
     medium: "Spatial WebGL · 3D Installation",
     image: gradients[7],
     artMotif: "prism",
@@ -235,7 +233,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "模拟机械腕表擒纵机构与磁带循环阻尼感的浏览器端音乐创作实验",
     author: "Teenage Waves · Kyoto",
     categoryId: "interaction",
-    year: "2026",
     medium: "Tactile Audio · Web Synth",
     image: gradients[8],
     artMotif: "orbital",
@@ -246,7 +243,7 @@ export const featuredCards: DesignCard[] = [
     likes: "2.7k",
     views: "14.2k",
     curatorCritique: "将实体旋钮与机械发条的物理阻尼感巧妙投影在光标手势中，是触觉交互设计的教科书之作。",
-    href: "https://www.teenageengineering.com/",
+    href: "https://teenage.engineering/",
   },
   {
     id: "9",
@@ -255,7 +252,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "将独立电影分镜、流体时间轴与编辑印刷版式无缝契合的沉浸式数字展馆",
     author: "Ravi Klaassens · Amsterdam",
     categoryId: "web",
-    year: "2026",
     medium: "Cinematic Web · Awwwards SOTD",
     image: gradients[15],
     artMotif: "editorial",
@@ -276,7 +272,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "基于运行时代码直接调控的下一代实时矢量物理骨骼与动效状态机系统",
     author: "Rive Atelier · San Francisco",
     categoryId: "motion",
-    year: "2026",
     medium: "State Machine · Interactive Vector",
     image: gradients[14],
     artMotif: "kinetic",
@@ -296,7 +291,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "浏览器端实时光线步进渲染与空间三维几何形变艺术实验",
     author: "Spline Creative · Worldwide",
     categoryId: "3d",
-    year: "2026",
     medium: "3D Spatial · WebGL Canvas",
     image: gradients[13],
     artMotif: "prism",
@@ -316,7 +310,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "以毫秒级离线优先乐观更新与低碳排版构建的现代软件工匠精神图腾",
     author: "Linear Design Team · San Francisco",
     categoryId: "brand",
-    year: "2026",
     medium: "Design System · Enterprise Identity",
     image: gradients[17],
     artMotif: "matrix",
@@ -336,7 +329,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "由 React、Tailwind CSS 与 Framer Motion 构筑的先锋动效组件与设计工程注册表",
     author: "Manu Arora × 21st.dev",
     categoryId: "design-eng",
-    year: "2026",
     medium: "Component Library · Design Engineering",
     image: gradients[11],
     artMotif: "matrix",
@@ -358,7 +350,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "以贝塞尔曲率数学矩阵实时生成字形权重的实验性字体排印与数字插图系统",
     author: "Atelier Typo · Berlin",
     categoryId: "illustration",
-    year: "2026",
     medium: "Generative Typography · Vector Art",
     image: gradients[16],
     artMotif: "topography",
@@ -378,7 +369,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "模拟自然天光漫射与细微触觉震动的移动端离线数字空间",
     author: "Sora Works · Kyoto",
     categoryId: "mobile",
-    year: "2026",
     medium: "Ambient UI · Mobile App",
     image: gradients[18],
     artMotif: "editorial",
@@ -398,7 +388,6 @@ export const featuredCards: DesignCard[] = [
     subtitle: "纯原生 WebGL GLSL 数学着色器实时交互画廊，探究力场与混沌吸引子",
     author: "FlowMath · Montreal",
     categoryId: "design-eng",
-    year: "2026",
     medium: "GLSL Shader · Creative Coding",
     image: gradients[19],
     artMotif: "matrix",
@@ -415,6 +404,7 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...november30Curations,
   {
     id: "c13",
     issueNo: "CURATION · 13",
@@ -425,7 +415,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "由全球传奇创意开发者联合呈现，运用极具张力的色彩律动与视差层级，将活动网站转变为一场可随滚轮起舞的数字狂欢。",
     curatorNote: "动效没有一处多余的夸饰，每一个像素位移都完美服务于视觉节奏与叙事张力。",
-    dateAdded: "2026-10-27",
     tags: ["Awwwards", "动态排印", "微交互", "年度网站"],
     accent: "accent",
     href: "https://www.awwwards.com/websites/",
@@ -441,7 +430,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "类似设计工程师领域的 npm，汇集 Aceternity UI、Magic UI 等动效级 UI 组件，专为 Cursor 等 AI 编码智能体优化上下文注入与代码拾取。",
     curatorNote: "深刻改变了前端 UI 的生产管线：让高质量动效与复杂组件成为可被 AI 精确引用的乐高积木。",
-    dateAdded: "2026-10-27",
     tags: ["设计工程", "React", "AI Agent", "开源组件"],
     accent: "purple",
     href: "https://21st.dev/",
@@ -457,7 +445,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "基于用户自然语言意图与实时链上流动性深度，自主推演跨协议资产再平衡与对冲策略，并提供透明可验证的解释链条。",
     curatorNote: "将枯燥复杂的金融数学抽象为直觉化的多步策略推演图，展示了意图交互（Intent UX）在去中心化领域的未来。",
-    dateAdded: "2026-10-27",
     tags: ["AI Agent", "意图交互", "ETHGlobal", "金融科技"],
     accent: "green",
     href: "https://ethglobal.com/",
@@ -473,7 +460,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "对光标悬停力学、弹簧阻尼系数、焦点环过度与界面余温的长篇互动式沉思，被全球一线设计工程师奉为案头圣经。",
     curatorNote: "好设计往往是隐形的——那些让人感到‘顺手’的微小细节背后，是对毫秒与像素物理学极致的敬畏。",
-    dateAdded: "2026-10-27",
     tags: ["微交互", "设计哲学", "设计工程", "触觉体验"],
     accent: "yellow",
     href: "https://rauno.me/craft",
@@ -489,7 +475,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "允许创作者通过自然语言对话与画布圈选，在几秒内从草图推演至可部署的完整全栈 Web 应用，彻底重塑原型验证速度。",
     curatorNote: "从传统设计图向代码交接的鸿沟在此消融，设计师首次能够直接在活生生的全栈沙盒中打磨产品体验。",
-    dateAdded: "2026-10-27",
     tags: ["AI工具", "全栈生成", "Product Hunt", "交互原型"],
     accent: "accent",
     href: "https://bolt.new/",
@@ -505,7 +490,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "告别传统二元对错下注，让交易者在三维高斯分布曲面上圈选预测区间，实时聚合生成整个社群对市场走势的直觉地形图。",
     curatorNote: "数据可视化的创新典范：将冷冰冰的订单簿深度重构成如同气候等温线一般的集体情绪地形图谱。",
-    dateAdded: "2026-10-27",
     tags: ["数据可视化", "预测市场", "ETHGlobal", "三维图谱"],
     accent: "purple",
     href: "https://ethglobal.com/",
@@ -521,7 +505,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "融合三维空间计算与杂志编排美学，将百年出版档案转化为可在浏览器自由漫游的虚拟建筑艺术展厅。",
     curatorNote: "展厅的光影渲染与字体层级平衡极佳，为数字空间中的文献策展提供了绝佳样本。",
-    dateAdded: "2026-10-27",
     tags: ["三维展陈", "建筑美学", "Awwwards"],
     accent: "accent",
     href: "https://www.awwwards.com/sites/hearst-exhibit-2026",
@@ -537,7 +520,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "基于 Rust 语言与原生图形渲染构建的自由设计套件，追求极致的画布帧率与离线优先体验。",
     curatorNote: "在云端工具泛滥的当下，重拾原生计算性能与本地文件自主权的先锋尝试。",
-    dateAdded: "2026-10-27",
     tags: ["Rust", "UI设计", "独立工具"],
     accent: "purple",
     href: "https://www.producthunt.com/products/desigma",
@@ -553,7 +535,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "以高度互动的数据图谱与动态排版，全景复盘生成式 AI 对全球产品设计与创意工作室工作流的重构。",
     curatorNote: "把枯燥的行业白皮书做成了兼具艺术感与探索欲的数字多媒体长卷。",
-    dateAdded: "2026-10-27",
     tags: ["AI趋势", "数据叙事", "年度报告"],
     accent: "green",
     href: "https://www.awwwards.com/sites/ai-in-design-report-2026",
@@ -569,7 +550,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "由全球最大设计师社群联合发起的线上设计冲刺赛，聚焦解决真实世界社会议题的 UX 交互原型。",
     curatorNote: "不仅注重视觉完成度，更强调用户同理心与可落地性的高口碑黑客松。",
-    dateAdded: "2026-10-27",
     tags: ["UX设计", "原型黑客松", "Design Buddies"],
     accent: "yellow",
     href: "https://luma.com/r4wzlr41",
@@ -585,7 +565,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "跟随一只梦想让全世界起舞的狂想小羊展开冒险，将手绘分镜、声音律动与 WebGL 微交互融为一体。",
     curatorNote: "打破传统网页滚动的线性束缚，把浏览器变成一部可演奏的绘本剧场。",
-    dateAdded: "2026-10-27",
     tags: ["交互叙事", "WebGL", "年度网站"],
     accent: "accent",
     href: "https://www.awwwards.com/sites/ponpon-mania",
@@ -601,7 +580,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "在无限画布上把灵感草图与自然语言提示词转化为符合真实 UX 规范的可交互原型，并支持导出至 Figma。",
     curatorNote: "兼具工程严谨度与探索自由度，让产品构思像在画廊拼贴情绪板一样轻盈。",
-    dateAdded: "2026-10-27",
     tags: ["AI 设计工具", "无限画布", "交互原型"],
     accent: "purple",
     href: "https://www.producthunt.com/products/magicpatterns",
@@ -617,7 +595,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "汇聚影像导演、动画师、独立音乐人、3D 艺术家与平面设计师，在一天之内围绕生成式 AI 共创短片与实验视觉。",
     curatorNote: "少见的纯艺术与视听导向创客聚会，关注技术如何服务于直觉与诗意表达。",
-    dateAdded: "2026-10-27",
     tags: ["生成式艺术", "跨界共创", "线下聚会"],
     accent: "green",
     href: "https://luma.com/v2biborh",
@@ -633,7 +610,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "采用极具冲击力的荧光黄（#D2FF00）与深邃碳黑（#111112）高对比色系，结合高速流体转场诠释赛道速度美学。",
     curatorNote: "字体排印的张力与帧率级滚动动画配合得天衣无缝，堪称人物数字档案的标杆。",
-    dateAdded: "2026-10-27",
     tags: ["动态排印", "人物志", "Awwwards"],
     accent: "yellow",
     href: "https://www.awwwards.com/sites/lando-norris",
@@ -649,7 +625,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "无需繁琐图层操作，通过自然语言对话直接生成图层结构清晰、完全可二次编辑的平面与品牌视觉设计。",
     curatorNote: "保留了设计师对字距、留白与版式的最终控制权，而非只输出不可拆解的静态位图。",
-    dateAdded: "2026-10-27",
     tags: ["对话式设计", "平面视觉", "AI 协作"],
     accent: "accent",
     href: "https://www.producthunt.com/products/kodo-3",
@@ -665,7 +640,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "围绕实时链上数据图谱、跨协议可视化仪表盘与 AI Agent 自主推理展开的开源工具与交互构建大赛。",
     curatorNote: "适合数据可视化设计师与全栈开发者组队，探索复杂金融与协议数据的优雅表达。",
-    dateAdded: "2026-10-27",
     tags: ["数据可视化", "AI Agent", "ETHGlobal"],
     accent: "purple",
     href: "https://ethglobal.com/events/lisbon2026/prizes/the-graph",
@@ -681,7 +655,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "一份关于“多人共创（Multiplayer Creation）”的独立宣言，探讨自由设计师、开发者如何共享灵感图谱与数字产品所有权。",
     curatorNote: "不仅是一份社区宣言，其文档本身的章节编排与集体创作理念也极具启发性。",
-    dateAdded: "2026-10-27",
     tags: ["设计哲学", "多人共创", "独立宣言"],
     accent: "green",
     href: "https://static.colortreat.de/cc-whitepaper.pdf",
@@ -697,7 +670,6 @@ export const dailyCurations: DailyCurationItem[] = [
     summary:
       "汇集 Typescale 排版比例生成器、Coolors 极速配色方案与 Microcopy 界面微文案库等独立创作者案头利器。",
     curatorNote: "像逛独立艺术书店的工具架一样，随手拾取能提升作品细节质感的轻量小工具。",
-    dateAdded: "2026-10-27",
     tags: ["字体排印", "色彩灵感", "案头工具"],
     accent: "yellow",
     href: "https://www.cosmos.so/hellopixely/online-tools",
@@ -763,7 +735,7 @@ export const aiContestCards: AIContestCard[] = [
     image: gradients[15],
     badge: "社区先锋",
     badgeColor: "purple",
-    href: "https://blackforestlabs.ai/",
+    href: "https://bfl.ai/",
     tags: ["Flux", "开源AI", "高精细节"],
   },
   {
@@ -775,7 +747,7 @@ export const aiContestCards: AIContestCard[] = [
     image: gradients[14],
     badge: "年度金奖",
     badgeColor: "accent",
-    href: "https://magnific.ai/",
+    href: "https://www.magnific.com/",
     tags: ["8K超分", "材质渲染", "创意重构"],
   },
 ];

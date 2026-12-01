@@ -1,0 +1,61 @@
+{
+  "id": "ai-companion-tokyo-2026",
+  "name": "Build Your Own AI Companion · 东京黑客松",
+  "date": "2026-11-28",
+  "location": "日本东京",
+  "officialUrl": "https://tokyo.aitinkerers.org/p/build-your-own-ai-companion-hackathon-for-developers-vibe-coders",
+  "galleryUrl": "https://tokyo.aitinkerers.org/hackathons/h_jBUtvDYrxSg/showcase",
+  "galleryLabel": "查看公开展廊：4 个项目，1 个视频",
+  "provenance": "本站收录核查时公开展廊的 4 件作品，AI Tinkerers 结果页仍待公布。原型功能来自各队提交说明，不作完整获奖排名。",
+  "projects": [
+    {
+      "slug": "nihongo-quest",
+      "name": "Nihongo Quest",
+      "sourceUrl": "https://tokyo.aitinkerers.org/hackathons/h_jBUtvDYrxSg/entries/ht_kU353MdUnPY",
+      "summary": "在便利店等生活场景练日语口语。每轮给目标，卡住先给词语再给例句，提前答到的步骤可以跳过。",
+      "takeaway": "脚本固定目标和提示节奏，模型只判断回答覆盖了哪些目标，避免初学者迷失在开放式聊天里。",
+      "tags": [
+        "语言练习",
+        "语音交互",
+        "角色扮演"
+      ]
+    },
+    {
+      "slug": "tomodesk",
+      "name": "Tomodesk",
+      "sourceUrl": "https://tokyo.aitinkerers.org/hackathons/h_jBUtvDYrxSg/entries/ht_HUQI98SXShs",
+      "summary": "在 3D 办公室里展示 AI 同事的工作状态。日常更新用语音留言，需要人拍板时发来通话，并指着相关代码说明。任务执行、测试和 GitHub 同步是模拟。",
+      "takeaway": "用是否需要人作决定来选择通知方式；通话同时给出待决定的问题和能看懂的上下文。",
+      "tags": [
+        "任务协作",
+        "人工确认",
+        "语音交互"
+      ],
+      "demoUrl": "https://www.youtube.com/watch?v=VEXvCPopaLM"
+    },
+    {
+      "slug": "ai-banto",
+      "name": "AI Banto",
+      "sourceUrl": "https://tokyo.aitinkerers.org/hackathons/h_jBUtvDYrxSg/entries/ht_J93TRMc1SWk",
+      "summary": "用日语语音收集歌舞伎观众的票务意向和偏好，确认后写入清单，交给工作人员跟进。原型采用虚构顾客资料，不实际订票。",
+      "takeaway": "先把自然语言变成一条可核对的记录，让用户确认后再保存，也让人员能接手处理。",
+      "tags": [
+        "票务意向",
+        "人工确认",
+        "语音交互"
+      ]
+    },
+    {
+      "slug": "echo",
+      "name": "Echo",
+      "sourceUrl": "https://tokyo.aitinkerers.org/hackathons/h_jBUtvDYrxSg/entries/ht_bJL18OC_mLU",
+      "summary": "记住先前聊过的话题或目标，在用户再次打开应用时，用具体的后续问题开启对话。",
+      "takeaway": "把回访放在用户主动返回的时刻，少用打断式推送，并让用户能纠正或移除不想被追问的话题。",
+      "tags": [
+        "跨会话记忆",
+        "主动回访",
+        "语音交互"
+      ]
+    }
+  ]
+}

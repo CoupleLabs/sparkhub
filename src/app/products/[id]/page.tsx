@@ -117,11 +117,11 @@ export default async function ProductDetailPage({
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link
-              href="/#hackathons"
+              href="/hackathons/archive"
               className="inline-flex items-center gap-2 text-xs font-mono-meta uppercase tracking-wider text-secondary hover:text-dark transition-colors px-3 py-1.5 rounded-full border border-border bg-surface hover:border-dark"
             >
               <span>←</span>
-              <span>返回黑客松展馆</span>
+              <span>返回往届赛事归档</span>
             </Link>
 
             <span className="text-border hidden sm:inline">/</span>
@@ -472,10 +472,10 @@ export default async function ProductDetailPage({
                 </h3>
               </div>
               <Link
-                href="/#hackathons"
+                href="/hackathons/archive"
                 className="text-xs font-mono-meta uppercase text-accent hover:text-dark transition-colors inline-flex items-center gap-1"
               >
-                <span>浏览全部黑客松赛事与产品</span>
+                <span>浏览往届赛事归档</span>
                 <span>→</span>
               </Link>
             </div>

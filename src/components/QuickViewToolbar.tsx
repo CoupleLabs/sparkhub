@@ -5,30 +5,30 @@ import {
   dailyCurations,
   featuredCards,
 } from "@/lib/data";
-import { allHackathonProducts } from "@/lib/hackathons";
 import { inspirationSources } from "@/lib/sources";
 import { ViewDensityMode, WingId } from "@/lib/filters";
 
-const wingTabs: { id: WingId; label: string; count: number }[] = [
+const getWingTabs = (editionCount: number): { id: WingId; label: string; count: number }[] => [
   {
     id: "all",
     label: "全部展区",
     count:
       dailyCurations.length +
       featuredCards.length +
-      allHackathonProducts.length +
+      editionCount +
       aiContestCards.length +
       inspirationSources.length,
   },
   { id: "daily-curations", label: "01 每日漫游", count: dailyCurations.length },
   { id: "featured", label: "02 常设画廊", count: featuredCards.length },
-  { id: "hackathons", label: "03 极客造物", count: allHackathonProducts.length },
+  { id: "hackathons", label: "03 极客造物", count: editionCount },
   { id: "ai-contests", label: "04 算法美学", count: aiContestCards.length },
   { id: "sources", label: "05 信源图谱", count: inspirationSources.length },
 ];
 
 interface QuickViewToolbarProps {
   activeWing: WingId;
+  editionCount: number;
   onSelectWing: (wing: WingId) => void;
   favoritesOnly: boolean;
   onToggleFavoritesOnly: () => void;
@@ -39,6 +39,7 @@ interface QuickViewToolbarProps {
 
 export default function QuickViewToolbar({
   activeWing,
+  editionCount,
   onSelectWing,
   favoritesOnly,
   onToggleFavoritesOnly,
@@ -57,7 +58,7 @@ export default function QuickViewToolbar({
           <span className="text-[11px] font-mono-meta text-muted mr-1.5 shrink-0 hidden sm:inline">
             展区聚焦：
           </span>
-          {wingTabs.map((tab) => {
+          {getWingTabs(editionCount).map((tab) => {
             const active = activeWing === tab.id;
             return (
               <button

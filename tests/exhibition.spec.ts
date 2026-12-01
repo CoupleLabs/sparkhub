@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 const storageKey = "sparkhub:curatorial-folio";
 const featuredTitle = "FinTech 秩序感资产叙事仪表盘";
 const featuredOpener = (page: Page) => page.getByRole("button", { name: `查看展品 ${featuredTitle} 详情` });
-const dailyOpener = (page: Page) => page.locator("#daily-curations h3 button").first();
+const dailyOpener = (page: Page) => page.locator("#daily-curations").getByRole("button", { name: /FlowFest 2025/ });
 let runtimeErrors: string[] = [];
 
 test.beforeEach(async ({ page }) => {
@@ -21,11 +21,11 @@ test("search inputs, category counts, source counts, empty state and reset agree
   const search = page.getByRole("textbox", { name: "全馆检索", exact: true });
   await search.fill("  wEbGL  ");
   await expect(page.getByRole("textbox", { name: "检索全馆灵感与作品" })).toHaveValue("  wEbGL  ");
-  await expect(page.locator("main [role=status]")).toContainText("共命中 7");
+  await expect(page.locator("main [role=status]")).toContainText("共命中 6");
   await page.getByRole("button", { name: /新锐器物 PRODUCTS/ }).click();
   await expect(page.locator("#daily-curations h3")).toHaveCount(0);
   await expect(page.locator("main [role=status]")).toContainText("漫游志 [0]");
-  await expect(page.locator("main [role=status]")).toContainText("共命中 6");
+  await expect(page.locator("main [role=status]")).toContainText("共命中 5");
   await search.fill("Mobbin");
   await page.getByRole("button", { name: /中文设计来源/ }).click();
   await expect(page.locator("#sources h4")).toHaveCount(0);
@@ -38,7 +38,7 @@ test("search inputs, category counts, source counts, empty state and reset agree
   await page.getByRole("button", { name: /RESET FILTER/ }).click();
   await expect(search).toHaveValue("");
   await expect(page.locator("main [role=status]")).toHaveCount(0);
-  await expect(page.locator("#daily-curations h3")).toHaveCount(5);
+  await expect(page.locator("#daily-curations h3")).toHaveCount(6);
 });
 
 test("bookmarks survive reload and removal without hydration errors", async ({ page }) => {
@@ -71,7 +71,7 @@ test("invalid stored bookmarks are ignored and can be replaced", async ({ page }
 });
 
 test("all dialog types contain keyboard focus and restore their opener", async ({ page }) => {
-  const openers = [featuredOpener(page), dailyOpener(page), page.locator("#hackathons h4 button").first(), page.locator("#ai-contests h3 button").first(), page.getByTitle("打开我的策展画夹")];
+  const openers = [featuredOpener(page), dailyOpener(page), page.locator("#ai-contests h3 button").first(), page.getByTitle("打开我的策展画夹")];
   for (const opener of openers) {
     await opener.click();
     const dialog = page.getByRole("dialog");
@@ -152,7 +152,7 @@ for (const mobile of [false, true]) {
     const content = await readFile((await download.path())!, "utf8");
     expect(content).toContain("典藏总量：5");
     expect(content.match(/^### /gm)).toHaveLength(5);
-    for (const text of [featuredTitle, "FlowFest 2025", "Jayu (自由)", "Midjourney 建筑概念设计", "Mobbin", "**标签**", "https://mobbin.com/"]) expect(content).toContain(text);
+    for (const text of [featuredTitle, "VexoHacks", "Jayu (自由)", "Midjourney 建筑概念设计", "Mobbin", "**标签**", "https://mobbin.com/"]) expect(content).toContain(text);
     await download.saveAs(test.info().outputPath(download.suggestedFilename()));
   });
 }
@@ -173,11 +173,11 @@ test("copy citation writes the actual clipboard and resets on another item", asy
     expect(clipboard).toContain(href!);
     expect(clipboard).toContain("[SparkHub 策展档案 CURATION · 13]");
     await page.keyboard.press("Escape");
-    await page.locator("#hackathons h4 button").first().click();
+    await page.locator("#ai-contests h3 button").first().click();
     await expect(dialog.getByRole("status")).toBeEmpty();
     await dialog.getByRole("button", { name: /复制学术引文/ }).click();
     await expect(dialog.getByRole("status")).toContainText("引文已复制");
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("Jayu (自由)");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("Midjourney");
   } finally {
     await page.evaluate((text) => navigator.clipboard.writeText(text), previous);
   }
@@ -276,8 +276,8 @@ test("invalid cat and source URL query params fall back to all without emptying 
 test("quick view bar progressive disclosure, wing focus, compact view and favorites-only filter work", async ({ page }) => {
   // Progressive disclosure defaults to 6 items in daily-curations and expands on click
   await expect(page.locator("#daily-curations h3")).toHaveCount(6);
-  await page.getByRole("button", { name: /展开全部 18 期漫游志/ }).click();
-  await expect(page.locator("#daily-curations h3")).toHaveCount(18);
+  await page.getByRole("button", { name: /展开全部 21 条漫游志/ }).click();
+  await expect(page.locator("#daily-curations h3")).toHaveCount(21);
   await page.getByRole("button", { name: /收起部分漫游志/ }).click();
   await expect(page.locator("#daily-curations h3")).toHaveCount(6);
 
@@ -285,7 +285,7 @@ test("quick view bar progressive disclosure, wing focus, compact view and favori
   const toolbar = page.getByRole("region", { name: "快捷浏览与视图控制栏" });
   await toolbar.getByRole("button", { name: /01 每日漫游/ }).click();
   await expect(page.locator("#featured")).toHaveCount(0);
-  await expect(page.locator("#daily-curations h3")).toHaveCount(18);
+  await expect(page.locator("#daily-curations h3")).toHaveCount(21);
   await toolbar.getByRole("button", { name: /全部展区/ }).click();
   await expect(page.locator("#featured")).toBeVisible();
 
@@ -337,3 +337,125 @@ test("product detail page supports bookmarking and theme toggle", async ({ page 
   await expect(page.getByTitle("打开我的策展画夹")).toContainText("1");
 });
 
+
+
+for (const width of [1280, 390]) {
+  test(`evergreen and dated entries work at ${width}px`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 });
+    const wing = page.locator("#daily-curations");
+    const website = wing.locator("article").filter({ has: page.getByRole("heading", { name: /HOVERSTAT/ }) });
+    const event = wing.locator("article").filter({ has: page.getByRole("heading", { name: /VexoHacks/ }) });
+    await expect(website).toBeVisible();
+    await expect(website.locator("time")).toHaveCount(0);
+    await expect(wing).not.toContainText("ISSUE 2026-10-27");
+    await expect(event.locator("time")).toHaveAttribute("datetime", "2026-11-14");
+    await expect(event.getByRole("link", { name: /Devpost/ })).toHaveAttribute("href", "https://vexohacks.devpost.com/project-gallery");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("VexoHacks");
+    await expect(event).toBeVisible();
+    await expect(wing.getByRole("heading", { name: /Veil/ })).toBeVisible();
+    if (process.env.SPARKHUB_PREVIEW_SCREENSHOTS === "1") {
+      await wing.locator("h2").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: info.outputPath(`sparkhub-${width}-gallery.png`) });
+    }
+    await event.getByRole("link", { name: /VexoHacks/ }).click();
+    await expect(page.getByRole("heading", { level: 1, name: /VexoHacks/ })).toBeVisible();
+    await expect(page.locator("time")).toHaveText("2026-11-14");
+    await expect(page.getByRole("link", { name: /官方完整展廊/ })).toHaveAttribute("href", "https://vexohacks.devpost.com/project-gallery");
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`edition filters and project detail preserve the return state at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.locator("#hackathons").getByRole("link", { name: /VexoHacks/ }).click();
+    await expect(page.getByRole("status")).toContainText("显示 6");
+    await page.getByLabel("标签", {exact:true}).selectOption("隐私设计");
+    await page.getByRole("checkbox", { name: /仅看已核实获奖/ }).check();
+    await page.getByRole("searchbox").fill("Veil");
+    await expect(page.getByRole("status")).toContainText("显示 1");
+    await page.getByRole("link", { name: "Veil" }).click();
+    await expect(page).toHaveURL(/projects\/veil\?/);
+    await expect(page.getByRole("heading", { level:1, name:"Veil" })).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name:"按共同标签找类似作品" })).toBeVisible();
+    await expect(page.getByRole("link", { name:"查看原项目与奖项依据 ↗" })).toHaveAttribute("href", "https://devpost.com/software/veil-6nywez");
+    await page.getByRole("link", { name:/返回赛事作品/ }).click();
+    await expect(page.getByRole("searchbox")).toHaveValue("Veil");
+    await expect(page.getByLabel("标签", {exact:true})).toHaveValue("隐私设计");
+    await expect(page.getByRole("status")).toContainText("显示 1");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`Gemma selection shows track awards, media links and returns at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.locator("#hackathons").getByRole("link", { name: /Google Gemma 硬件黑客松/ }).click();
+    await expect(page.getByRole("link", { name: /29 个公开 LiteRT 项目/ })).toBeVisible();
+    await expect(page.getByRole("status")).toContainText("显示 6");
+    await page.getByRole("checkbox", { name: /仅看已核实获奖/ }).check();
+    await expect(page.getByRole("status")).toContainText("显示 4");
+    await page.getByRole("searchbox").fill("DJemma");
+    await page.getByRole("link", { name: "DJemma" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "DJemma" })).toBeVisible();
+    await expect(page.getByText("Best Use of LiteRT · 第二名", { exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: /打开原始演示/ })).toHaveAttribute("href", "https://youtu.be/BJOgSw6m3HI");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await page.getByRole("link", { name: /返回赛事作品/ }).click();
+    await expect(page.getByRole("searchbox")).toHaveValue("DJemma");
+    await expect(page.getByRole("status")).toContainText("显示 1");
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`photo intake projects preserve tagged return and cross-edition reading at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("hackathons/huskyhack-toronto-2026?tag=多物体识别&award=1");
+    await expect(page.getByRole("status")).toContainText("显示 1 / 收录 1");
+    await expect(page.getByRole("checkbox", { name: /仅看已核实获奖/ })).toHaveCount(0);
+    await page.getByRole("link", { name: "OtaghDB" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "OtaghDB" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /打开原始演示/ })).toHaveAttribute("href", /docs\/demo\.gif$/);
+    await page.getByRole("link", { name: /返回赛事作品/ }).click();
+    await expect(page.getByLabel("标签", { exact: true })).toHaveValue("多物体识别");
+    await page.getByRole("link", { name: "OtaghDB" }).click();
+    await page.getByRole("link", { name: "Capy Kondo" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Capy Kondo" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "OtaghDB" })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`design awards show announcement dates and direct award evidence at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("Apple Design Awards");
+    await page.locator("#hackathons").getByRole("link", { name: /Apple Design Awards 2026/ }).click();
+    await expect(page.getByText(/设计大赛 · 结果公布/)).toBeVisible();
+    await page.getByRole("searchbox").fill("Guitar Wiz");
+    await page.getByRole("link", { name: "Guitar Wiz" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Guitar Wiz" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /核对官方奖项/ })).toHaveAttribute("href", /apple-reveals-winners/);
+    await expect(page.getByText("设计赛事作品", { exact: false }).first()).toBeVisible();
+    await page.getByRole("link", { name: /返回赛事作品/ }).click();
+    await expect(page.getByRole("searchbox")).toHaveValue("Guitar Wiz");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`current-year homepage keeps 2024 Gemini competition in a separate archive at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const wing = page.locator("#hackathons");
+    await expect(wing.getByRole("heading", { name: "今年的黑客松与设计大赛" })).toBeVisible();
+    await expect(wing.getByRole("link", { name: /Gemini API 全球开发者大赛/ })).toHaveCount(0);
+    await expect(wing.getByRole("link", { name: /Build Your Own AI Companion/ })).toBeVisible();
+    await wing.getByRole("link", { name: /往届赛事归档/ }).click();
+    await expect(page.getByRole("heading", { name: "2024 年" })).toBeVisible();
+    await page.getByRole("link", { name: /Gemini API 全球开发者大赛/ }).click();
+    await expect(page.getByRole("link", { name: /返回往届赛事归档/ })).toBeVisible();
+    await expect(page.locator("a[href='https://github.com/jonathanouyang/jayu']")).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}

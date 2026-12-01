@@ -110,7 +110,7 @@ export default function FeaturedArtworkModal({
             <ArtMotifGraphic motif={card.artMotif} />
             <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between text-[10px] font-mono-meta uppercase opacity-80">
               <span>MOTIF // {card.artMotif}</span>
-              <span>YEAR // {card.year}</span>
+              {card.year && <span>YEAR // {card.year}</span>}
             </div>
           </div>
 
@@ -149,7 +149,7 @@ export default function FeaturedArtworkModal({
                   ARCHIVAL PROVENANCE / 馆藏著录
                 </div>
                 <div className="text-xs text-dark font-mono-meta">
-                  MEDIUM: {card.medium} ({card.year})
+                  MEDIUM: {card.medium}{card.year && ` (${card.year})`}
                 </div>
               </div>
 

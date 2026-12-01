@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { filterDailyCurations } from "@/lib/filters";
 import {
@@ -127,13 +128,11 @@ export default function DailyCurationsSection({
         {/* Broadsheet Masthead Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-border">
           <div className="space-y-2.5">
-            <div className="flex items-center gap-3 text-[11px] font-mono-meta uppercase text-accent">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono-meta uppercase text-accent">
               <span className="px-2 py-0.5 rounded bg-accent-light border border-accent/25 font-semibold">
                 WING I · 展馆一
               </span>
               <span>DAILY CURATORIAL BROADSHEET</span>
-              <span>·</span>
-              <span className="text-muted">ISSUE 2026-10-27</span>
             </div>
             <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-dark tracking-tight">
               每日灵感漫游志 ·{" "}
@@ -142,7 +141,7 @@ export default function DailyCurationsSection({
               </span>
             </h2>
             <p className="text-sm text-secondary max-w-[720px] leading-relaxed">
-              每日从 Product Hunt、Awwwards、Luma、ETHGlobal、21st.dev 与 Cosmos 采撷具有审美张力的实验器物、设计工程范本、跨界聚落与微交互手记。
+              持续收录值得拆解的设计站点、交互案例和黑客松作品。活动在日期可核实时标明举办日；常青站点不标日期。
             </p>
           </div>
 
@@ -196,6 +195,8 @@ export default function DailyCurationsSection({
               {visibleItems.map((item, idx) => {
                 const folioNumber = String(idx + 1).padStart(2, "0");
                 const isLiked = likedIds.includes(item.id);
+                const archivePath = item.id === "vexohacks-2026-wearables" ? "/hackathons/vexohacks-2026"
+                  : item.id === "veil-vexohacks-prototype" ? "/hackathons/vexohacks-2026/projects/veil" : undefined;
 
                 return (
                   <article
@@ -225,7 +226,7 @@ export default function DailyCurationsSection({
                             </span>
                             <div className="flex flex-col">
                               <span className="text-[10px] font-mono-meta text-muted">
-                                {item.issueNo} · {item.dateAdded}
+                                {item.issueNo}
                               </span>
                               <span
                                 className={`mt-1 self-start inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${accentBadgeStyles[item.accent]}`}
@@ -254,6 +255,12 @@ export default function DailyCurationsSection({
                           </div>
                         </div>
 
+                        {item.eventDate && (
+                          <p className="text-xs font-mono-meta text-secondary">
+                            举办日 <time dateTime={item.eventDate}>{item.eventDate}</time>
+                          </p>
+                        )}
+
                         {/* Title & Provenance */}
                         <div>
                           <h3
@@ -263,6 +270,9 @@ export default function DailyCurationsSection({
                                 : "text-xl sm:text-[22px]"
                             } font-bold text-dark group-hover:text-accent transition-colors leading-snug`}
                           >
+                            {archivePath ? (
+                              <Link href={archivePath} className="after:absolute after:inset-0 after:z-0 focus-visible:outline-2 focus-visible:outline-accent rounded-sm">{item.title}</Link>
+                            ) : (
                             <button
                               type="button"
                               onClick={() => onInspectDossier?.(item)}
@@ -270,6 +280,7 @@ export default function DailyCurationsSection({
                             >
                               {item.title}
                             </button>
+                            )}
                           </h3>
                           <p className="text-[11px] font-mono-meta text-muted mt-1">
                             {item.creatorOrHost}
@@ -326,9 +337,9 @@ export default function DailyCurationsSection({
                 expanded={isExpanded}
                 onToggle={() => setIsExpanded((prev) => !prev)}
                 collapseLabel="收起部分漫游志 ↑"
-                expandLabel={`展开全部 ${filteredItems.length} 期漫游志 (还有 ${
+                expandLabel={`展开全部 ${filteredItems.length} 条漫游志 (还有 ${
                   filteredItems.length - INITIAL_VISIBLE_COUNT
-                } 期) ↓`}
+                } 条) ↓`}
               />
             )}
           </>

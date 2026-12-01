@@ -1,0 +1,75 @@
+export interface ProjectPreview {
+  path: string;
+  alt: string;
+  credit: string;
+  licenseUrl: string;
+}
+export interface ProjectRecord {
+  slug: string;
+  name: string;
+  summary: string;
+  takeaway: string;
+  tags: string[];
+  sourceUrl: string;
+  demoUrl?: string;
+  award?: { label: string; overallRank?: number; url?: string };
+  preview?: ProjectPreview;
+}
+export interface ProjectEdition {
+  id: string;
+  name: string;
+  date: string;
+  endDate?: string;
+  dateBasis?: "results";
+  kind?: "design-award";
+  location: string;
+  officialUrl: string;
+  galleryUrl: string;
+  galleryLabel?: string;
+  provenance: string;
+  projects: ProjectRecord[];
+}
+
+export type ProjectEditionSummary = Pick<ProjectEdition, "id" | "name" | "date" | "endDate" | "dateBasis" | "kind"> & { projectCount: number };
+
+export const editionPath = (id: string) => `/hackathons/${id}`;
+export const projectPath = (id: string, slug: string) => `${editionPath(id)}/projects/${slug}`;
+export function filterProjectSummaries<T extends Omit<ProjectRecord, "takeaway" | "sourceUrl">>(
+  projects: readonly T[], query: string, tag: string, winnersOnly: boolean,
+) {
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return projects.filter(project => {
+    const searchable = [project.name, project.summary, ...project.tags, project.award?.label].join(" ").toLowerCase();
+    return (!tag || project.tags.includes(tag)) && (!winnersOnly || !!project.award) &&
+      words.every(word => searchable.includes(word));
+  });
+}
+export function relatedProjects(editions: ProjectEdition[], editionId: string, project: ProjectRecord) {
+  return editions.flatMap(edition => edition.projects.flatMap(candidate => {
+    if (edition.id === editionId && candidate.slug === project.slug) return [];
+    const shared = candidate.tags.filter(tag => project.tags.includes(tag));
+    return shared.length ? [{ editionId: edition.id, project: candidate, shared }] : [];
+  })).sort((a, b) => b.shared.length - a.shared.length).slice(0, 4);
+}
+export function editionFilterQuery(query: string, tag: string, winnersOnly: boolean) {
+  const params = new URLSearchParams();
+  if (query) params.set("q", query.slice(0, 100));
+  if (tag) params.set("tag", tag.slice(0, 40));
+  if (winnersOnly) params.set("award", "1");
+  return params.toString();
+}
+
+/** The exhibition updates when its static homepage is rebuilt; archive URLs remain stable. */
+export function splitCompetitionEditions<T extends Pick<ProjectEditionSummary, "date" | "endDate">>(editions: readonly T[], year: number) {
+  const sortDate = (entry: T) => entry.endDate ?? entry.date;
+  const yearOf = (entry: T) => Number(sortDate(entry).slice(0, 4));
+  const ordered = [...editions].sort((a, b) => sortDate(b).localeCompare(sortDate(a)));
+  return {
+    current: ordered.filter(entry => yearOf(entry) === year),
+    archived: ordered.filter(entry => yearOf(entry) < year),
+  };
+}
+export function matchEditionTitle<T extends Pick<ProjectEditionSummary, "name">>(editions: readonly T[], query: string) {
+  const search = query.trim().toLowerCase();
+  return editions.filter(entry => entry.name.toLowerCase().includes(search));
+}

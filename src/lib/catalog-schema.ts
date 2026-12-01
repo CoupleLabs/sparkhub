@@ -39,6 +39,12 @@ const VALID_ART_MOTIFS: ReadonlySet<DesignCard["artMotif"]> = new Set([
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
+export function isCalendarDate(value: string): boolean {
+  if (!ISO_DATE_RE.test(value)) return false;
+  const day = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(day.getTime()) && day.toISOString().slice(0, 10) === value;
+}
+
 function isValidHttpsUrl(value: string): boolean {
   try {
     const parsed = new URL(value);
@@ -86,10 +92,13 @@ export function validateCuratorialCatalog(): string[] {
     if (!item.title.trim() || !item.summary.trim() || !item.curatorNote.trim()) {
       errors.push(`Daily curation "${item.id}" has empty text fields`);
     }
-    if (!ISO_DATE_RE.test(item.dateAdded)) {
-      errors.push(
-        `Daily curation "${item.id}" has invalid dateAdded "${item.dateAdded}"`
-      );
+    if (
+      (item.eventDate || item.eventSource) &&
+      (item.category !== "event" || !item.eventDate ||
+        !isCalendarDate(item.eventDate) || !item.eventSource ||
+        !isValidHttpsUrl(item.eventSource))
+    ) {
+      errors.push(`Daily curation "${item.id}" needs a valid event date and HTTPS evidence`);
     }
     if (!VALID_ACCENTS.has(item.accent)) {
       errors.push(`Daily curation "${item.id}" has invalid accent`);

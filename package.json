@@ -8,8 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test:unit": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 playwright test tests/unit.spec.ts",
-    "test:e2e": "playwright test"
+    "test:unit": "node --test scripts/*.test.mjs && PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 playwright test tests/unit.spec.ts",
+    "test:e2e": "playwright test",
+    "import:hackathon": "node scripts/import-hackathon-edition.mjs"
   },
   "engines": {
     "node": ">=20.9.0"

@@ -1,0 +1,47 @@
+{
+  "id": "genai-zurich-2026",
+  "name": "GenAI Zürich Hackathon 2026",
+  "date": "2026-04-01",
+  "endDate": "2026-04-02",
+  "location": "瑞士苏黎世",
+  "officialUrl": "https://www.genaizurich.ch/2026/hackathon",
+  "galleryUrl": "https://www.genaizurich.ch/2026/hackathon",
+  "galleryLabel": "查看主办方获奖名单",
+  "provenance": "本站选录两件总评获奖作品；官方页面另列总评第三名及各挑战奖，本页不是完整排名。",
+  "projects": [
+    {
+      "slug": "dasko",
+      "name": "Dasko",
+      "sourceUrl": "https://www.genaizurich.ch/projects/gaz26--dasko",
+      "summary": "用实时语音和视觉模拟课堂。学习者反过来给 AI 学生讲课；AI 学生会追问，也不会总是认同讲解。",
+      "takeaway": "把「是否理解」变成一次可观察的讲解，而不是一道只要猜对就能过关的题。追问可针对概念之间的联系，而不是把用户引回标准答案。",
+      "tags": [
+        "语音交互",
+        "语言学习",
+        "费曼学习"
+      ],
+      "award": {
+        "label": "总评第一名",
+        "overallRank": 1,
+        "url": "https://www.genaizurich.ch/projects/gaz26--dasko"
+      }
+    },
+    {
+      "slug": "gocalma-redact",
+      "name": "GoCalma Redact",
+      "sourceUrl": "https://www.genaizurich.ch/projects/gaz26--gocalma-redact",
+      "summary": "为敏感文档设计的本地脱敏原型。主办方项目页介绍了多种脱敏方法与保护模式；本站未核验其脱敏质量。",
+      "takeaway": "先把预览和导出分开，再用原文、可复制文本及元数据样本验证是否真正移除。这里是可借鉴的验收思路，不是该工具的安全保证。",
+      "tags": [
+        "文档处理",
+        "隐私设计",
+        "本地优先"
+      ],
+      "award": {
+        "label": "总评第二名",
+        "overallRank": 2,
+        "url": "https://www.genaizurich.ch/projects/gaz26--gocalma-redact"
+      }
+    }
+  ]
+}

@@ -6,7 +6,6 @@ import {
   DailyCurationItem,
 } from "./data";
 import {
-  allHackathonProducts,
   HackathonProduct,
 } from "./hackathons";
 
@@ -22,6 +21,8 @@ export interface DossierInspectItem {
   accent: AccentTone;
   href?: string;
   sourceName?: string;
+  eventDate?: string;
+  eventSource?: string;
 }
 
 export function dailyToDossier(item: DailyCurationItem): DossierInspectItem {
@@ -37,6 +38,8 @@ export function dailyToDossier(item: DailyCurationItem): DossierInspectItem {
     accent: item.accent,
     href: item.href,
     sourceName: item.sourceName,
+    eventDate: item.eventDate,
+    eventSource: item.eventSource,
   };
 }
 
@@ -78,9 +81,7 @@ export function pickRandomDossier(
   randomFn: () => number = Math.random
 ): DossierInspectItem {
   const totalCount =
-    dailyCurations.length +
-    allHackathonProducts.length +
-    aiContestCards.length;
+    dailyCurations.length + aiContestCards.length;
   const index = Math.min(
     totalCount - 1,
     Math.max(0, Math.floor(randomFn() * totalCount))
@@ -89,10 +90,5 @@ export function pickRandomDossier(
   if (index < dailyCurations.length) {
     return dailyToDossier(dailyCurations[index]);
   }
-  const hackathonOffset = index - dailyCurations.length;
-  if (hackathonOffset < allHackathonProducts.length) {
-    return hackathonProductToDossier(allHackathonProducts[hackathonOffset]);
-  }
-  const aiOffset = hackathonOffset - allHackathonProducts.length;
-  return aiContestToDossier(aiContestCards[aiOffset]);
+  return aiContestToDossier(aiContestCards[index - dailyCurations.length]);
 }

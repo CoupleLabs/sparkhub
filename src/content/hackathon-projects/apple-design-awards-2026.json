@@ -1,0 +1,46 @@
+{
+  "id": "apple-design-awards-2026",
+  "name": "Apple Design Awards 2026",
+  "kind": "design-award",
+  "date": "2026-06-02",
+  "dateBasis": "results",
+  "location": "Apple",
+  "officialUrl": "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/",
+  "galleryUrl": "https://developer.apple.com/design/awards/",
+  "galleryLabel": "查看 Apple 的获奖者与入围者",
+  "provenance": "日期是本届奖项结果公布日，不是下列 App 的上线日期。本站选录两个不同类别的获奖 App，不比较总名次。",
+  "projects": [
+    {
+      "slug": "guitar-wiz",
+      "name": "Guitar Wiz",
+      "sourceUrl": "https://apps.apple.com/us/app/guitar-wiz-tuner-chords/id6740015002",
+      "summary": "把调音、和弦指法及练习集中在一个工具里。按 Apple 的获奖介绍，应用用语音说明音高和手指位置，并支持动态字体、高对比度与非颜色区分。",
+      "takeaway": "双手忙着按弦时，用声音报出下一步；指法图也应能不用颜色看懂。让无障碍支持和练习流程解决同一个问题。",
+      "tags": [
+        "无障碍",
+        "音乐工具",
+        "语音交互"
+      ],
+      "award": {
+        "label": "包容性（Inclusivity）· App 获奖",
+        "url": "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/"
+      }
+    },
+    {
+      "slug": "moonlitt",
+      "name": "Moonlitt",
+      "sourceUrl": "https://apps.apple.com/us/app/moonlitt-moon-phase-tracker/id6444718902",
+      "summary": "在同一个 App 里查看月相，按地点和时间规划观月或拍摄，并在增强现实视图里寻找月亮的方向。",
+      "takeaway": "把日历里的天文事件接成「什么时候出门、往哪里看」的顺序，观测资料才会真正帮人行动。",
+      "tags": [
+        "移动交互",
+        "增强现实",
+        "摄影工具"
+      ],
+      "award": {
+        "label": "交互（Interaction）· App 获奖",
+        "url": "https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/"
+      }
+    }
+  ]
+}

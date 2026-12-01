@@ -1,0 +1,26 @@
+{
+  "id": "huskyhack-toronto-2026",
+  "name": "Hacktoberfest Hack Day Toronto × HuskyHack",
+  "date": "2026-10-23",
+  "location": "加拿大多伦多",
+  "officialUrl": "https://www.mlh.com/events/hacktoberfest-hack-day-toronto-x-huskyhack",
+  "galleryUrl": "https://github.com/A-Shalchian/otaghdb/blob/e07db5ed1bcb52d676ea25a154692b48b612a820/README.md#hacktoberfest-hack-day-toronto-x-huskyhack-2026",
+  "galleryLabel": "查看开发者参赛记录",
+  "provenance": "主办平台确认活动及奖项类别。本站只精选一件开发者有公开演示的作品，未据开发者自述标注排名或奖项；此处不代表完整展廊。",
+  "projects": [
+    {
+      "slug": "otaghdb",
+      "name": "OtaghDB",
+      "summary": "拍一张抽屉照片，把物件拆成可编辑的物品卡。用户可取消误识别、点一下补回漏掉的物件，最后给整批物品选一次存放位置。",
+      "takeaway": "把识别结果先留在草稿里：用户先确认有哪些物件，再统一指定位置。批量录入省下的是重复打字和选位置，而不是取消人工核对。",
+      "tags": [
+        "拍照录入",
+        "多物体识别",
+        "图像分割",
+        "家庭盘点"
+      ],
+      "sourceUrl": "https://github.com/A-Shalchian/otaghdb/blob/e07db5ed1bcb52d676ea25a154692b48b612a820/DEMO.md#1-photograph-a-messy-desk-drawer",
+      "demoUrl": "https://github.com/A-Shalchian/otaghdb/blob/e07db5ed1bcb52d676ea25a154692b48b612a820/docs/demo.gif"
+    }
+  ]
+}

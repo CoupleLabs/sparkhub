@@ -1,0 +1,30 @@
+{
+  "id": "claude-opus-48-build-day-2026",
+  "name": "Claude Opus 4.8 Build Day",
+  "date": "2026-06-17",
+  "dateBasis": "results",
+  "location": "Anthropic · 结果公告",
+  "officialUrl": "https://claude.com/resources/articles/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon",
+  "galleryUrl": "https://claude.com/resources/articles/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon",
+  "galleryLabel": "查看主办方公布的三组获奖作品",
+  "provenance": "日期为官方获奖报道日期，不是举办日。本站选录总评第一名；成果是黑客松原型，不是博物馆认证测绘模型。",
+  "projects": [
+    {
+      "slug": "tekton",
+      "name": "Tekton",
+      "sourceUrl": "https://github.com/tangxiya-star/Tekton",
+      "summary": "把历史建筑做成可查看营建顺序的三维模型。点击部件可沿团队设计的证据链回到图纸、照片等资料；原型不表示所有部件都已实地验证。",
+      "takeaway": "把证据贴到具体屋顶、梁柱等部件，而不是只在页面底部放一份总参考书目。资料不齐时可以把推测与明确证据分别展示。",
+      "tags": [
+        "三维重建",
+        "历史建筑",
+        "来源追溯"
+      ],
+      "award": {
+        "label": "总评第一名",
+        "overallRank": 1,
+        "url": "https://claude.com/resources/articles/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon"
+      }
+    }
+  ]
+}

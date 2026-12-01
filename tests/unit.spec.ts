@@ -1,3 +1,5 @@
+import { projectEditions } from "@/lib/project-catalog";
+import { editionFilterQuery, filterProjectSummaries, relatedProjects, splitCompetitionEditions } from "@/lib/project-index";
 import { test, expect } from "@playwright/test";
 import {
   aiContestCards,
@@ -32,7 +34,7 @@ import {
   hackathonProductToDossier,
   pickRandomDossier,
 } from "@/lib/dossier";
-import { validateCuratorialCatalog } from "@/lib/catalog-schema";
+import { isCalendarDate, validateCuratorialCatalog } from "@/lib/catalog-schema";
 import {
   CURATORIAL_GRADIENTS,
   VALID_CURATORIAL_GRADIENTS,
@@ -210,7 +212,7 @@ test.describe("Dossier adapter unit tests", () => {
     expect(ai.sourceName).toBe("Generative Atelier");
   });
 
-  test("pickRandomDossier deterministically selects across daily, hackathon, and AI wings", () => {
+  test("pickRandomDossier deterministically selects across daily and AI wings without legacy hackathons", () => {
     const first = pickRandomDossier(() => 0);
     expect(first.id).toBe(dailyCurations[0].id);
 
@@ -233,7 +235,7 @@ test.describe("SEO, Sitemap, Robots & JSON-LD unit tests", () => {
   test("sitemap() and robots() include all static routes and canonical sitemap reference", () => {
     const entries = sitemap();
     expect(entries).toHaveLength(
-      1 + hackathonEditions.length + allHackathonProducts.length
+      2 + hackathonEditions.length + allHackathonProducts.length + projectEditions.reduce((sum, item) => sum + 1 + item.projects.length, 0)
     );
     expect(entries[0].url).toBe(`${SITE_URL}/`);
 
@@ -261,4 +263,73 @@ test.describe("SEO, Sitemap, Robots & JSON-LD unit tests", () => {
       hackathonEditions[0].products.length
     );
   });
+});
+
+
+test("curations only show a sourced event date and preserve bookmark compatibility", () => {
+  const event = dailyCurations.find(item => item.id === "vexohacks-2026-wearables")!;
+  const website = dailyCurations.find(item => item.id === "hoverstates-web-inspiration")!;
+  expect(dailyToDossier(event).eventDate).toBe("2026-11-14");
+  expect(dailyToDossier(event).eventSource).toBe("https://vexohacks.devpost.com/");
+  expect(dailyToDossier(website).eventDate).toBeUndefined();
+  expect(dailyCurations.filter(item => item.category !== "event").every(item => !item.eventDate)).toBe(true);
+  expect(dailyCurations.every(item => !("dateAdded" in item))).toBe(true);
+  expect(isCalendarDate("2024-02-29")).toBe(true);
+  expect(isCalendarDate("2026-02-29")).toBe(false);
+  expect(isCalendarDate("2026-11-31")).toBe(false);
+  expect(parseFolioIds('["c13","hoverstates-web-inspiration"]')).toEqual(["c13", "hoverstates-web-inspiration"]);
+});
+
+test("edition index separates award types, searches AND terms and returns related project tags", () => {
+  const [edition] = projectEditions;
+  expect(edition.projects).toHaveLength(6);
+  expect(filterProjectSummaries(edition.projects, "VEIL 语音", "隐私设计", true).map(p => p.slug)).toEqual(["veil"]);
+  expect(filterProjectSummaries(edition.projects, "", "", true).map(p => p.slug)).toEqual(["watcher","veil","vocari","earshot","brightblind"]);
+  const bright = edition.projects.find(p => p.slug === "brightblind")!;
+  expect(bright.award?.overallRank).toBeUndefined();
+  expect(relatedProjects(projectEditions, edition.id, bright)[0].shared).toContain("无障碍");
+  expect(new URLSearchParams(editionFilterQuery("Veil", "隐私设计", true)).get("award")).toBe("1");
+});
+
+test("photo intake projects link across editions by shared tags without unsupported awards", () => {
+  const pairs = [
+    ["huskyhack-toronto-2026", "otaghdb", "capy-kondo"],
+    ["aie-code-summit-2026", "capy-kondo", "otaghdb"],
+  ];
+  for (const [editionId, slug, other] of pairs) {
+    const edition = projectEditions.find(value => value.id === editionId)!;
+    const project = edition.projects.find(value => value.slug === slug)!;
+    expect(filterProjectSummaries(edition.projects, "拍照录入", "多物体识别", false).map(value => value.slug)).toEqual([slug]);
+    expect(project.award).toBeUndefined();
+    expect(project.preview).toBeUndefined();
+    const [similar] = relatedProjects(projectEditions, editionId, project);
+    expect(similar.project.slug).toBe(other);
+    expect(similar.shared).toEqual(["拍照录入", "多物体识别", "图像分割"]);
+  }
+});
+
+test("year scan records are unique and award results are separate from project releases", () => {
+  const dates = projectEditions.filter(e => e.dateBasis === "results");
+  expect(dates.map(e => e.id)).toEqual(["claude-opus-48-build-day-2026", "apple-design-awards-2026", "firefly-ai-fashion-lab-2026"]);
+  expect(new Set(projectEditions.map(e => e.id)).size).toBe(projectEditions.length);
+  const projectUrls = projectEditions.flatMap(e => e.projects.map(p => new URL(p.sourceUrl).origin + new URL(p.sourceUrl).pathname));
+  expect(new Set(projectUrls).size).toBe(projectUrls.length);
+  const tokyo = projectEditions.find(e => e.id === "ai-companion-tokyo-2026")!;
+  expect(tokyo.projects).toHaveLength(4);
+  expect(tokyo.projects.every(p => !p.award && !p.preview)).toBe(true);
+  expect(tokyo.projects.find(p => p.slug === "tomodesk")?.summary).toContain("模拟");
+});
+
+test("homepage separates current year from archive, sorts by the latest source date and does not mutate input", () => {
+  const original = [
+    { id: "old", date: "2024-11-21" },
+    { id: "spring", date: "2026-04-01", endDate: "2026-04-02" },
+    { id: "latest", date: "2026-11-28" },
+    { id: "future", date: "2027-03-22" },
+    { id: "cross-year", date: "2025-12-31", endDate: "2026-01-02" },
+  ];
+  expect(splitCompetitionEditions(original, 2026).current.map(entry => entry.id)).toEqual(["latest", "spring", "cross-year"]);
+  expect(splitCompetitionEditions(original, 2026).archived.map(entry => entry.id)).toEqual(["old"]);
+  expect(splitCompetitionEditions(original, 2027).archived[0].id).toBe("latest");
+  expect(original[0].id).toBe("old");
 });

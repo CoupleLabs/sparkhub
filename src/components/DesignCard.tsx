@@ -49,7 +49,7 @@ export default function DesignCard({
           )}
         </div>
         <span>
-          {card.medium} · {card.year}
+          {card.medium}{card.year && ` · ${card.year}`}
         </span>
       </div>
 

@@ -16,12 +16,13 @@ import {
   aiContestToDossier,
   dailyToDossier,
   DossierInspectItem,
-  hackathonProductToDossier,
   pickRandomDossier,
 } from "@/lib/dossier";
 import { ViewDensityMode, WingId } from "@/lib/filters";
 import { useCuratorialFolio } from "@/lib/useCuratorialFolio";
 import { useExhibitionFilters } from "@/lib/useExhibitionFilters";
+
+import type { ProjectEditionSummary } from "@/lib/project-index";
 
 const CuratorialFolioModal = dynamic(
   () => import("@/components/CuratorialFolioModal")
@@ -34,8 +35,12 @@ export type { WingId, ViewDensityMode };
 
 export default function ExhibitionClient({
   children,
+  indexedEditions,
+  competitionYear,
 }: {
   children?: React.ReactNode;
+  indexedEditions: ProjectEditionSummary[];
+  competitionYear: number;
 }) {
   const [folioOpen, setFolioOpen] = useState(false);
   const [inspectingDossier, setInspectingDossier] =
@@ -52,8 +57,6 @@ export default function ExhibitionClient({
     setActiveCategory,
     dailyCategory,
     setDailyCategory,
-    hackathonPlatform,
-    setHackathonPlatform,
     sourceSection,
     setSourceSection,
     searchQuery,
@@ -68,7 +71,7 @@ export default function ExhibitionClient({
     searchStats,
     handleToggleTag,
     handleHeaderNavigate,
-  } = useExhibitionFilters(likedIds);
+  } = useExhibitionFilters(likedIds, indexedEditions);
 
   return (
     <>
@@ -87,6 +90,7 @@ export default function ExhibitionClient({
 
         <QuickViewToolbar
           activeWing={activeWing}
+          editionCount={indexedEditions.length}
           onSelectWing={setActiveWing}
           favoritesOnly={favoritesOnly}
           onToggleFavoritesOnly={() => setFavoritesOnly((prev) => !prev)}
@@ -145,19 +149,8 @@ export default function ExhibitionClient({
         )}
 
         {(activeWing === "all" || activeWing === "hackathons") && (
-          <HackathonSection
-            selectedPlatform={hackathonPlatform}
-            onSelectPlatform={setHackathonPlatform}
-            searchQuery={deferredSearchQuery}
-            onSelectTag={handleToggleTag}
-            likedIds={likedIds}
-            onToggleLike={handleToggleLike}
-            onInspectProduct={(product) =>
-              setInspectingDossier(hackathonProductToDossier(product))
-            }
-            viewMode={viewMode}
-            favoritesOnly={favoritesOnly}
-            forceExpanded={activeWing === "hackathons"}
+          <HackathonSection indexedEditions={indexedEditions} year={competitionYear}
+            searchQuery={deferredSearchQuery} favoritesOnly={favoritesOnly}
           />
         )}
 

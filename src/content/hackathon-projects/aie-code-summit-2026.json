@@ -1,0 +1,25 @@
+{
+  "id": "aie-code-summit-2026",
+  "name": "AIE Code Summit 2026 黑客松",
+  "date": "2026-11-07",
+  "location": "美国旧金山",
+  "officialUrl": "https://cerebralvalley.ai/e/aie-code-2026-hackathon",
+  "galleryUrl": "https://cerebralvalley.ai/e/aie-code-2026-hackathon/hackathon/gallery",
+  "galleryLabel": "查看官方展廊：81 个项目（核查时）",
+  "provenance": "本站精选一件作品。官方展廊的项目总数与入围数不代表本文作品的名次；原型能力来自参赛者描述。",
+  "projects": [
+    {
+      "slug": "capy-kondo",
+      "name": "Capy Kondo",
+      "summary": "参赛原型把一堆二手物品的照片或短视频拆成多条待售草稿，为各件物品整理成色线索和参考价格。交易能力和速度未经本站验证。",
+      "takeaway": "同样是先将一张照片拆成多个物件，但二手场景优先要保留每件物品的成色证据和估价依据，而不是记录共同的收纳位置。",
+      "tags": [
+        "拍照录入",
+        "多物体识别",
+        "图像分割",
+        "二手交易"
+      ],
+      "sourceUrl": "https://cerebralvalley.ai/e/aie-code-2026-hackathon/hackathon/gallery/10"
+    }
+  ]
+}

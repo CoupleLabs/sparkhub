@@ -1,0 +1,102 @@
+{
+  "id": "vexohacks-2026",
+  "name": "VexoHacks · AI 可穿戴黑客松",
+  "date": "2026-11-14",
+  "location": "旧金山 · Y Combinator",
+  "officialUrl": "https://www.vexoai.com/hackathon",
+  "galleryUrl": "https://vexohacks.devpost.com/project-gallery",
+  "provenance": "公开作品页核验后由编辑收录，非自动抓取；奖项按单个项目页标注。",
+  "projects": [
+    {
+      "slug": "watcher",
+      "name": "Watcher",
+      "sourceUrl": "https://devpost.com/software/watcher-3yb6zg",
+      "summary": "把应急人员的语音对话整理成可在仪表盘中阅读的事件信息，原型包含摄像头输入。",
+      "takeaway": "看它如何把连续语音变成可回查的时间线。做类似产品时应该让操作者能判断系统没听见、听错和没有新信息的区别。",
+      "tags": [
+        "语音交互",
+        "多模态",
+        "协作"
+      ],
+      "award": {
+        "label": "总评第一",
+        "overallRank": 1
+      }
+    },
+    {
+      "slug": "veil",
+      "name": "Veil",
+      "sourceUrl": "https://devpost.com/software/veil-6nywez",
+      "summary": "视频隐私原型在画面发出之前遮挡人脸、车牌和地址，并提供语音控制以取消遮挡。",
+      "takeaway": "把保护放到默认路径，把撤销做成明确操作。对做视频工具的人，这比在录制完成后再提醒打码更值得借鉴。",
+      "tags": [
+        "语音交互",
+        "视频处理",
+        "隐私设计"
+      ],
+      "award": {
+        "label": "总评第二 · Deepgram 语音赛道奖",
+        "overallRank": 2
+      }
+    },
+    {
+      "slug": "vocari",
+      "name": "Vocari",
+      "sourceUrl": "https://devpost.com/software/vocari",
+      "summary": "辅助沟通原型尝试用词语首字母和可穿戴设备提供的上下文来推测完整句子，再用语音读出。",
+      "takeaway": "猜测式输入应该始终允许确认、修改和撤销。重点是减少输入负担，不是追求系统自行决定用户要表达什么。",
+      "tags": [
+        "无障碍",
+        "语音交互",
+        "可穿戴"
+      ],
+      "award": {
+        "label": "总评第三 · Stripe 赛道第一",
+        "overallRank": 3
+      }
+    },
+    {
+      "slug": "earshot",
+      "name": "Earshot",
+      "sourceUrl": "https://devpost.com/software/earshot-gz269m",
+      "summary": "参赛团队尝试用人类的语音解释和视频示范来描述要交给机器人的操作任务。",
+      "takeaway": "把行业人员的演示当成编程入口是一种交互方向。先观察它如何确认目标和拆分步骤，不把一次演示当成真实场景可靠性证据。",
+      "tags": [
+        "语音交互",
+        "多模态",
+        "机器人"
+      ],
+      "award": {
+        "label": "Google DeepMind Gemini 4 赛道第一"
+      }
+    },
+    {
+      "slug": "brightblind",
+      "name": "BrightBlind",
+      "sourceUrl": "https://devpost.com/software/brightblind",
+      "summary": "把可穿戴摄像头的视觉信息与音频结合，用语音描述周围环境。作品页展示的是无障碍原型。",
+      "takeaway": "语音反馈设计要提示信息来自哪里、什么时候不确定，并允许快速重复或停止。参赛演示不能验证日常使用安全性。",
+      "tags": [
+        "无障碍",
+        "多模态",
+        "语音交互",
+        "可穿戴"
+      ],
+      "award": {
+        "label": "Google DeepMind Gemini 4 赛道第二"
+      }
+    },
+    {
+      "slug": "x1",
+      "name": "X1",
+      "sourceUrl": "https://devpost.com/software/x1-turn-any-eyeglasses-into-ai-glasses",
+      "summary": "一个能夹在普通眼镜上的硬件原型，配有摄像头、麦克风和扬声器；用户按住按钮再提问。",
+      "takeaway": "用物理动作明确何时采集，比让用户猜摄像头是否常开更容易理解。还可观察这类设计如何反馈开始、结束与失败。",
+      "tags": [
+        "可穿戴",
+        "多模态",
+        "隐私设计"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "firefly-ai-fashion-lab-2026",
+  "name": "Adobe Firefly AI Fashion Lab 2026",
+  "kind": "design-award",
+  "date": "2026-11-19",
+  "dateBasis": "results",
+  "location": "Adobe Firefly 社区 · 线上",
+  "officialUrl": "https://community.adobe.com/announcements-402/meet-the-winners-of-the-firefly-ai-fashion-lab-1656907",
+  "galleryUrl": "https://www.adobe.com/community/gallery/challenges/f9e395d2-50d8-4f00-af6a-494e478739c2",
+  "galleryLabel": "打开 Adobe 官方挑战页（需启用 JavaScript）",
+  "provenance": "日期为官方获奖帖发布日。本站选录一件数字服装设计，不代表实体成衣；主办方另列第二、三名。",
+  "projects": [
+    {
+      "slug": "edward-hollander-runway-look",
+      "name": "Edward Hollander · Runway Look",
+      "sourceUrl": "https://www.adobe.com/community/gallery/assets/723ae03e-e8ed-47fe-8cc2-682010cd0aad?communityId=community_challenges",
+      "summary": "将桦树皮的层叠纹路与琥珀色半透明面料并置。主办方记录的迭代把僵硬的树脂质感改成柔软、有褶皱的硅胶观感。",
+      "takeaway": "局部重做时把指令拆成三类：要改的材质、要保留的透明度和纹路、不能动的姿态与光线。比较版本时就能判断改动是否集中在预期位置。",
+      "tags": [
+        "生成式设计",
+        "服装设计",
+        "局部编辑"
+      ],
+      "award": {
+        "label": "挑战赛第一名",
+        "overallRank": 1,
+        "url": "https://community.adobe.com/announcements-402/meet-the-winners-of-the-firefly-ai-fashion-lab-1656907"
+      }
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { getProjectEdition, projectEditions } from "@/lib/project-catalog";
+import ProjectEditionPage from "@/components/ProjectEditionPage";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,7 +19,7 @@ import ProductBookmarkButton, {
 } from "@/components/ProductBookmarkButton";
 
 export function generateStaticParams() {
-  return hackathonEditions.map((h) => ({ id: h.id }));
+  return [...hackathonEditions, ...projectEditions].map((h) => ({ id: h.id }));
 }
 
 export async function generateMetadata({
@@ -26,6 +28,8 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
+  const indexed = getProjectEdition(id);
+  if (indexed) return { title: `${indexed.name} · 作品索引 | SparkHub`, description: indexed.provenance, alternates: { canonical: buildCanonicalUrl(`/hackathons/${id}`) } };
   const hackathon = getHackathonById(id);
 
   if (!hackathon) {
@@ -73,6 +77,8 @@ export default async function HackathonEditionPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const indexed = getProjectEdition(id);
+  if (indexed) return <ProjectEditionPage edition={indexed} />;
   const hackathon = getHackathonById(id);
 
   if (!hackathon) {
@@ -92,11 +98,11 @@ export default async function HackathonEditionPage({
         <div className="max-w-[1440px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link
-              href="/#hackathons"
+              href="/hackathons/archive"
               className="inline-flex items-center gap-2 text-xs font-mono-meta uppercase tracking-wider text-secondary hover:text-dark transition-colors px-3 py-1.5 rounded-full border border-border bg-surface hover:border-dark"
             >
               <span>←</span>
-              <span>返回黑客松展厅</span>
+              <span>返回往届赛事归档</span>
             </Link>
 
             <span className="text-border hidden sm:inline">/</span>

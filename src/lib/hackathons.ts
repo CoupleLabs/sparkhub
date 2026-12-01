@@ -89,7 +89,7 @@ export const hackathonEditions: HackathonEdition[] = [
     tagline: "释放 Gemini 1.5 Pro / Flash 超长上下文与多模态原生推理潜能",
     description:
       "Google 官方面向全球数万名开发者发起的年度最高规格 AI 创造力竞赛。重点考察多模态输入（音视频、图文、代码）、百万级 Token 超长上下文理解以及自主 Agent 真实可落地的生产力创新。",
-    officialUrl: "https://ai.google.dev/competition",
+    officialUrl: "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-developer-competition-winners/",
     products: [
       {
         id: "jayu-ai-assistant",
@@ -120,7 +120,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "Accessibility API",
         ],
         officialUrl: "https://jonathanouyang.com/jayu",
-        githubUrl: "https://github.com/jonathanouyang/jayu",
         curatorCritique:
           "评审团评价其为‘计算机操控领域的惊鸿一瞥’。它不仅展示了 Gemini 1.5 极高精度的视觉空间推理，更为通用人工智能（AGI）在桌面操作系统上的落地树立了黄金标杆。",
         coverGradient: CURATORIAL_GRADIENTS[0],
@@ -153,7 +152,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "TensorFlow Lite",
         ],
         officialUrl: "https://gazelink.app/",
-        githubUrl: "https://github.com/gazelink/gaze-link-android",
         curatorCritique:
           "科技向善的极致典范。它证明了将轻量级端侧视觉检测与云端超强大脑模型结合，能够产生多么震撼人心的社会价值。",
         coverGradient: CURATORIAL_GRADIENTS[2],
@@ -186,7 +184,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "Next.js",
         ],
         officialUrl: "https://viddyscribe.com/",
-        githubUrl: "https://github.com/viddyscribe/extension",
         curatorCritique:
           "巧妙运用了视音频时间轴上的空隙插值哲学，把原本冷冰冰的无障碍改造变成了如同时光流转般丝滑的视听享受。",
         coverGradient: CURATORIAL_GRADIENTS[1],
@@ -214,7 +211,7 @@ export const hackathonEditions: HackathonEdition[] = [
     tagline: "713 个先锋团队角逐：AI 代理经济、移动原生体验与 ZK 基础设施爆发",
     description:
       "伴随以太坊 Devcon 7 在曼谷召开的全球顶级黑客松，吸引来自 80 多个国家的 2,500+ 名创客。本届赛事最大特色是 AI Agent 深入自治经济体，以及 Telegram 与手机端扫码支付等极具现实落地价值的应用。",
-    officialUrl: "https://ethglobal.com/events/bangkok2024",
+    officialUrl: "https://ethglobal.com/events/bangkok",
     products: [
       {
         id: "daogenie-governance",
@@ -245,7 +242,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "The Graph",
         ],
         officialUrl: "https://ethglobal.com/showcase/daogenie-w4392",
-        githubUrl: "https://github.com/daogenie/daogenie-agent",
         curatorCritique:
           "将政治学协商机制与加密经济原语完美交织，展现了 AI Agent 如何从单纯聊天机器人演进为掌管千万美元金库的数字理性法官。",
         coverGradient: CURATORIAL_GRADIENTS[3],
@@ -278,7 +274,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "Tailwind CSS",
         ],
         officialUrl: "https://ethglobal.com/showcase/ethpark-qr-9y76k",
-        githubUrl: "https://github.com/ethpark-qr/mobile-app",
         curatorCritique:
           "真正解决真实世界物理痛点的教科书级产品。没有虚浮的概念炒作，只有在曼谷街头实测一枪过验的落地快感。",
         coverGradient: CURATORIAL_GRADIENTS[4],
@@ -310,7 +305,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "TypeScript",
         ],
         officialUrl: "https://ethglobal.com/showcase/minidao-tg-821aa",
-        githubUrl: "https://github.com/minidao-tg/telegram-bot",
         curatorCritique:
           "把区块链技术隐藏在几十亿人最习惯的即时通讯窗口背后，是 Web3 走向十亿大众的最佳 UI 范式。",
         coverGradient: CURATORIAL_GRADIENTS[5],
@@ -361,8 +355,7 @@ export const hackathonEditions: HackathonEdition[] = [
         summary:
           "黑客松上线第一周即导致全网交易量暴增的现象级产品。Ore 创造了一种全新的非排他性工作量证明（PoW）算法。与传统比特币‘算力最高者通吃所有奖励’不同，Ore 让每个参与者的每一点算力都能线性换取对应的代币产出，彻底杜绝了 ASIC 巨头垄断。",
         techStack: ["Rust", "Solana Anchor", "Wasm", "TypeScript", "Next.js"],
-        officialUrl: "https://ore.supply/",
-        githubUrl: "https://github.com/harding/ore",
+        officialUrl: "https://ore.com/",
         curatorCritique:
           "它不仅是一段精巧的高性能智能合约代码，更是向数字货币最初愿景发起的一记浪漫诗篇。在浏览器点开它的一瞬间，极客时代的自由脉搏再次跳动。",
         coverGradient: CURATORIAL_GRADIENTS[9],
@@ -389,7 +382,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "专为社交媒体创作者打造的注意力清算市场。创作者可以将自己最精彩的一条推文一键铸造为流动性份额。粉丝可以在联合曲线上买卖该推文的份额，推文传播越广、赞赏越多，早期持有者与作者均可分润。",
         techStack: ["React", "Tailwind CSS", "Solana Web3.js", "Redis"],
         officialUrl: "https://banger.lol/",
-        githubUrl: "https://github.com/banger-lol/core",
         curatorCritique:
           "将 meme 文化、社群认同与金融工程巧妙融合的消费级交互典范，界面排版张力十足，动效极为流畅。",
         coverGradient: CURATORIAL_GRADIENTS[6],
@@ -422,7 +414,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "Rust",
         ],
         officialUrl: "https://meshmap.xyz/",
-        githubUrl: "https://github.com/meshmap/city-champ-app",
         curatorCritique:
           "将原本枯燥的基础设施空间扫描工作，转化成了让人忍不住穿上球鞋走遍城市每个角落的快乐游戏探索。",
         coverGradient: CURATORIAL_GRADIENTS[10],
@@ -481,7 +472,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "AVFoundation",
         ],
         officialUrl: "https://treehacks-2024.devpost.com/submissions/467812-good-samaritan",
-        githubUrl: "https://github.com/good-samaritan-vision/app",
         curatorCritique:
           "在虚实交融的微光中挽救生命。它向全世界展示了空间计算绝不仅仅是用来在客厅看电影的玩具，而是能将专业医学技能瞬间赋予每一个普通人的普惠之光。",
         coverGradient: CURATORIAL_GRADIENTS[0],
@@ -514,7 +504,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "WebGL",
         ],
         officialUrl: "https://skysplat.dev/",
-        githubUrl: "https://github.com/skysplat/skysplat-engine",
         curatorCritique:
           "计算机图形学顶级学术成果与极端工程场景的硬核碰撞，把原本需要渲染数小时的实验室技术直接变成了抢险前线挽救生命的战术地图。",
         coverGradient: CURATORIAL_GRADIENTS[2],
@@ -547,7 +536,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "React",
         ],
         officialUrl: "https://coderepair.dev/",
-        githubUrl: "https://github.com/coderepair-ai/agent",
         curatorCritique:
           "这是 AI 编程助手从‘代码自动补全’跃迁至‘真正工程同行’的关键里程碑，展现了极其成熟的编译与调试底层理解力。",
         coverGradient: CURATORIAL_GRADIENTS[1],
@@ -605,7 +593,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "Tailwind CSS",
         ],
         officialUrl: "https://signalseal.ai/",
-        githubUrl: "https://github.com/signalseal/audit-seal",
         curatorCritique:
           "切中了大模型落地工业界最痛的一根神经。它不再沉迷于炫技‘模型能写多少行代码’，而是冷静严肃地回答‘我们如何百分之百信任这段代码’。",
         coverGradient: CURATORIAL_GRADIENTS[11],
@@ -638,7 +625,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "Gemini 1.5 Pro",
         ],
         officialUrl: "https://scribemind.io/",
-        githubUrl: "https://github.com/scribemind/canvas",
         curatorCritique:
           "无限画布排版极其优美，动画极其克制从容，将无形的语言交流转译为有形的空间拓扑，是交互设计艺术与认知心理学的完美联姻。",
         coverGradient: CURATORIAL_GRADIENTS[12],
@@ -696,7 +682,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "Live Activities",
         ],
         officialUrl: "https://pocketchef.app/",
-        githubUrl: "https://github.com/pocketchef-ai/ios-app",
         curatorCritique:
           "极佳的 iOS 原生体验。巧妙利用了 Dynamic Island（灵动岛）和实时活动来展示烹饪倒计时，把技术温柔地藏在了美食的香气与烟火气背后。",
         coverGradient: CURATORIAL_GRADIENTS[4],
@@ -728,7 +713,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "Llama.cpp on Metal",
         ],
         officialUrl: "https://subtlenote.io/",
-        githubUrl: "https://github.com/subtlenote/local-first-note",
         curatorCritique:
           "在云端工具泛滥且侵犯隐私的喧嚣时代，以沉静克制的设计语言重拾了人与自己思想对话的宁静时刻，质感极其温润。",
         coverGradient: CURATORIAL_GRADIENTS[13],
@@ -786,7 +770,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "Metal",
         ],
         officialUrl: "https://pianoverse.vision/",
-        githubUrl: "https://github.com/pianoverse/visionos-app",
         curatorCritique:
           "当第一个音符伴随着指尖落下、空间粒子在真实木质琴盖上泛起涟漪时，全场评委起立鼓掌。这是物理现实与数字梦境最优雅的交响曲。",
         coverGradient: CURATORIAL_GRADIENTS[1],
@@ -819,7 +802,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "Metal Compute",
         ],
         officialUrl: "https://cellsculpt.bio/",
-        githubUrl: "https://github.com/cellsculpt/cellsculpt-vision",
         curatorCritique:
           "让深奥晦涩的分子生物学化作触手可及的宏伟建筑。它彻底重新定义了科学研究者观察自然真理的维度与范式。",
         coverGradient: CURATORIAL_GRADIENTS[2],
@@ -877,7 +859,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "Vercel SDK",
         ],
         officialUrl: "https://artifactsflow.dev/",
-        githubUrl: "https://github.com/artifactsflow/builder",
         curatorCritique:
           "打通了生成式 AI 与可交付软件之间的‘最后一公里’。让任何一个充满创意的普通人真正体会到了从灵感到上线只需 60 秒的造物快感。",
         coverGradient: CURATORIAL_GRADIENTS[10],
@@ -910,7 +891,6 @@ export const hackathonEditions: HackathonEdition[] = [
           "PostgreSQL",
         ],
         officialUrl: "https://legaleagle.legal/",
-        githubUrl: "https://github.com/legaleagle-ai/contract-analyzer",
         curatorCritique:
           "不仅展示了极其深厚的法律知识图谱理解，更将长文本大模型的能力从‘摘要阅读’升华到了‘战略博弈辅助’的高维境界。",
         coverGradient: CURATORIAL_GRADIENTS[3],

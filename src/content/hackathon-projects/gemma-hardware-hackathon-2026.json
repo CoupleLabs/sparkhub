@@ -1,0 +1,101 @@
+{
+  "id": "gemma-hardware-hackathon-2026",
+  "name": "Google Gemma 硬件黑客松",
+  "date": "2026-10-24",
+  "location": "加州 Hillsborough · AGI House",
+  "officialUrl": "https://huggingface.co/blog/litert-community/gemma-hardware-hackathon-from-trails-to-robots",
+  "galleryUrl": "https://github.com/google-ai-edge/litert-samples/blob/a5ad6a69e782782af24e6b40c0e94f9ae054a099/community/gemma-hardware-hackathon/README.md#3-community-projects-using-litert--litert-lm",
+  "galleryLabel": "查看官方清单：29 个公开 LiteRT 项目",
+  "provenance": "官方清单只覆盖使用 LiteRT 的公开项目；本站精选 6 件。Best Use of LiteRT 名次仅限该赛道，NVIDIA’s Choice 单列，不是全场排行榜。所链演示为主办方列出的原链接，未验证播放。",
+  "projects": [
+    {
+      "slug": "sherpa-survival",
+      "name": "Sherpa Survival",
+      "sourceUrl": "https://github.com/KulkarniAnirudh26/gemini-hackathon-survival-app",
+      "summary": "给徒步者做一个手机上的离线向导：地图包配合 GPS 定位和语音问答。队伍用优胜美地作为演示场景。",
+      "takeaway": "把路线地图和语音问答的知识库做成可替换的地区包。产品还应清楚提示地图何时更新，不能把原型当应急保障。",
+      "tags": [
+        "端侧 AI",
+        "离线地图",
+        "语音交互"
+      ],
+      "award": {
+        "label": "Best Use of LiteRT · 第一名"
+      },
+      "demoUrl": "https://youtube.com/shorts/p-rF7Cr_h_8"
+    },
+    {
+      "slug": "djemma",
+      "name": "DJemma",
+      "sourceUrl": "https://github.com/ddbrx/gemma4-hack-djemma",
+      "summary": "在 Android 上用头部朝向选音、用表情触发音符。Gemma 在设备上根据演奏调整伴奏，不必等待模型才发出每个音。",
+      "takeaway": "把需要即时反馈的手势与可以慢一点的 AI 处理拆开。这样即使伴奏生成慢，演奏也不会跟着停顿。",
+      "tags": [
+        "端侧 AI",
+        "手势交互",
+        "音乐工具",
+        "无障碍"
+      ],
+      "award": {
+        "label": "Best Use of LiteRT · 第二名"
+      },
+      "demoUrl": "https://youtu.be/BJOgSw6m3HI"
+    },
+    {
+      "slug": "wonder-agent",
+      "name": "Wonder Agent",
+      "sourceUrl": "https://github.com/frankdu/hack_android_base",
+      "summary": "用图片、语音和对话帮孩子学英文单词；完成模型下载和设置后，对话可在 Android 手机上运行。",
+      "takeaway": "把语音问答放在单词卡旁，让孩子可以围绕当前单词问例子或读音。原型不代表学习成效已验证。",
+      "tags": [
+        "端侧 AI",
+        "语言学习",
+        "语音交互"
+      ],
+      "award": {
+        "label": "Best Use of LiteRT · 第三名"
+      },
+      "demoUrl": "https://www.youtube.com/shorts/5o3rZJnITXU"
+    },
+    {
+      "slug": "swarmmind",
+      "name": "SwarmMind",
+      "sourceUrl": "https://github.com/kevinhaoaus/gemmahackathon",
+      "summary": "把机械臂任务的本地推理分布在多台设备。团队展示了一台设备掉线后由另一台接续的原型。",
+      "takeaway": "演示里直接断开设备，比展示正常路径更能解释容错价值。接续推理不等于保证物理动作不会重复执行。",
+      "tags": [
+        "端侧 AI",
+        "机器人",
+        "故障转移"
+      ],
+      "award": {
+        "label": "NVIDIA’s Choice"
+      },
+      "demoUrl": "https://youtu.be/xQsxAvnHYsE"
+    },
+    {
+      "slug": "chora-personalos",
+      "name": "Chora-PersonalOS",
+      "sourceUrl": "https://github.com/louisazz/Chora-PersonalOS-2026-DeepMind-AGIHouse-Hackathon",
+      "summary": "把消息和日历事项整理到可延续的浏览器工作区，用户可以查看并修正系统对消息和事项的关联。",
+      "takeaway": "让用户选择更正只影响这条消息、整段对话还是未来匹配规则。这样可修正当前结果，也不必默认改变以后所有归类。",
+      "tags": [
+        "端侧 AI",
+        "个人助理",
+        "可编辑记忆"
+      ]
+    },
+    {
+      "slug": "elsewhere",
+      "name": "Elsewhere",
+      "sourceUrl": "https://github.com/rrwwee/productivity",
+      "summary": "Android 原型在设备上判断用户是否进入容易连续刷新的信息流，再推荐阅读内容。",
+      "takeaway": "给屏幕分析一个明显的暂停入口；判断不确定时不打扰，比每次都弹通知更符合专注工具的目标。",
+      "tags": [
+        "端侧 AI",
+        "注意力管理",
+        "通知设计"
+      ]
+    }
+  ]
+}
