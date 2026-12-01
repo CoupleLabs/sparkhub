@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { footerLinks } from "@/lib/data";
 
-export default function Footer() {
+export default function Footer({ directoryPath = "" }: { directoryPath?: string }) {
   return (
     <footer className="relative overflow-hidden bg-darkroom-deep text-surface px-6 lg:px-12 pt-16 pb-12">
       <div className="max-w-[1440px] mx-auto space-y-14">
@@ -29,9 +30,9 @@ export default function Footer() {
 
           {/* Right: Curatorial Directory Columns */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-10 sm:gap-16">
-            <FooterColumn no="I" title="展馆导览" links={footerLinks.browse} />
-            <FooterColumn no="II" title="先锋赛事" links={footerLinks.contest} />
-            <FooterColumn no="III" title="灵感信源" links={footerLinks.about} />
+            <FooterColumn directoryPath={directoryPath} no="I" title="展馆导览" links={footerLinks.browse} />
+            <FooterColumn directoryPath={directoryPath} no="II" title="先锋赛事" links={footerLinks.contest} />
+            <FooterColumn directoryPath={directoryPath} no="III" title="灵感信源" links={footerLinks.about} />
           </div>
         </div>
 
@@ -48,10 +49,12 @@ export default function Footer() {
 }
 
 function FooterColumn({
+  directoryPath,
   no,
   title,
   links,
 }: {
+  directoryPath: string;
   no: string;
   title: string;
   links: { label: string; href: string }[];
@@ -65,16 +68,16 @@ function FooterColumn({
       {links.map((link) => {
         const isExternal = link.href.startsWith("http");
         return (
-          <a
+          <Link
             key={link.label}
-            href={link.href}
+            href={isExternal ? link.href : directoryPath + link.href}
             target={isExternal ? "_blank" : undefined}
             rel={isExternal ? "noopener noreferrer" : undefined}
             className="text-[13px] text-white/60 hover:text-white transition-colors inline-flex items-center gap-1"
           >
             <span>{link.label}</span>
             {isExternal && <span className="text-[10px] opacity-60">↗</span>}
-          </a>
+          </Link>
         );
       })}
     </div>

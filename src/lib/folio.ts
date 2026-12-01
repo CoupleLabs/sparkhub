@@ -5,6 +5,7 @@ import {
   featuredCards,
 } from "./data";
 import { allHackathonProducts } from "./hackathons";
+import { sourceProductDetailPath, productSources, sourcePath } from "./source-products";
 import { inspirationSources } from "./sources";
 
 export interface FolioItem {
@@ -58,6 +59,7 @@ export function getFolioItems(likedIds: readonly string[], projects: readonly Se
         summary: d.summary,
         tags: d.tags,
         href: d.href,
+        detailPath: sourceProductDetailPath(d.id),
         accent: d.accent,
       });
     }
@@ -119,6 +121,7 @@ export function getFolioItems(likedIds: readonly string[], projects: readonly Se
         summary: s.summary,
         tags: s.focus,
         href: s.url,
+        detailPath: productSources.some(source => source.id === s.id) ? sourcePath(s.id) : undefined,
         accent: "yellow",
       });
     }
@@ -144,7 +147,7 @@ export function buildFolioMarkdown(
     if (item.tags.length > 0) {
       md += `- **标签**：${item.tags.map((t) => `#${t}`).join(" ")}\n`;
     }
-    if (item.detailPath) md += `- **作品详情**：${siteUrl.replace(/\/+$/, "")}${item.detailPath}\n`;
+    if (item.detailPath) md += `- **${item.type === "source" ? "网站详情" : "作品详情"}**：${siteUrl.replace(/\/+$/, "")}${item.detailPath}\n`;
     if (item.href) {
       md += `- **直达链接**：${item.href}\n`;
     }

@@ -230,7 +230,7 @@ export default async function HackathonEditionPage({
                         {prd.techStack.slice(0, 4).map((tech) => (
                           <Link
                             key={tech}
-                            href={`/?q=${encodeURIComponent(tech)}`}
+                            href={`/catalog?q=${encodeURIComponent(tech)}`}
                             className="px-2 py-0.5 rounded text-[11px] font-mono-meta bg-bg-light text-muted border border-border/80 hover:bg-dark hover:text-surface hover:border-dark transition-colors"
                           >
                             #{tech}
@@ -273,7 +273,7 @@ export default async function HackathonEditionPage({
         </div>
       </main>
 
-      <Footer />
+      <Footer directoryPath="/catalog" />
     </div>
   );
 }

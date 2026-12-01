@@ -1,12 +1,19 @@
-import type { DailyCurationItem } from "../../lib/data";
+import { defineSourceProduct } from "../../lib/source-product-record";
 
 export const discoveryCurations = [
-  {
+  defineSourceProduct({
     id: "bg-be-gone",
+    galleryUrl: "https://github.com/cristeigabriela/bg-be-gone/blob/HEAD/media/single.png",
+    topicId: "image-workflows",
+    strength: "自动分割后保留可编辑蒙版，适合一批素材中的边缘返修。",
+    tradeoff: "遇到细发丝或透明边缘，仍需为人工修整留出时间。",
     issueNo: "CURATION · 27",
-    category: "product",
+    sourceId: "show-hn",
+    discussionUrl: "https://news.ycombinator.com/item?id=50711166",
+    actionLabel: "查看原始版本说明",
     categoryLabel: "开源原型 · 批量影像",
-    title: "bg-be-gone：批量抠图也能手动修边",
+    name: "bg-be-gone",
+    tagline: "批量抠图也能手动修边",
     creatorOrHost: "Gabriela Cristei · Show HN",
     summary: "按项目文档，这款本地工具能移除背景或圈选特定物体，自动分割先生成可修正的蒙版。批处理保留原图，单个文件出错不妨碍其余文件。v1.2.0 提供 Windows 和 Linux 安装包；未实测。",
     curatorNote: "值得照搬的是顺序：先让模型给初稿，把加回和擦除边缘放在同一个编辑面板，再让用户决定是否保留。批量流程最好还能一眼看出哪些图片需要补救。",
@@ -14,13 +21,19 @@ export const discoveryCurations = [
     accent: "purple",
     href: "https://github.com/cristeigabriela/bg-be-gone/releases/tag/v1.2.0",
     sourceName: "原始版本说明",
-  },
-  {
+  }),
+  defineSourceProduct({
     id: "episode-landing-page-experiments",
+    topicId: "design-to-product",
+    strength: "把页面变体、目标人群与指标放进同一套实验流程。",
+    tradeoff: "访客量少时难以判断变体优劣；实验前要先定义成功指标。",
     issueNo: "CURATION · 28",
-    category: "product",
+    sourceId: "product-hunt-daily",
+    discussionUrl: "https://www.producthunt.com/products/episode-2",
+    actionLabel: "查看官方产品演示",
     categoryLabel: "产品案例 · 落地页实验",
-    title: "Episode：从生成落地页到真实访客实验",
+    name: "Episode",
+    tagline: "从生成落地页到真实访客实验",
     creatorOrHost: "Episode · Product Hunt 发布",
     summary: "Episode 官网演示了从 Figma 或 Claude Design 导入页面、编辑变体，以及设定目标人群、主要指标和流量分配的流程。示例数据来自厂商演示，不代表实际转化效果。",
     curatorNote: "测试前先说清让谁看到、观察什么行为、分多少流量。实验结束后只应用验证过的首屏改动，不必把整页一起换掉。",
@@ -28,5 +41,5 @@ export const discoveryCurations = [
     accent: "green",
     href: "https://www.useepisode.com/",
     sourceName: "官方产品演示",
-  },
-] satisfies DailyCurationItem[];
+  }),
+];

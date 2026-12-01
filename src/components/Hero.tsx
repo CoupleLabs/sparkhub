@@ -12,11 +12,13 @@ const tagColors: Record<string, string> = {
 interface HeroProps {
   searchQuery?: string;
   onSearchChange?: (value: string) => void;
+  onSubmitSearch?: () => void;
 }
 
 export default function Hero({
   searchQuery = "",
   onSearchChange,
+  onSubmitSearch,
 }: HeroProps) {
   return (
     <section
@@ -96,6 +98,7 @@ export default function Hero({
                   value={searchQuery}
                   onChange={(e) => onSearchChange?.(e.target.value)}
                   onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.nativeEvent.isComposing) onSubmitSearch?.();
                     if (e.key === "Escape" && searchQuery) {
                       onSearchChange?.("");
                     }

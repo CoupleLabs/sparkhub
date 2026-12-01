@@ -1,3 +1,4 @@
+import { findProductTopic, normalizeBuildQuery } from "./product-topics";
 import {
   aiContestCards,
   AIContestCard,
@@ -134,19 +135,23 @@ export function filterDailyCurations(
   likedIds: string[] = []
 ): DailyCurationItem[] {
   const normalized = query.trim().toLowerCase();
+  const intent = normalizeBuildQuery(query);
+  const topic = findProductTopic(query);
   return dailyCurations.filter(
     (item) =>
       (category === "all" || item.category === category) &&
       (!favoritesOnly || likedIds.includes(item.id)) &&
       (!normalized ||
+        ("sourceId" in item && topic?.id === item.topicId) ||
         [
+          ...("sourceId" in item ? [item.strength, item.tradeoff] : []),
           item.title,
           item.creatorOrHost,
           item.summary,
           item.curatorNote,
           item.sourceName,
           ...item.tags,
-        ].some((value) => value.toLowerCase().includes(normalized)))
+        ].some((value) => value.toLowerCase().includes(normalized) || value.toLowerCase().includes(intent)))
   );
 }
 

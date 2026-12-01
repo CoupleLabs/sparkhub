@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { sourceProductDetailPath } from "@/lib/source-products";
 import { useMemo, useState } from "react";
 import { filterDailyCurations } from "@/lib/filters";
 import {
@@ -196,7 +197,7 @@ export default function DailyCurationsSection({
                 const folioNumber = String(idx + 1).padStart(2, "0");
                 const isLiked = likedIds.includes(item.id);
                 const archivePath = item.id === "vexohacks-2026-wearables" ? "/hackathons/vexohacks-2026"
-                  : item.id === "veil-vexohacks-prototype" ? "/hackathons/vexohacks-2026/projects/veil" : undefined;
+                  : item.id === "veil-vexohacks-prototype" ? "/hackathons/vexohacks-2026/projects/veil" : sourceProductDetailPath(item.id);
 
                 return (
                   <article

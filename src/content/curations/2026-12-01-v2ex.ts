@@ -1,12 +1,19 @@
-import type { DailyCurationItem } from "../../lib/data";
+import { defineSourceProduct } from "../../lib/source-product-record";
 
 export const v2exCurations = [
-  {
+  defineSourceProduct({
     id: "paperlens-ocr-review",
+    projectUrl: "https://github.com/fatelei/paperlens",
+    galleryUrl: "https://github.com/fatelei/paperlens/blob/HEAD/docs/images/paragraph-review.jpg",
+    topicId: "image-workflows",
+    strength: "把原图与待核对的段落放在一起，适合扫描件校对。",
+    tradeoff: "疑似错误仍要逐段确认，长文档的复核时间要算入流程。",
     issueNo: "CURATION · 29",
-    category: "product",
+    sourceId: "v2ex-share-creation",
+    actionLabel: "阅读作者原帖",
     categoryLabel: "开源产品 · 文档校对",
-    title: "PaperLens：先定位疑似识别错误，再逐段校对",
+    name: "PaperLens",
+    tagline: "先定位疑似识别错误，再逐段校对",
     creatorOrHost: "fatelei · V2EX 分享创造",
     summary: "作者展示了一个本地 OCR 工作流：识别扫描稿后，单独标出待复核段落，让用户回到原图修改，再导出校对后的文字。首次需联网下载模型；v0.5.19 提供 Apple Silicon Mac 与 Windows x64 安装包，作者称 Windows 实机验证仍有限。",
     curatorNote: "自动核验的作用是把人带到可能有错的地方，而不是替人确认整份文档。保留原始识别结果和原图位置，才方便比较和撤销。",
@@ -14,13 +21,24 @@ export const v2exCurations = [
     accent: "green",
     href: "https://www.v2ex.com/t/1260950",
     sourceName: "作者原帖与版本链接",
-  },
-  {
+  }),
+  defineSourceProduct({
     id: "layerive-image-variants",
+    projectUrl: "https://github.com/newljs/Layerive",
+    screenshot: {
+      file: "layerive", alt: "Layerive 的项目工作区、画布与对话面板",
+      credit: "Layerive 项目", url: "https://github.com/newljs/Layerive#screenshots",
+      licenseUrl: "https://github.com/newljs/Layerive/blob/HEAD/LICENSE",
+    },
+    topicId: "image-workflows",
+    strength: "从同一张底图分别试不同提示词，容易横向比较改动。",
+    tradeoff: "批量试图会放大模型调用成本，需要事先配置服务。",
     issueNo: "CURATION · 30",
-    category: "product",
+    sourceId: "v2ex-share-creation",
+    actionLabel: "阅读作者原帖",
     categoryLabel: "开源产品 · 影像工作流",
-    title: "Layerive：从同一张原图批量生成不同改法",
+    name: "Layerive",
+    tagline: "从同一张原图批量生成不同改法",
     creatorOrHost: "ljspython · V2EX 分享创造",
     summary: "作者演示了让一组提示词分别修改同一张原图，并把参考图拖到要修改的位置。作品、提示词和历史保存在本机；模型请求走自行配置的服务，可能产生费用，不等于离线生成。",
     curatorNote: "给创作者试方向时，让每个方案都从原图出发，而不是接着上次结果继续改。这样更容易横向比较，也不怕前一次失手污染所有后续版本。",
@@ -28,5 +46,5 @@ export const v2exCurations = [
     accent: "purple",
     href: "https://www.v2ex.com/t/1246056",
     sourceName: "作者原帖与原始仓库",
-  },
-] satisfies DailyCurationItem[];
+  }),
+];

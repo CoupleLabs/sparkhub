@@ -471,7 +471,7 @@ for (const width of [1280, 390]) {
 }
 
 for (const width of [1280, 390]) {
-  test(`current-year homepage keeps 2024 Gemini competition in a separate archive at ${width}px`, async ({ page }) => {
+  test(`current-year catalog keeps 2024 Gemini competition in a separate archive at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const wing = page.locator("#hackathons");
     await expect(wing.getByRole("heading", { name: /^(今年的|最近收录的)黑客松与设计大赛$/ })).toBeVisible();
@@ -525,6 +525,7 @@ for (const width of [1280, 390]) {
   test(`creative collection ties dated talks to an undated case at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const articles = page.locator("#daily-curations article");
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("Samuel Colvin");
     const colvin = articles.filter({ hasText: "Samuel Colvin" });
     await expect(colvin.locator("time")).toHaveAttribute("datetime", "2026-10-16");
     await expect(colvin.getByRole("link", { name: /主办方回放/ })).toHaveAttribute("href", /agentengineering.world\/gallery\//);
@@ -587,6 +588,49 @@ for (const width of [1280, 390]) {
 }
 
 for (const width of [1280, 390]) {
+  test(`browse Product Hunt and Show HN collections at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 667 });
+    for (const collection of [
+      {
+        name: "Product Hunt 每日榜", sourceId: "product-hunt-daily",
+        products: ["Episode", "desigma", "Magic Patterns", "Kodo"], slug: "episode-landing-page-experiments",
+        discussion: "https://www.producthunt.com/products/episode-2",
+      },
+      {
+        name: "Show HN New", sourceId: "show-hn",
+        products: ["bg-be-gone"], slug: "bg-be-gone",
+        discussion: "https://news.ycombinator.com/item?id=50711166",
+      },
+    ]) {
+      const sourcePath = `/sources/${collection.sourceId}`;
+      const productPath = `/products/${collection.slug}`;
+      const name = collection.products[0];
+      await page.goto("/");
+      await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill(collection.name);
+      const sourceLink = page.locator("#sources").getByRole("link", { name: new RegExp(collection.name) });
+      await sourceLink.click();
+      await expect(page).toHaveURL(sourcePath);
+      await expect(page.getByRole("heading", { level: 3 })).toHaveText(collection.products);
+      await page.getByRole("link", { name: new RegExp(name) }).click();
+      await expect(page).toHaveURL(productPath);
+      await page.reload();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+      await expect(page.getByRole("link", { name: /查看发布讨论/ })).toHaveAttribute("href", collection.discussion);
+      await page.getByRole("button", { name: `收藏 ${name}`, exact: true }).click();
+      await page.getByRole("link", { name: new RegExp(`← ${collection.name}`) }).click();
+      await expect(page.locator(`a[href="${productPath}"]`)).toBeInViewport();
+      await page.getByTitle("打开我的策展画夹").click();
+      await page.getByRole("dialog").locator(`a[href="${productPath}"]`).click();
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
+      await page.getByRole("link", { name: "SparkHub", exact: true }).click();
+      await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill(name);
+      await expect(page.locator("#daily-curations").getByRole("link", { name: new RegExp(`^${name}`) })).toHaveAttribute("href", productPath);
+      await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("");
+    }
+  });
+}
+
+for (const width of [1280, 390]) {
   test(`V2EX discovery leads to searchable and bookmarkable product evidence at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 900 });
     const atlas = page.locator("#sources");
@@ -644,7 +688,7 @@ for (const width of [1280, 390]) {
     expect(note).toContain("https://github.com/A-Shalchian/otaghdb/");
     await dialog.getByRole("link", { name: /作品详情/ }).click();
     await expect(dialog).toHaveCount(0);
-    await page.goto("/");
+    await page.goto("/catalog");
     await page.getByRole("button", { name: /只看已收藏/ }).click();
     await expect(wing.getByRole("link", { name: /^OtaghDB/ })).toBeVisible();
     await expect(wing.getByRole("link", { name: /^Capy Kondo/ })).toHaveCount(0);
@@ -703,3 +747,85 @@ for (const width of [1280, 390]) {
     }
   });
 }
+
+for (const width of [1280, 390]) {
+  test(`homepage → V2EX → product details at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 667 });
+    await page.goto("/");
+    await page.locator("#sources").getByRole("button", { name: /新品与原型发现/ }).click();
+    await page.locator("#sources").getByRole("link", { name: /V2EX · 分享创造/ }).click();
+    await expect(page).toHaveURL(/\/sources\/v2ex-share-creation$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("V2EX · 分享创造");
+
+    const paper = page.getByRole("link", { name: /PaperLens/ });
+    await paper.click();
+    await expect(page).toHaveURL(/\/products\/paperlens-ocr-review$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("PaperLens");
+    await page.getByRole("button", { name: "收藏 PaperLens", exact: true }).click();
+    await page.reload();
+    await expect(page.getByRole("link", { name: /阅读作者原帖/ })).toHaveAttribute("href", "https://www.v2ex.com/t/1260950");
+    await page.getByRole("link", { name: /← V2EX/ }).click();
+    await expect(paper).toBeInViewport();
+    await page.getByRole("link", { name: /Layerive/ }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Layerive");
+    await expect(page.getByRole("link", { name: /阅读作者原帖/ })).toHaveAttribute("href", "https://www.v2ex.com/t/1246056");
+
+    await page.getByTitle("打开我的策展画夹").click();
+    await page.getByRole("dialog").getByRole("link", { name: /作品详情/ }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("PaperLens");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await page.goto("/?q=PaperLens");
+    await page.locator("#daily-curations").getByRole("link", { name: /^PaperLens/ }).click();
+    await expect(page).toHaveURL(/\/products\/paperlens-ocr-review$/);
+  });
+}
+
+for (const width of [390, 1280]) {
+  test(`home restores the exhibition and five wings at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 780 });
+    await expect(page.locator("#top h1")).toContainText("发现灵感");
+    await expect(page.getByLabel("包豪斯几何星盘构成艺术")).toBeVisible();
+    await expect(page.getByRole("region", { name: "快捷浏览与视图控制栏" })).toBeVisible();
+    const ids = await page.locator("main section[id]").evaluateAll(nodes => nodes.map(node => node.id));
+    expect(ids).toEqual(["top", "daily-curations", "categories", "featured", "hackathons", "ai-contests", "sources"]);
+    await expect(page.locator("footer").getByRole("link", { name: "每日策展" })).toHaveAttribute("href", "#daily-curations");
+    await page.goto("/catalog");
+    await expect(page.getByRole("heading", { name: "完整馆藏目录" })).toBeVisible();
+    await page.getByRole("link", { name: "返回策展首页" }).click();
+    await expect(page).toHaveURL("/");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
+
+
+for (const query of ["我想做一个日记本", "记事本"]) {
+  test(`research similar products from the home search: ${query}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(page.getByLabel("包豪斯几何星盘构成艺术")).toBeVisible();
+    const search = page.getByRole("textbox", { name: "全馆检索", exact: true });
+    await search.fill(query);
+    await search.press("Enter");
+    await expect(page).toHaveURL("/topics/journals-and-notes");
+    await expect(page.locator("main h3")).toHaveText(["RedNotebook", "Joplin", "QOwnNotes"]);
+    for (const img of await page.locator("main img").all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    }
+    await page.getByRole("link", { name: "RedNotebook", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "取舍" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /访问产品官网/ })).toHaveAttribute("href", "https://rednotebook.app/");
+    await page.getByRole("link", { name: /Joplin ·/ }).first().click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Joplin");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
+
+test("read successive projects in one hackathon", async ({ page }) => {
+  await page.goto("/hackathons/ai-companion-tokyo-2026");
+  await page.getByRole("link", { name: "Nihongo Quest" }).click();
+  await page.getByRole("link", { name: /下一件 · Tomodesk/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tomodesk");
+  await page.getByRole("link", { name: /上一件 · Nihongo Quest/ }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nihongo Quest");
+});

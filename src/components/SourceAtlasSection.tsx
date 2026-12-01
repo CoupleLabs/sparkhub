@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { productSources, sourcePath } from "@/lib/source-products";
 import { useMemo, useState } from "react";
 import {
   coreSources,
@@ -242,7 +244,9 @@ export default function SourceAtlasSection({
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
                             <h4 className="font-editorial text-lg font-bold text-dark group-hover:text-accent transition-colors">
-                              {source.name}
+                              {productSources.some(item => item.id === source.id) ? (
+                                <Link href={sourcePath(source.id)} className="hover:underline">{source.name} <span aria-hidden="true">→</span></Link>
+                              ) : source.name}
                             </h4>
                             {source.core && (
                               <span className="px-1.5 py-0.2 rounded bg-accent-light text-accent text-[9px] font-mono-meta border border-accent/25">

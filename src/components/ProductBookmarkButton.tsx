@@ -90,7 +90,7 @@ export function DetailFolioButton() {
           likedIds={likedIds}
           onToggleLike={toggleLike}
           onClearAll={clearLikes}
-          onSelectTag={(tag) => router.push(`/?q=${encodeURIComponent(tag)}`)}
+          onSelectTag={(tag) => router.push(`/catalog?q=${encodeURIComponent(tag)}`)}
         />
       )}
     </>
