@@ -1,3 +1,4 @@
+import { december01Curations } from "../content/curations/2026-12-01";
 import { november30Curations } from "../content/curations/2026-11-30";
 import { CURATORIAL_GRADIENTS, CuratorialGradient } from "./palettes";
 
@@ -404,6 +405,7 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...december01Curations,
   ...november30Curations,
   {
     id: "c13",

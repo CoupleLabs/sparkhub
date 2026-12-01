@@ -141,6 +141,7 @@ export function filterDailyCurations(
       (!normalized ||
         [
           item.title,
+          item.creatorOrHost,
           item.summary,
           item.curatorNote,
           item.sourceName,

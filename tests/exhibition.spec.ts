@@ -155,7 +155,7 @@ for (const mobile of [false, true]) {
     const content = await readFile((await download.path())!, "utf8");
     expect(content).toContain("典藏总量：5");
     expect(content.match(/^### /gm)).toHaveLength(5);
-    for (const text of [featuredTitle, "VexoHacks", "Jayu (自由)", "Midjourney 建筑概念设计", "Mobbin", "**标签**", "https://mobbin.com/"]) expect(content).toContain(text);
+    for (const text of [featuredTitle, "Lovable", "Jayu (自由)", "Midjourney 建筑概念设计", "Mobbin", "**标签**", "https://mobbin.com/"]) expect(content).toContain(text);
     await download.saveAs(test.info().outputPath(download.suggestedFilename()));
   });
 }
@@ -279,8 +279,8 @@ test("invalid cat and source URL query params fall back to all without emptying 
 test("quick view bar progressive disclosure, wing focus, compact view and favorites-only filter work", async ({ page }) => {
   // Progressive disclosure defaults to 6 items in daily-curations and expands on click
   await expect(page.locator("#daily-curations h3")).toHaveCount(6);
-  await page.getByRole("button", { name: /展开全部 21 条漫游志/ }).click();
-  await expect(page.locator("#daily-curations h3")).toHaveCount(21);
+  await page.getByRole("button", { name: /展开全部 23 条漫游志/ }).click();
+  await expect(page.locator("#daily-curations h3")).toHaveCount(23);
   await page.getByRole("button", { name: /收起部分漫游志/ }).click();
   await expect(page.locator("#daily-curations h3")).toHaveCount(6);
 
@@ -288,7 +288,7 @@ test("quick view bar progressive disclosure, wing focus, compact view and favori
   const toolbar = page.getByRole("region", { name: "快捷浏览与视图控制栏" });
   await toolbar.getByRole("button", { name: /01 每日漫游/ }).click();
   await expect(page.locator("#featured")).toHaveCount(0);
-  await expect(page.locator("#daily-curations h3")).toHaveCount(21);
+  await expect(page.locator("#daily-curations h3")).toHaveCount(23);
   await toolbar.getByRole("button", { name: /全部展区/ }).click();
   await expect(page.locator("#featured")).toBeVisible();
 
@@ -480,6 +480,21 @@ for (const width of [1280, 390]) {
     await page.getByRole("link", { name: "Airwwave" }).click();
     await page.getByRole("link", { name: "DJemma" }).click();
     await expect(page.getByRole("link", { name: "Airwwave" })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`conference talk can be found, sourced and saved at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("Kush Agrawal");
+    const card = page.locator("#daily-curations article").filter({ hasText: "Duolingo" });
+    await expect(card).toHaveCount(1);
+    await expect(card.locator("time")).toHaveAttribute("datetime", "2026-11-11");
+    await expect(card.getByRole("link", { name: /讲稿与回放/ })).toHaveAttribute("href", "https://ai.engineer/code/2026/talks/online-duolingo-tests");
+    await card.getByRole("button", { name: /^收藏 Duolingo/ }).click();
+    await page.reload();
+    await expect(card.getByRole("button", { name: /^收藏 Duolingo/ })).toHaveAttribute("aria-pressed", "true");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }

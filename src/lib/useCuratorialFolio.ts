@@ -12,6 +12,7 @@ export const VALID_FOLIO_IDS: ReadonlySet<string> = new Set([
   "1", "2", "3", "4", "5", "6", "7", "8",
   "9", "10", "11", "12", "13", "14", "15", "16",
   // Daily curations (Wing I)
+  "aie-code-2026-lovable-long-running-agents", "aie-code-2026-duolingo-ios-test-workflow",
   "vexohacks-2026-wearables", "hoverstates-web-inspiration", "veil-vexohacks-prototype",
   "c13", "c14", "c15", "c16", "c17", "c18",
   "c9", "c10", "c11", "c12",
