@@ -1,10 +1,17 @@
 import { test, expect, Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import { dailyCurations } from "../src/lib/data";
 
 const storageKey = "sparkhub:curatorial-folio";
 const featuredTitle = "FinTech 秩序感资产叙事仪表盘";
 const featuredOpener = (page: Page) => page.getByRole("button", { name: `查看展品 ${featuredTitle} 详情` });
 const dailyOpener = (page: Page) => page.locator("#daily-curations").getByRole("button", { name: /^FlowFest 2025/ });
+async function revealDailyOpener(page: Page) {
+  const opener = dailyOpener(page);
+  if (!(await opener.isVisible())) await page.getByRole("button", { name: /展开全部 .* 条漫游志/ }).click();
+  return opener;
+}
+
 let runtimeErrors: string[] = [];
 
 test.beforeEach(async ({ page }) => {
@@ -71,7 +78,7 @@ test("invalid stored bookmarks are ignored and can be replaced", async ({ page }
 });
 
 test("all dialog types contain keyboard focus and restore their opener", async ({ page }) => {
-  const openers = [featuredOpener(page), dailyOpener(page), page.locator("#ai-contests h3 button").first(), page.getByTitle("打开我的策展画夹")];
+  const openers = [featuredOpener(page), await revealDailyOpener(page), page.locator("#ai-contests h3 button").first(), page.getByTitle("打开我的策展画夹")];
   for (const opener of openers) {
     await opener.click();
     const dialog = page.getByRole("dialog");
@@ -103,7 +110,7 @@ test("featured navigation, modal bookmarks, backdrop and tag search still work",
   await expect(dialog.getByRole("button", { name: /SAVED/ })).toBeVisible();
   await dialog.click({ position: { x: 2, y: 2 } });
   await expect(dialog).toHaveCount(0);
-  await dailyOpener(page).click();
+  await (await revealDailyOpener(page)).click();
   await dialog.getByRole("button", { name: "#Awwwards", exact: true }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page.getByRole("textbox", { name: "全馆检索", exact: true })).toHaveValue("Awwwards");
@@ -136,9 +143,10 @@ for (const viewport of [{ width: 390, height: 667 }, { width: 320, height: 568 }
 for (const mobile of [false, true]) {
   test(`Markdown download includes all five types of bookmarks (${mobile ? "mobile" : "desktop"})`, async ({ page }) => {
     if (mobile) await page.setViewportSize({ width: 390, height: 667 });
-    for (const id of ["featured", "daily-curations", "ai-contests", "sources"]) {
+    for (const id of ["featured", "ai-contests", "sources"]) {
       await page.locator(`#${id} button[aria-label^="收藏"]`).first().click();
     }
+    await page.getByRole("button", { name: /^收藏 Lovable/ }).click();
     await page.goto("/products/jayu-ai-assistant");
     await page.getByRole("button", { name: "收藏 Jayu (自由)", exact: true }).first().click();
     await page.goto("/");
@@ -165,7 +173,7 @@ test("copy citation writes the actual clipboard and resets on another item", asy
   await page.bringToFront();
   const previous = await page.evaluate(() => navigator.clipboard.readText());
   try {
-    await dailyOpener(page).click();
+    await (await revealDailyOpener(page)).click();
     const dialog = page.getByRole("dialog");
     const title = await dialog.locator("h3").innerText();
     const href = await dialog.getByRole("link").getAttribute("href");
@@ -191,7 +199,7 @@ for (const failure of ["denied", "unavailable"]) {
     await page.evaluate((mode) => {
       Object.defineProperty(navigator, "clipboard", { configurable: true, value: mode === "unavailable" ? undefined : { writeText: () => Promise.reject(new DOMException("Denied", "NotAllowedError")) } });
     }, failure);
-    await dailyOpener(page).click();
+    await (await revealDailyOpener(page)).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("button", { name: /复制学术引文/ }).click();
     await expect(dialog.getByRole("status")).toContainText("复制失败");
@@ -279,8 +287,8 @@ test("invalid cat and source URL query params fall back to all without emptying 
 test("quick view bar progressive disclosure, wing focus, compact view and favorites-only filter work", async ({ page }) => {
   // Progressive disclosure defaults to 6 items in daily-curations and expands on click
   await expect(page.locator("#daily-curations h3")).toHaveCount(6);
-  await page.getByRole("button", { name: /展开全部 23 条漫游志/ }).click();
-  await expect(page.locator("#daily-curations h3")).toHaveCount(23);
+  await page.getByRole("button", { name: `展开全部 ${dailyCurations.length} 条漫游志` }).click();
+  await expect(page.locator("#daily-curations h3")).toHaveCount(dailyCurations.length);
   await page.getByRole("button", { name: /收起部分漫游志/ }).click();
   await expect(page.locator("#daily-curations h3")).toHaveCount(6);
 
@@ -288,7 +296,7 @@ test("quick view bar progressive disclosure, wing focus, compact view and favori
   const toolbar = page.getByRole("region", { name: "快捷浏览与视图控制栏" });
   await toolbar.getByRole("button", { name: /01 每日漫游/ }).click();
   await expect(page.locator("#featured")).toHaveCount(0);
-  await expect(page.locator("#daily-curations h3")).toHaveCount(23);
+  await expect(page.locator("#daily-curations h3")).toHaveCount(dailyCurations.length);
   await toolbar.getByRole("button", { name: /全部展区/ }).click();
   await expect(page.locator("#featured")).toBeVisible();
 
@@ -495,6 +503,25 @@ for (const width of [1280, 390]) {
     await card.getByRole("button", { name: /^收藏 Duolingo/ }).click();
     await page.reload();
     await expect(card.getByRole("button", { name: /^收藏 Duolingo/ })).toHaveAttribute("aria-pressed", "true");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`creative collection ties dated talks to an undated case at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const articles = page.locator("#daily-curations article");
+    const colvin = articles.filter({ hasText: "Samuel Colvin" });
+    await expect(colvin.locator("time")).toHaveAttribute("datetime", "2026-10-16");
+    await expect(colvin.getByRole("link", { name: /主办方回放/ })).toHaveAttribute("href", /agentengineering.world\/gallery\//);
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("批量影像");
+    const artcraft = articles.filter({ hasText: "Brandon Thomas" });
+    await expect(artcraft.locator("time")).toHaveAttribute("datetime", "2026-11-12");
+    await expect(artcraft.getByRole("link", { name: /讲稿与回放/ })).toHaveAttribute("href", /\/talks\/brandon-thomas$/);
+    const figma = articles.filter({ hasText: "Figma Brand Studio" });
+    await expect(figma.getByRole("heading")).toBeVisible();
+    await expect(figma.locator("time")).toHaveCount(0);
+    await expect(figma.getByRole("link", { name: /品牌团队图文/ })).toHaveAttribute("href", /figma.com\/blog\/the-visual-identity-behind-config-2026/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }
