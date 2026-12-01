@@ -1,0 +1,36 @@
+name: SparkHub browser acceptance
+
+on:
+  push:
+    branches: ["maintenance/launch-discovery-2026-12-01"]
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint && npm run typecheck && npm run test:unit
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- tests/exhibition.spec.ts
+        env:
+          SPARKHUB_PREVIEW_SCREENSHOTS: "1"
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /sparkhub
+          NEXT_PUBLIC_SITE_URL: https://couplelabs.github.io/sparkhub/
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: sparkhub-browser-evidence
+          path: test-results/
