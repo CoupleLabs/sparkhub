@@ -1,5 +1,12 @@
 export const productTopics = [
   {
+    id: "brainstorming", title: "脑暴与协作白板", en: "COLLABORATIVE IDEATION",
+    intro: "同一场脑暴可以留下一页决议、一张卡片地图，或一幅流程草图。从 Spike Notes、Kinopio 和 Excalidraw 看三种不同的协作界面。",
+    question: "一个想法，怎样变成团队能一起修改的东西？",
+    prototype: "让两个人各写三条想法，再交换、分组、选一个继续做。观察他们在哪一步需要评论、连线或画框，把这一步设计为最容易发现的操作。",
+    aliases: ["spike", "spike notes", "spike up", "spikeup", "脑暴", "脑暴网站", "头脑风暴", "头脑风暴网站", "协作白板", "brainstorm", "brainstorming"],
+  },
+  {
     id: "journals-and-notes", title: "日记与笔记", en: "JOURNALS & NOTES",
     intro: "写下同一段文字，三种产品把它放进了不同的地方：某一天、某个笔记本，或者磁盘上的一份文件。第一步的选择，也决定了以后怎么找回来。",
     prototype: "先做一条能跑通的路径：写一段话，关闭，再找回它。让测试者分别按日期、主题和关键词找同一段记录。哪一种最符合他们的记忆，就把它放在主导航。",
@@ -34,6 +41,9 @@ export function normalizeBuildQuery(value: string) {
 }
 
 export function findProductTopic(value: string) {
-  const query = normalizeBuildQuery(value);
+  const query = normalizeBuildQuery(value)
+    .replace(/\s*(?:(?:和|的)?\s*相关\s*(?:帖子|文章|网站)|帖子)$/, "")
+    .replace(/^(?:这种|类似的?)|(?:类的?|类型的|相关的)(?:网站|工具|平台|产品)$/, "")
+    .trim();
   return productTopics.find(topic => topic.title === query || topic.aliases.some(alias => alias === query));
 }

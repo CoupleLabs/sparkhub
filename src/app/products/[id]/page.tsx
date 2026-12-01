@@ -1,3 +1,4 @@
+import EditionReturnLink from "@/components/EditionReturnLink";
 import SourceProductPage from "@/components/SourceProductPage";
 import { productSources, sourceProducts, sourceProductPath } from "@/lib/source-products";
 import { Metadata } from "next";
@@ -142,6 +143,7 @@ export default async function ProductDetailPage({
               <span>返回往届赛事归档</span>
             </Link>
 
+            <EditionReturnLink editionId={product.hackathonId}>本届作品 Feed</EditionReturnLink>
             <span className="text-border hidden sm:inline">/</span>
 
             <div className="hidden sm:flex items-center gap-2 text-xs font-mono-meta text-muted">

@@ -1,3 +1,4 @@
+import ProductReading from "@/components/ProductReading";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SourceNavigation from "@/components/SourceNavigation";
@@ -29,12 +30,22 @@ export default async function Topic({ params }: Props) {
     <h2 className="mb-5 font-editorial text-2xl font-bold">产品对比 · {topic.question}</h2>
     <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">{products.map(product =>
       <li key={product.id} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface">
-        {product.screenshot && <Link aria-label={`查看 ${product.name} 界面与分析`} href={sourceProductPath(product)} className="block h-44 border-b border-border bg-bg-card p-3"><ProductScreenshot shot={product.screenshot} /></Link>}
+        {product.screenshot ? (
+          <Link aria-label={`查看 ${product.name} 界面与分析`} href={sourceProductPath(product)} className="block h-44 border-b border-border bg-bg-card p-3">
+            <ProductScreenshot shot={product.screenshot} />
+          </Link>
+        ) : product.galleryUrl && (
+          <a href={product.galleryUrl} target="_blank" rel="noreferrer" className="grid h-44 content-center gap-2 border-b border-border bg-accent-light p-6 hover:underline">
+            <span className="text-xs font-medium text-accent">{product.name} · 官方图解</span>
+            <span className="font-editorial text-2xl leading-snug">查看界面操作步骤 ↗</span>
+          </a>
+        )}
         <div className="flex flex-1 flex-col gap-4 p-5">
           <div><span className="text-xs font-medium text-accent">{product.categoryLabel}</span>
             <h3 className="mt-1 font-editorial text-2xl font-bold"><Link href={sourceProductPath(product)}>{product.name}</Link></h3></div>
           <dl className="space-y-3 text-sm leading-6">{[["做什么", product.tagline], ["优势", product.strength], ["取舍", product.tradeoff]].map(([label, value]) =>
             <div key={label}><dt className="font-semibold">{label}</dt><dd className="text-secondary">{value}</dd></div>)}</dl>
+          <ProductReading product={product} />
           <Link href={sourceProductPath(product)} className="mt-auto border-t border-border pt-3 text-sm text-accent">阅读产品分析 →</Link>
         </div>
       </li>)}</ul>

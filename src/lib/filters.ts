@@ -144,7 +144,7 @@ export function filterDailyCurations(
       (!normalized ||
         ("sourceId" in item && topic?.id === item.topicId) ||
         [
-          ...("sourceId" in item ? [item.strength, item.tradeoff] : []),
+          ...("sourceId" in item ? [item.strength, item.tradeoff, item.reading?.title ?? "", item.reading?.publisher ?? "", item.reading?.focus ?? ""] : []),
           item.title,
           item.creatorOrHost,
           item.summary,

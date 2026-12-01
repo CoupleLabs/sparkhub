@@ -1,3 +1,4 @@
+import { brainstormingCurations } from "../content/curations/brainstorming";
 import { journalCurations } from "../content/curations/journals-and-notes";
 import { defineSourceProduct, type SourceProduct } from "./source-product-record";
 import { v2exCurations } from "../content/curations/2026-12-01-v2ex";
@@ -414,6 +415,7 @@ export const dailyCurations: DailyCurationItem[] = [
   ...journalCurations,
   ...v2exCurations,
   ...discoveryCurations,
+  ...brainstormingCurations,
   ...creativeWorkflowCurations,
   ...december01Curations,
   ...november30Curations,

@@ -8,6 +8,7 @@ let memorySnapshot = "[]";
 let memoryOnly = false;
 
 export const VALID_FOLIO_IDS: ReadonlySet<string> = new Set([
+  "spike-notes", "kinopio", "excalidraw",
   "rednotebook", "joplin", "qownnotes", "github-projects",
   "v2ex-share-creation", "paperlens-ocr-review", "layerive-image-variants",
   "bg-be-gone", "episode-landing-page-experiments",

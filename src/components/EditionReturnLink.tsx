@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
-import { editionFilterQuery, editionPath, projectPath } from "@/lib/project-index";
+import { editionFilterQuery, editionFeedPath, projectPath } from "@/lib/project-index";
 
 const subscribe = (fn: () => void) => {
   window.addEventListener("popstate", fn);
@@ -12,6 +12,6 @@ export default function EditionReturnLink({ editionId, project, children = "← 
   const search = useSyncExternalStore(subscribe, () => window.location.search, () => "");
   const state = new URLSearchParams(search);
   const query = editionFilterQuery(state.get("q") || "", state.get("tag") || "", state.get("award") === "1");
-  const path = project ? projectPath(editionId, project) : editionPath(editionId);
+  const path = project ? projectPath(editionId, project) : editionFeedPath(editionId);
   return <Link className="underline underline-offset-4" href={path + (query ? "?" + query : "")}>{children}</Link>;
 }

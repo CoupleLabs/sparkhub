@@ -1,4 +1,4 @@
-import ProductBookmarkButton, { DetailFolioButton } from "@/components/ProductBookmarkButton";
+import ProductBookmarkButton from "@/components/ProductBookmarkButton";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,7 +6,9 @@ import { getProjectEdition, projectEditions } from "@/lib/project-catalog";
 import { projectPath, relatedProjects } from "@/lib/project-index";
 import { buildCanonicalUrl } from "@/lib/seo";
 import EditionReturnLink from "@/components/EditionReturnLink";
-import ThemeToggleButton from "@/components/ThemeToggleButton";
+import SourceNavigation from "@/components/SourceNavigation";
+import AtelierCover from "@/components/AtelierCover";
+import { editionFeedPath } from "@/lib/project-index";
 
 type Props = { params: Promise<{ id: string; slug: string }> };
 export function generateStaticParams() {
@@ -32,21 +34,22 @@ export default async function ProjectDetail({ params }: Props) {
   const next = edition.projects[position + 1];
   const similar = relatedProjects(projectEditions, id, project);
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  return <main className="mx-auto min-h-screen max-w-[880px] space-y-8 px-5 py-8 text-dark sm:px-12 sm:py-12">
-    <nav aria-label="项目导航" className="flex items-center justify-between text-sm">
-      <EditionReturnLink editionId={id} /><div className="flex items-center gap-2"><DetailFolioButton /><ThemeToggleButton /></div>
-    </nav>
-    <header className="space-y-3 border-b border-border pb-6">
-      <p className="text-sm text-secondary">{edition.name} · {edition.kind === "design-award" ? "设计赛事作品" : "参赛原型"}</p>
-      <h1 className="font-editorial text-4xl font-bold">{project.name}</h1>
-      <ProductBookmarkButton productId={projectPath(id, slug)} productTitle={project.name} />
+  return <main className="mx-auto min-h-screen max-w-6xl space-y-7 px-5 pb-12 text-dark sm:px-10">
+    <SourceNavigation><EditionReturnLink editionId={id} /></SourceNavigation>
+    <AtelierCover title={project.name} eyebrow={edition.kind === "design-award" ? "设计赛事作品" : "参赛原型"} plate={<aside>
+      <h2 className="font-mono-meta text-xs text-[#efb09d]">策展分析 · 值得借鉴的做法</h2>
+      <p className="mt-3 font-editorial text-xl leading-relaxed">{project.takeaway}</p>
+    </aside>}>
+      <Link className="underline underline-offset-4" href={editionFeedPath(id)}>{edition.name}</Link>
+      <div className="mt-2">
+      <ProductBookmarkButton productId={projectPath(id, slug)} productTitle={project.name} /></div>
       {project.award && <p className="text-sm font-semibold text-accent">{project.award.label}</p>}
       <ul aria-label="项目标签" className="flex flex-wrap gap-2">
-        {project.tags.map(tag => <li key={tag}><Link href={`/hackathons/${id}?tag=${encodeURIComponent(tag)}`} className="inline-block rounded-full border border-border px-2 py-1 text-xs">#{tag}</Link></li>)}
+        {project.tags.map(tag => <li key={tag}><Link href={`${editionFeedPath(id)}?tag=${encodeURIComponent(tag)}`} className="inline-block rounded-full border border-border px-2 py-1 text-xs">#{tag}</Link></li>)}
       </ul>
-    </header>
+    </AtelierCover>
     <section className="space-y-2"><h2 className="font-editorial text-2xl font-bold">这个项目做什么</h2><p className="leading-relaxed text-secondary">{project.summary}</p></section>
-    <section className="space-y-2 rounded-xl border border-border bg-surface p-5"><h2 className="font-editorial text-2xl font-bold">策展分析：值得借鉴的做法</h2><p className="leading-relaxed text-secondary">{project.takeaway}</p></section>
+
     <section className="space-y-2">
       <h2 className="font-editorial text-2xl font-bold">原始材料</h2>
       {project.preview ? <figure className="space-y-2">

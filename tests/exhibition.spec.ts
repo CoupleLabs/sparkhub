@@ -593,7 +593,7 @@ for (const width of [1280, 390]) {
     for (const collection of [
       {
         name: "Product Hunt 每日榜", sourceId: "product-hunt-daily",
-        products: ["Episode", "desigma", "Magic Patterns", "Kodo"], slug: "episode-landing-page-experiments",
+        products: ["Episode", "Spike Notes", "desigma", "Magic Patterns", "Kodo"], slug: "episode-landing-page-experiments",
         discussion: "https://www.producthunt.com/products/episode-2",
       },
       {
@@ -829,3 +829,32 @@ test("read successive projects in one hackathon", async ({ page }) => {
   await page.getByRole("link", { name: /上一件 · Nihongo Quest/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nihongo Quest");
 });
+
+test("Spike search opens brainstorming references and finds posts by title", async ({ page }) => {
+  const search = page.getByRole("textbox", { name: "全馆检索", exact: true });
+  await search.fill("Spike 和相关帖子");
+  await expect(page.locator("#daily-curations h3")).toHaveCount(3);
+  await search.press("Enter");
+  await expect(page).toHaveURL("/topics/brainstorming");
+  await expect(page.locator("h3")).toHaveText(["Spike Notes", "Kinopio", "Excalidraw"]);
+  await expect(page.getByRole("link", { name: /Collaborating with Notes/ })).toHaveAttribute("href", "https://www.spikenow.com/help/collaborating-with-notes/");
+  await page.goto("/?q=Hello%20Kinopio");
+  const match = page.locator("#daily-curations article");
+  await expect(match).toHaveCount(1);
+  await expect(match.getByRole("link", { name: /读原文/ })).toHaveAttribute("href", "https://pketh.org/hello-kinopio.html");
+});
+
+for (const width of [390, 1280]) {
+  test(`edition Feed retains the search when returning from a project at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({width, height: 844});
+    await page.locator("#hackathons").getByRole("link", {name: /东京黑客松/}).click();
+    await expect(page).toHaveURL("/hackathons/ai-companion-tokyo-2026/feed");
+    await expect(page.getByRole("heading", {name:"作品 Feed"})).toBeVisible();
+    await page.getByRole("searchbox").fill("Tomodesk");
+    await page.getByRole("link", {name:"Tomodesk"}).click();
+    await page.getByRole("link", {name:/返回赛事作品/}).click();
+    await expect(page).toHaveURL(/\/feed\?q=Tomodesk$/);
+    await expect(page.getByRole("status")).toContainText("显示 1");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}

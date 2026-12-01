@@ -1,3 +1,4 @@
+import { editionFeedPath } from "@/lib/project-index";
 import { getProjectEdition, projectEditions } from "@/lib/project-catalog";
 import ProjectEditionPage from "@/components/ProjectEditionPage";
 import { Metadata } from "next";
@@ -162,6 +163,8 @@ export default async function HackathonEditionPage({
               </p>
             </div>
           </section>
+
+          <Link href={editionFeedPath(id)} className="inline-block rounded-full bg-dark px-5 py-3 text-sm text-surface">打开本届作品 Feed →</Link>
 
           {/* Winning / Top Voted Products Section */}
           <section className="space-y-8">

@@ -1,6 +1,6 @@
 import ProductBookmarkButton from "./ProductBookmarkButton";
 import Link from "next/link";
-import { editionPath, type SearchableProject, type ProjectEditionSummary } from "@/lib/project-index";
+import { editionFeedPath, type SearchableProject, type ProjectEditionSummary } from "@/lib/project-index";
 
 export default function HackathonSection({
   projects, directory, editions, recent,
@@ -29,7 +29,7 @@ export default function HackathonSection({
         <Link href="/hackathons/archive" className="rounded-full border border-border bg-surface px-4 py-2 text-sm underline-offset-4 hover:underline">往届赛事归档 →</Link>
       </header>
       {editions.length > 0 ? <ul className="grid gap-3 sm:grid-cols-2">{editions.map(({ id, name, date, endDate, dateBasis, kind, projectCount }) => <li key={id}>
-        <Link href={editionPath(id)} className="block rounded-xl border border-border bg-surface p-5 hover:border-accent">
+        <Link href={editionFeedPath(id)} className="block rounded-xl border border-border bg-surface p-5 hover:border-accent">
           <strong className="font-editorial text-xl">{name} <span aria-hidden="true">→</span></strong>
           <span className="mt-1 block text-sm text-secondary">{kind === "design-award" ? "设计大赛" : "黑客松"} · {dateBasis === "results" ? "结果公布 " : ""}<time dateTime={date}>{date}</time>{endDate && <> 至 <time dateTime={endDate}>{endDate}</time></>} · {projectCount} 件精选作品</span>
         </Link>

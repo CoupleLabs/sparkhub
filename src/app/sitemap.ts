@@ -1,7 +1,7 @@
 import { productTopics, topicPath } from "@/lib/product-topics";
 import { productSources, sourceProducts, sourceProductPath, sourcePath } from "@/lib/source-products";
 import { projectEditions } from "@/lib/project-catalog";
-import { editionPath, projectPath } from "@/lib/project-index";
+import { editionFeedPath, editionPath, projectPath } from "@/lib/project-index";
 import type { MetadataRoute } from "next";
 import { allHackathonProducts, hackathonEditions } from "@/lib/hackathons";
 import { buildCanonicalUrl } from "@/lib/seo";
@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { url: buildCanonicalUrl(editionPath(edition.id)) },
       ...edition.projects.map(project => ({ url: buildCanonicalUrl(projectPath(edition.id, project.slug)) })),
     ]),
+    ...[...projectEditions, ...hackathonEditions].map(edition => ({ url: buildCanonicalUrl(editionFeedPath(edition.id)) })),
     ...productTopics.map(topic => ({ url: buildCanonicalUrl(topicPath(topic.id)) })),
     ...productSources.map(source => ({ url: buildCanonicalUrl(sourcePath(source.id)) })),
     ...sourceProducts.map(product => ({ url: buildCanonicalUrl(sourceProductPath(product)) })),
