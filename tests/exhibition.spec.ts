@@ -45,7 +45,12 @@ test("search inputs, category counts, source counts, empty state and reset agree
   await page.getByRole("button", { name: /RESET FILTER/ }).click();
   await expect(search).toHaveValue("");
   await expect(page.locator("main [role=status]")).toHaveCount(0);
-  await expect(page.locator("#daily-curations h3")).toHaveCount(6);
+  // Clearing the free-text query preserves the selected product category.
+  const daily = page.locator("#daily-curations");
+  await expect(daily.getByRole("button", { name: /新锐器物 PRODUCTS/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(daily.locator("h3")).toHaveCount(dailyCurations.filter((item) => item.category === "product").length);
+  await daily.getByRole("button", { name: /全部漫游 ALL DISPATCHES/ }).click();
+  await expect(daily.locator("h3")).toHaveCount(6);
 });
 
 test("bookmarks survive reload and removal without hydration errors", async ({ page }) => {
