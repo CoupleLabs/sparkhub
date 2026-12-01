@@ -19,12 +19,11 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-[13px] text-white/65 leading-[1.8]">
-              发现灵感，创造不凡。一座致力于数字界面美学、先锋创客实验与生成式视觉艺术的在线文献馆，每日自动漫游采撷全球有温度的新锐造物。
+              发现灵感，创造不凡。一座致力于数字界面美学、先锋创客实验与生成式视觉艺术的在线文献馆，持续收录可追溯的产品、作品与实验。
             </p>
             <div className="pt-2 flex flex-wrap gap-x-6 gap-y-2 text-[10px] font-mono-meta text-white/45">
               <span>TYPESET IN SERIF &amp; MONO</span>
               <span>PAPER TONE: #F6F2E9</span>
-              <span>EDITION: 2026.10</span>
             </div>
           </div>
 

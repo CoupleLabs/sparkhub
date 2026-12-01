@@ -155,7 +155,9 @@ for (const mobile of [false, true]) {
     for (const id of ["featured", "ai-contests", "sources"]) {
       await page.locator(`#${id} button[aria-label^="收藏"]`).first().click();
     }
-    await page.getByRole("button", { name: /^收藏 Lovable/ }).click();
+    const lovable = page.getByRole("button", { name: /^收藏 Lovable/ });
+    if (!(await lovable.isVisible())) await page.getByRole("button", { name: /展开全部 .* 条漫游志/ }).click();
+    await lovable.click();
     await page.goto("/products/jayu-ai-assistant");
     await page.getByRole("button", { name: "收藏 Jayu (自由)", exact: true }).first().click();
     await page.goto("/");
@@ -579,5 +581,36 @@ for (const width of [1280, 390]) {
     await expect(card.getByRole("link", { name: /官方产品演示/ })).toHaveAttribute("href", "https://www.useepisode.com/");
     await expect(card.locator("time")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`V2EX discovery leads to searchable and bookmarkable product evidence at ${width}px`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 });
+    const atlas = page.locator("#sources");
+    await atlas.getByRole("button", { name: /新品与原型发现/ }).click();
+    await expect(atlas.getByRole("heading", { name: "V2EX · 分享创造" })).toBeVisible();
+    await expect(atlas.locator('a[href="https://www.v2ex.com/go/create"]')).toBeVisible();
+    const search = page.getByRole("textbox", { name: "全馆检索", exact: true });
+    const curations = page.locator("#daily-curations");
+    await search.fill("人工复核");
+    const paper = curations.locator("article").filter({ has: page.getByRole("heading", { name: /^PaperLens/ }) });
+    await expect(paper.getByRole("link", { name: /作者原帖/ })).toHaveAttribute("href", "https://www.v2ex.com/t/1260950");
+    await expect(paper.locator("time")).toHaveCount(0);
+    await paper.getByRole("button", { name: /^收藏 PaperLens/ }).click();
+    await page.reload();
+    await search.fill("人工复核");
+    await expect(paper.getByRole("button", { name: /^收藏 PaperLens/ })).toHaveAttribute("aria-pressed", "true");
+    await search.fill("版本对照");
+    const image = curations.locator("article").filter({ has: page.getByRole("heading", { name: /^Layerive/ }) });
+    await expect(image.getByRole("link", { name: /作者原帖/ })).toHaveAttribute("href", "https://www.v2ex.com/t/1246056");
+    await expect(image.locator("time")).toHaveCount(0);
+    await expect(page.getByText("RADAR · 累计精选")).toBeAttached();
+    await expect(page.locator("footer")).not.toContainText("EDITION: 2026.10");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    if (process.env.SPARKHUB_PREVIEW_SCREENSHOTS === "1") {
+      await image.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: info.outputPath(`sparkhub-${width}-v2ex.png`) });
+    }
   });
 }

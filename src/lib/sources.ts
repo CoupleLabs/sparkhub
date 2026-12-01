@@ -1227,6 +1227,17 @@ export const inspirationSources: InspirationSource[] = [
     diet: "frontier",
     cadence: "weekly",
   },
+  {
+    id: "v2ex-share-creation",
+    name: "V2EX · 分享创造",
+    url: "https://www.v2ex.com/go/create",
+    sections: ["launch-discovery"],
+    summary: "发现中文独立开发者公开分享的原型。先读作者说明和答疑，再核对仓库、版本或演示。",
+    focus: ["中文独立开发", "开源原型", "作者讨论"],
+    diet: "frontier",
+    cadence: "weekly",
+    caveat: "公开 JSON Feed 适合找线索；不以回帖热度代替产品核验。",
+  },
 ];
 
 export const dietMeta: Record<

@@ -247,7 +247,7 @@ export default function Hero({
                       {String(dailyCurations.length).padStart(2, "0")}
                     </div>
                     <div className="text-[10px] font-mono-meta text-muted mt-0.5">
-                      RADAR · 今日漫游
+                      RADAR · 累计精选
                     </div>
                   </div>
                   <div className="bg-bg-light/70 rounded-xl py-2.5 px-2 border border-border/60">
