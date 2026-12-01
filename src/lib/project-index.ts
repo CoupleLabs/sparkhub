@@ -12,6 +12,7 @@ export interface ProjectRecord {
   tags: string[];
   sourceUrl: string;
   demoUrl?: string;
+  youtubeDemoId?: string;
   award?: { label: string; overallRank?: number; url?: string };
   preview?: ProjectPreview;
 }

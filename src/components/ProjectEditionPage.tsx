@@ -5,8 +5,7 @@ import ThemeToggleButton from "./ThemeToggleButton";
 import type { ProjectEdition } from "@/lib/project-index";
 
 export default function ProjectEditionPage({ edition }: { edition: ProjectEdition }) {
-  // Pass only list fields; details, source URLs and previews remain build-time.
-  const summaries = edition.projects.map(({ slug, name, summary, tags, award }) => ({ slug, name, summary, tags, award: award ? { label: award.label, overallRank: award.overallRank } : undefined }));
+  const summaries = edition.projects.map(({ slug, name, summary, tags, preview, youtubeDemoId, demoUrl, award }) => ({ slug, name, summary, tags, preview, youtubeDemoId, demoUrl, award: award ? { label: award.label, overallRank: award.overallRank } : undefined }));
   return (
     <main className="mx-auto min-h-screen max-w-[1100px] space-y-9 px-5 py-8 text-dark sm:px-12 sm:py-12">
       <nav aria-label="赛事导航" className="flex items-center justify-between text-sm">

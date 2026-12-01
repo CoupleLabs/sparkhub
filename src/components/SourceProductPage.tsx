@@ -1,5 +1,4 @@
 import ProjectSpread from "./ProjectSpread";
-import ProjectPlate from "./ProjectPlate";
 import styles from "./gallery.module.css";
 import ProductReading from "./ProductReading";
 import Link from "next/link";
@@ -28,7 +27,7 @@ export default function SourceProductPage({ product, source }: { product: Source
         <span>官方截图 · {shot.credit}</span><a href={shot.url} className="underline">图片出处 ↗</a><a href={shot.licenseUrl} className="underline">许可说明 ↗</a>
       </figcaption>
     </figure>
-  ) : <ProjectPlate slug={product.slug} large />;
+  ) : null;
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pb-14 sm:px-10">
       <SourceNavigation back={{ href: sourcePath(source.id) + "#" + product.id, label: source.name }} />

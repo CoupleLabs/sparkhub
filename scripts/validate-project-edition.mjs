@@ -27,7 +27,7 @@ export function validateEdition(input) {
   const urls = new Set();
   const ranks = new Set();
   for (const p of input.projects) {
-    if (!ownKeys(p, ["slug", "name", "summary", "takeaway", "sourceUrl", "tags", "award", "preview", "demoUrl"]) ||
+    if (!ownKeys(p, ["slug", "name", "summary", "takeaway", "sourceUrl", "tags", "award", "preview", "demoUrl", "youtubeDemoId"]) ||
       !isId(p.slug) || !text(p.name, 160) || !https(p.sourceUrl) ||
       (p.demoUrl !== undefined && !https(p.demoUrl)) || !text(p.summary, 420) || !text(p.takeaway, 700) ||
       !Array.isArray(p.tags) || !p.tags.length || p.tags.length > 10 ||
@@ -44,6 +44,12 @@ export function validateEdition(input) {
       if (position !== undefined) {
         if (!Number.isInteger(position) || position < 1 || ranks.has(position)) throw new Error(`Invalid or duplicate overall rank: ${p.slug}`);
         ranks.add(position);
+      }
+    }
+    if (p.youtubeDemoId !== undefined) {
+      if (!text(p.youtubeDemoId, 11) || !/^[A-Za-z0-9_-]{11}$/.test(p.youtubeDemoId) ||
+        ![`https://www.youtube.com/watch?v=${p.youtubeDemoId}`, `https://youtu.be/${p.youtubeDemoId}`].includes(p.demoUrl)) {
+        throw new Error(`Embedded video must match the original demo: ${p.slug}`);
       }
     }
     if (p.preview !== undefined && (!ownKeys(p.preview, ["path", "alt", "credit", "licenseUrl"]) ||

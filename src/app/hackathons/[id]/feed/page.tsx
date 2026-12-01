@@ -25,9 +25,9 @@ export default async function EditionFeed({ params }: Props) {
   const archive = getHackathonById(id);
   const event = edition ?? archive;
   if (!event) notFound();
-  const works: ProjectSummary[] = edition ? edition.projects.map(({ slug, name, summary, tags, award }) =>
-    ({ slug, name, summary, tags, award })) : archive!.products.map(item => ({
-      slug: item.id, legacyProductId: item.id, name: item.title, summary: item.summary, coverGradient: item.coverGradient,
+  const works: ProjectSummary[] = edition ? edition.projects.map(({ slug, name, summary, tags, award, preview, youtubeDemoId, demoUrl }) =>
+    ({ slug, name, summary, tags, award, preview, youtubeDemoId, demoUrl })) : archive!.products.map(item => ({
+      slug: item.id, legacyProductId: item.id, name: item.title, summary: item.summary,
       tags: item.techStack, award: { label: item.award },
     }));
   const date = edition?.date ?? archive!.startDate;

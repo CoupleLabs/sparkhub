@@ -4,7 +4,7 @@
 
 | 届次 | 本批记录 | 一手材料与范围 |
 | --- | --- | --- |
-| Build Your Own AI Companion，东京 | Nihongo Quest、Tomodesk、AI Banto、Echo | [活动公开展廊](https://tokyo.aitinkerers.org/hackathons/h_jBUtvDYrxSg/showcase)的四件；不把四件视为全部提交。[结果页](https://tokyo.aitinkerers.org/hackathons/h_jBUtvDYrxSg/results)核查时仍待更新。Tomodesk 仅链接参赛原始演示，执行数据是模拟，未验证视频播放。 |
+| Build Your Own AI Companion，东京 | Nihongo Quest、Tomodesk、AI Banto、Echo | [活动公开展廊](https://tokyo.aitinkerers.org/hackathons/h_jBUtvDYrxSg/showcase)的四件；不把四件视为全部提交。[结果页](https://tokyo.aitinkerers.org/hackathons/h_jBUtvDYrxSg/results)核查时仍待更新。Tomodesk 的执行数据是模拟。后续核对了作者视频的嵌入信息与播放器封面，Feed 和详情页都提供原播放器及外链。Nihongo Quest 的体验入口来自参赛团队在展廊提交的链接。 |
 | GenAI Zürich | Dasko、GoCalma Redact | [主办方公布](https://www.genaizurich.ch/2026/hackathon)：总评一、二名，活动为 4 月 1–2 日。挑战奖不当总评；其余获奖作品见原页。 |
 | Claude Opus 4.8 Build Day | Tekton | [Anthropic 6 月 17 日获奖报道](https://claude.com/resources/articles/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon)，以公告而非比赛日期呈现。点击模型部件查看来源是原型的设计，不是独立测绘认证。 |
 | Apple Design Awards | Guitar Wiz、Moonlitt | [Apple 6 月 2 日公告](https://www.apple.com/newsroom/2026/06/apple-reveals-winners-of-the-2026-apple-design-awards/)，分别为包容性、交互的 App 获奖作品，不给跨类总名次。App Store 原页保留官方截图入口，不抓取图片。 |

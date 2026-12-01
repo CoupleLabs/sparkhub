@@ -50,3 +50,13 @@ test("catalog supports competition date ranges and result-date design awards wit
   range.endDate = "2026-03-31";
   assert.throws(() => validateEdition(range), /Invalid edition/);
 });
+
+test("the Tokyo embedded demo matches its author video and the Toronto frame has a credited local preview", () => {
+  const load = id => JSON.parse(readFileSync(new URL(`../src/content/hackathon-projects/${id}.json`, import.meta.url), "utf8"));
+  const tokyo = load("ai-companion-tokyo-2026");
+  assert.ok(validateEdition(tokyo));
+  tokyo.projects.find(project => project.youtubeDemoId).youtubeDemoId = "aaaaaaaaaaa";
+  assert.throws(() => validateEdition(tokyo), /must match/);
+  const toronto = validateEdition(load("huskyhack-toronto-2026"));
+  assert.equal(toronto.projects[0].preview.path, "/project-previews/otaghdb.webp");
+});

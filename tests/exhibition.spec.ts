@@ -865,3 +865,17 @@ for (const width of [390, 1280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }
+
+test("edition media comes from the product and text-only works reserve no cover", async ({ page }) => {
+  await page.goto("/hackathons/ai-companion-tokyo-2026/feed");
+  const list = page.locator("article");
+  const nihongo = list.filter({ has: page.getByRole("heading", { name: "Nihongo Quest" }) });
+  await expect(nihongo.locator("img,iframe")).toHaveCount(0);
+  await expect(nihongo.getByRole("link", { name: /看原始演示/ })).toHaveAttribute("href", "https://nihongo-quest-six.vercel.app/");
+  await expect(list.locator("iframe")).toHaveAttribute("src", "https://www.youtube-nocookie.com/embed/VEXvCPopaLM");
+  await page.goto("/hackathons/huskyhack-toronto-2026/feed");
+  await expect(page.locator("article img")).toHaveAttribute("src", "/project-previews/otaghdb.webp");
+  await page.getByRole("link", { name: "OtaghDB" }).click();
+  await expect(page.getByRole("link", { name: "放大 OtaghDB 截图" })).toHaveAttribute("href", "/project-previews/otaghdb.webp");
+  await expect(page.getByRole("link", { name: /授权说明/ })).toHaveAttribute("href", /otaghdb.*LICENSE/);
+});

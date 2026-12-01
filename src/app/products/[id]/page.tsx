@@ -257,30 +257,6 @@ export default async function ProductDetailPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left 8 Cols: Detailed Narrative */}
             <div className="lg:col-span-8 space-y-10">
-              {/* Visual Cover Plaque */}
-              <div
-                className={`relative w-full h-[280px] sm:h-[360px] rounded-3xl bg-gradient-to-br ${product.coverGradient} p-8 flex flex-col justify-between overflow-hidden shadow-[0_12px_36px_rgba(20,19,18,0.1)] border border-white/10`}
-              >
-                <div className="absolute inset-4 border border-white/20 rounded-2xl pointer-events-none" />
-
-                <div className="relative z-10 flex items-center justify-between text-white/80 font-mono-meta text-xs">
-                  <span>SPECIMEN DOSSIER · ARCHIVAL SCAN</span>
-                  <span>VERIFIED RECORD ✦</span>
-                </div>
-
-                <div className="relative z-10 space-y-2">
-                  <span className="text-[11px] font-mono-meta uppercase px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-white border border-white/25">
-                    {product.targetPlatform}
-                  </span>
-                  <div className="font-editorial text-3xl sm:text-4xl font-bold text-white tracking-tight">
-                    {product.title}
-                  </div>
-                  <p className="text-white/80 text-sm max-w-xl line-clamp-2">
-                    {product.tagline}
-                  </p>
-                </div>
-              </div>
-
               {/* 01 · 核心概述与产品全貌 */}
               <section className="space-y-4 bg-surface p-8 rounded-3xl border border-border shadow-[0_4px_16px_rgba(20,19,18,0.03)]">
                 <div className="flex items-center gap-2 text-xs font-mono-meta uppercase tracking-wider text-accent font-semibold">

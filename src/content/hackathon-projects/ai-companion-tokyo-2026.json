@@ -18,7 +18,8 @@
         "语言练习",
         "语音交互",
         "角色扮演"
-      ]
+      ],
+      "demoUrl": "https://nihongo-quest-six.vercel.app/"
     },
     {
       "slug": "tomodesk",
@@ -31,7 +32,8 @@
         "人工确认",
         "语音交互"
       ],
-      "demoUrl": "https://www.youtube.com/watch?v=VEXvCPopaLM"
+      "demoUrl": "https://www.youtube.com/watch?v=VEXvCPopaLM",
+      "youtubeDemoId": "VEXvCPopaLM"
     },
     {
       "slug": "ai-banto",

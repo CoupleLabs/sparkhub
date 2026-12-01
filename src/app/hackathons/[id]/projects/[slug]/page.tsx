@@ -1,5 +1,4 @@
 import ProductBookmarkButton from "@/components/ProductBookmarkButton";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectEdition, projectEditions } from "@/lib/project-catalog";
@@ -8,7 +7,7 @@ import { buildCanonicalUrl } from "@/lib/seo";
 import EditionReturnLink from "@/components/EditionReturnLink";
 import SourceNavigation from "@/components/SourceNavigation";
 import ProjectSpread from "@/components/ProjectSpread";
-import ProjectPlate from "@/components/ProjectPlate";
+import ProjectMedia from "@/components/ProjectMedia";
 import styles from "@/components/gallery.module.css";
 import { editionFeedPath } from "@/lib/project-index";
 
@@ -35,14 +34,10 @@ export default async function ProjectDetail({ params }: Props) {
   const previous = edition.projects[position - 1];
   const next = edition.projects[position + 1];
   const similar = relatedProjects(projectEditions, id, project);
-  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   return <main className="mx-auto min-h-screen max-w-6xl space-y-7 px-5 pb-12 text-dark sm:px-10">
     <SourceNavigation><EditionReturnLink editionId={id} /></SourceNavigation>
     <ProjectSpread name={project.name} classification={edition.kind === "design-award" ? "设计赛事作品" : "参赛原型"}
-      visual={project.preview ? <figure>
-        <Image src={base + project.preview.path} alt={project.preview.alt} width={1000} height={600} className="h-auto w-full rounded-xl" />
-        <figcaption className="mt-2 text-xs text-secondary">{project.preview.credit} · <a className="underline" href={project.preview.licenseUrl}>授权说明</a></figcaption>
-      </figure> : <ProjectPlate editionId={id} slug={slug} large />}>
+      visual={project.preview || project.youtubeDemoId ? <ProjectMedia project={project} detail /> : null}>
       <Link className="text-sm text-secondary hover:underline" href={editionFeedPath(id)}>{edition.name}</Link>
       <p className={styles.deck}>{project.summary}</p>
       {project.award && <p className={styles.awardLine}>{project.award.label}</p>}

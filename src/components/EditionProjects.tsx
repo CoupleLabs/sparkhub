@@ -3,14 +3,12 @@
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import ProductBookmarkButton from "./ProductBookmarkButton";
-import type { CuratorialGradient } from "@/lib/palettes";
-import ProjectPlate from "./ProjectPlate";
+import ProjectMedia from "./ProjectMedia";
 import { editionFilterQuery, filterProjectSummaries, projectPath, type ProjectRecord } from "@/lib/project-index";
 import styles from "./gallery.module.css";
 
-export type ProjectSummary = Pick<ProjectRecord, "slug" | "name" | "summary" | "tags" | "award"> & {
+export type ProjectSummary = Pick<ProjectRecord, "slug" | "name" | "summary" | "tags" | "award" | "preview" | "youtubeDemoId" | "demoUrl"> & {
   legacyProductId?: string;
-  coverGradient?: CuratorialGradient;
 };
 
 const FILTERS_EVENT = "sparkhub:project-filters";
@@ -75,24 +73,30 @@ export default function EditionProjects({ editionId, projects, feed = false }: {
       {tags.length > 4 && <button type="button" className={styles.more} aria-expanded={showAllTags} onClick={() => setShowAllTags(!showAllTags)}>{showAllTags ? "收起标签 −" : "更多标签 ＋"}</button>}
     </div>
 
-    {visible.length ? <ul className={styles.grid}>
+    {visible.length ? <ul className={styles.grid} data-mixed={visible.some(item => !item.preview && !item.youtubeDemoId)}>
       {visible.map((project, index) => {
         const key = project.legacyProductId ?? projectPath(editionId, project.slug);
         const path = project.legacyProductId ? "/products/" + key : key;
         const href = path + (returnState ? "?" + returnState : "");
-        return <li key={project.slug} className={styles.work}>
+        const hasMedia = Boolean(project.preview || project.youtubeDemoId);
+        return <li key={project.slug} className={styles.work} data-media={hasMedia}>
           <article>
-            <div className={styles.visual}>
-              <ProjectPlate editionId={editionId} slug={project.slug} gradient={project.coverGradient} eager={index < 2} />
-              <div className={styles.save}><ProductBookmarkButton productId={key} productTitle={project.name} /></div>
-            </div>
+            {hasMedia && <ProjectMedia project={project} eager={index < 2} />}
             <div className={styles.caption}>
-              {project.award && <p className={styles.awardLine}>{project.award.label}</p>}
-              <h3 className="font-editorial"><Link href={href}>{project.name} <span aria-hidden="true" className={styles.openArrow}>↗</span></Link></h3>
-              <p className={styles.abstract}>{project.summary}</p>
-              <div className={styles.keywords}>{project.tags.map(value =>
-                <button key={value} type="button" aria-pressed={tag === value} onClick={() => change(query, tag === value ? "" : value, awards)}>#{value}</button>
-              )}</div>
+              <div>
+                {project.award && <p className={styles.awardLine}>{project.award.label}</p>}
+                <div className={styles.cardHeader}>
+                  <h3 className="font-editorial"><Link href={href}>{project.name} <span aria-hidden="true" className={styles.openArrow}>↗</span></Link></h3>
+                  <ProductBookmarkButton productId={key} productTitle={project.name} />
+                </div>
+              </div>
+              <div>
+                <p className={styles.abstract}>{project.summary}</p>
+                {project.demoUrl && <a className={styles.demoLink} href={project.demoUrl} target="_blank" rel="noreferrer">看原始演示 ↗</a>}
+                <div className={styles.keywords}>{project.tags.map(value =>
+                  <button key={value} type="button" aria-pressed={tag === value} onClick={() => change(query, tag === value ? "" : value, awards)}>#{value}</button>
+                )}</div>
+              </div>
             </div>
           </article>
         </li>;

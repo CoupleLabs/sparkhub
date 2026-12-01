@@ -315,7 +315,8 @@ test("photo intake projects link across editions by shared tags without unsuppor
     const project = edition.projects.find(value => value.slug === slug)!;
     expect(filterProjectSummaries(edition.projects, "拍照录入", "多物体识别", false).map(value => value.slug)).toEqual([slug]);
     expect(project.award).toBeUndefined();
-    expect(project.preview).toBeUndefined();
+    if (slug === "otaghdb") expect(project.preview?.path).toBe("/project-previews/otaghdb.webp");
+    else expect(project.preview).toBeUndefined();
     const [similar] = relatedProjects(projectEditions, editionId, project);
     expect(similar.project.slug).toBe(other);
     expect(similar.shared).toEqual(["拍照录入", "多物体识别", "图像分割"]);
