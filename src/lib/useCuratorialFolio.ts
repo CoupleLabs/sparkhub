@@ -8,7 +8,20 @@ let memorySnapshot = "[]";
 let memoryOnly = false;
 
 export const VALID_FOLIO_IDS: ReadonlySet<string> = new Set([
+  "eagle-asset-library", "are-na", "pureref", "karakeep",
+  "readwise-reader", "netnewswire", "wallabag-reader", "freshrss",
+  "todoist-board", "trello-cards", "linear-cycles", "vikunja-views",
+  "tally-forms", "typeform-logic", "google-forms-sections", "formbricks-surveys",
+  "immich-people", "ente-photos", "photoprism-filters",
+  "antennapod-queue", "pocket-casts", "overcast-audio",
+  "penpot-inspect", "figma-dev-mode", "zeplin-version-diff",
+  "google-calendar-bookings", "calcom-buffers", "doodle-group-poll",
+  "loop-habits", "streaks-habits", "habitica-tasks",
+  "actual-envelope", "cashew-expenses", "mmex-split",
+  "figjam-voting", "milanote-columns",
+  "day-one-revisit", "daylio-mood",
   "spike-notes", "kinopio", "excalidraw",
+  "apple-app-store", "alternativeto",
   "rednotebook", "joplin", "qownnotes", "github-projects",
   "v2ex-share-creation", "paperlens-ocr-review", "layerive-image-variants",
   "bg-be-gone", "episode-landing-page-experiments",

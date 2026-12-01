@@ -617,7 +617,7 @@ for (const width of [1280, 390]) {
       const sourceLink = page.locator("#sources").getByRole("link", { name: new RegExp(collection.name) });
       await sourceLink.click();
       await expect(page).toHaveURL(sourcePath);
-      await expect(page.getByRole("heading", { level: 3 })).toHaveText(collection.products);
+      for (const product of collection.products) await expect(page.getByRole("heading", { level: 3, name: product, exact: true })).toBeVisible();
       await page.getByRole("link", { name: new RegExp(name) }).click();
       await expect(page).toHaveURL(productPath);
       await page.reload();
@@ -814,7 +814,7 @@ for (const query of ["我想做一个日记本", "记事本"]) {
     await search.fill(query);
     await search.press("Enter");
     await expect(page).toHaveURL("/topics/journals-and-notes");
-    await expect(page.locator("main h3")).toHaveText(["RedNotebook", "Joplin", "QOwnNotes"]);
+    await expect(page.locator("main h3")).toHaveText(["Day One", "Daylio", "RedNotebook", "Joplin", "QOwnNotes"]);
     for (const img of await page.locator("main img").all()) {
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
@@ -840,10 +840,10 @@ test("read successive projects in one hackathon", async ({ page }) => {
 test("Spike search opens brainstorming references and finds posts by title", async ({ page }) => {
   const search = page.getByRole("textbox", { name: "全馆检索", exact: true });
   await search.fill("Spike 和相关帖子");
-  await expect(page.locator("#daily-curations h3")).toHaveCount(3);
+  await expect(page.locator("#daily-curations h3")).toHaveCount(5);
   await search.press("Enter");
   await expect(page).toHaveURL("/topics/brainstorming");
-  await expect(page.locator("h3")).toHaveText(["Spike Notes", "Kinopio", "Excalidraw"]);
+  await expect(page.locator("h3")).toHaveText(["FigJam", "Milanote", "Spike Notes", "Kinopio", "Excalidraw"]);
   await expect(page.getByRole("link", { name: /Collaborating with Notes/ })).toHaveAttribute("href", "https://www.spikenow.com/help/collaborating-with-notes/");
   await page.goto("/?q=Hello%20Kinopio");
   const match = page.locator("#daily-curations article");
@@ -878,4 +878,16 @@ test("edition media comes from the product and text-only works reserve no cover"
   await page.getByRole("link", { name: "OtaghDB" }).click();
   await expect(page.getByRole("link", { name: "放大 OtaghDB 截图" })).toHaveAttribute("href", "/project-previews/otaghdb.webp");
   await expect(page.getByRole("link", { name: /授权说明/ })).toHaveAttribute("href", /otaghdb.*LICENSE/);
+});
+
+test("discover a researched app screen from the catalog and reopen it from bookmarks", async ({ page }) => {
+  await page.goto("/catalog");
+  await page.getByText(/按设计需求浏览/).click();
+  await page.getByRole("navigation", { name: "设计参考专题" }).getByRole("link", { name: /习惯与每日打卡/ }).click();
+  await expect(page.getByRole("heading", { level: 3 })).toHaveText(["Loop Habit Tracker", "Streaks", "Habitica"]);
+  await page.getByRole("link", { name: "Loop Habit Tracker", exact: true }).click();
+  await expect(page.getByRole("link", { name: "放大 Loop Habit Tracker 官方截图" })).toBeVisible();
+  await page.getByRole("button", { name: "收藏 Loop Habit Tracker", exact: true }).click();
+  await page.getByTitle("打开我的策展画夹").click();
+  await expect(page.getByRole("dialog").locator('a[href="/products/loop-habits"]')).toBeVisible();
 });

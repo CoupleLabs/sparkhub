@@ -39,6 +39,7 @@ export default function SourceProductPage({ product, source }: { product: Source
             <a href={product.href} target="_blank" rel="noreferrer" className={styles.primary}>{product.actionLabel} ↗</a>
             {product.galleryUrl && <a href={product.galleryUrl} target="_blank" rel="noreferrer" className="text-sm underline underline-offset-4">查看官方界面截图 ↗</a>}
             {product.projectUrl && <a href={product.projectUrl} target="_blank" rel="noreferrer" className="text-sm underline underline-offset-4">进入项目主页 ↗</a>}
+            {product.directoryUrl && <a href={product.directoryUrl} target="_blank" rel="noreferrer" className="text-sm underline underline-offset-4">查看收录来源 ↗</a>}
             {product.discussionUrl && <a href={product.discussionUrl} target="_blank" rel="noreferrer" className="text-sm underline underline-offset-4">查看发布讨论 ↗</a>}
             <ProductBookmarkButton productId={product.id} productTitle={product.name} />
           </div>
