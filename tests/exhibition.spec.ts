@@ -597,10 +597,11 @@ for (const width of [1280, 390]) {
     const paper = curations.locator("article").filter({ has: page.getByRole("heading", { name: /^PaperLens/ }) });
     await expect(paper.getByRole("link", { name: /作者原帖/ })).toHaveAttribute("href", "https://www.v2ex.com/t/1260950");
     await expect(paper.locator("time")).toHaveCount(0);
-    await paper.getByRole("button", { name: /^收藏 PaperLens/ }).click();
+    const bookmark = paper.getByRole("button", { name: /^收藏 PaperLens/ });
+    await bookmark.click();
+    await expect(bookmark).toHaveAttribute("aria-pressed", "true");
     await page.reload();
-    await search.fill("人工复核");
-    await expect(paper.getByRole("button", { name: /^收藏 PaperLens/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(bookmark).toHaveAttribute("aria-pressed", "true");
     await search.fill("版本对照");
     const image = curations.locator("article").filter({ has: page.getByRole("heading", { name: /^Layerive/ }) });
     await expect(image.getByRole("link", { name: /作者原帖/ })).toHaveAttribute("href", "https://www.v2ex.com/t/1246056");
