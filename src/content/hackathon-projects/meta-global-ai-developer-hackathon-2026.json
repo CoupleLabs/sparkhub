@@ -1,0 +1,61 @@
+{
+  "id": "meta-global-ai-developer-hackathon-2026",
+  "name": "Meta Global AI Developer Hackathon 2026",
+  "date": "2026-10-26",
+  "endDate": "2026-11-04",
+  "location": "Meta · 全球线上",
+  "officialUrl": "https://dev.meta.ai/events/global-hackathon",
+  "galleryUrl": "https://dev.meta.ai/resources/blog/meet-the-winners-of-the-meta-global-ai-developer-hackathon",
+  "galleryLabel": "查看 Meta 官方获奖名单和演示入口",
+  "provenance": "Meta 于 2026 年 11 月 11 日公布结果。本站选录三个做法不同的原型，不是总榜前三。Startup 赛道名次与附加奖分别标注；未独立运行作品或验证生产规模。",
+  "projects": [
+    {
+      "slug": "synthexis",
+      "name": "Synthexis",
+      "sourceUrl": "https://github.com/smashburger-dev/synthexis",
+      "summary": "Noa Katana 把摄像头变成音乐插件控制器。用户用自然语言指定手势和参数的关系，FL Studio 可把演奏时的变化录成自动化曲线。作者报告验证的是 FL Studio，不代表其他宿主已经验证。",
+      "takeaway": "把手势当成可保留、可微调的编辑操作，而不只是表演特效。对照 Airwwave 的声音反馈和 DJemma 的音符触发，看同一种输入如何服务三种工作流。",
+      "tags": [
+        "手势交互",
+        "音乐工具",
+        "端侧 AI"
+      ],
+      "award": {
+        "label": "附加奖 · Best Creative Build",
+        "url": "https://dev.meta.ai/resources/blog/meet-the-winners-of-the-meta-global-ai-developer-hackathon"
+      }
+    },
+    {
+      "slug": "punchwalk",
+      "name": "Punchwalk",
+      "sourceUrl": "https://github.com/lucianobogo/punchwalk",
+      "summary": "Luciano Bogomolni 的 Consai 团队把工地巡检视频整理为待修清单，保留对应画面、时间点和检查员原话，证据不足时交给人核对。参赛演示处理上传的视频，不是眼镜实时识别。",
+      "takeaway": "如果要把一段采集变成多条结构化记录，每一条都应能回到自己的证据，而不是只给一段漂亮的总结。",
+      "tags": [
+        "视频理解",
+        "证据追溯",
+        "人工复核"
+      ],
+      "award": {
+        "label": "Startup 赛道 · 第一名",
+        "url": "https://dev.meta.ai/resources/blog/meet-the-winners-of-the-meta-global-ai-developer-hackathon"
+      }
+    },
+    {
+      "slug": "playtest-agent",
+      "name": "Playtest Agent",
+      "sourceUrl": "https://github.com/Midknight56/playtest-agent",
+      "summary": "Adrian Ferguson 的原型根据截图尝试玩网页游戏，记录异常时的操作，再在新实例上回放并附上证据。作者也记录了漏报和未能确认的报告。",
+      "takeaway": "把「发现异常」和「复现异常」分成两步，分别保存输入序列和现象。回放失败只能说明尚未复现，不能据此判定没有问题。",
+      "tags": [
+        "游戏测试",
+        "可复现验证",
+        "证据追溯"
+      ],
+      "award": {
+        "label": "附加奖 · Most Viral Project",
+        "url": "https://dev.meta.ai/resources/blog/meet-the-winners-of-the-meta-global-ai-developer-hackathon"
+      }
+    }
+  ]
+}

@@ -345,3 +345,12 @@ test("Figma Make-a-thon separates category awards and links musical gesture expe
   expect(relatedProjects(projectEditions, figma.id, airwwave).some(p => p.project.slug === "djemma")).toBe(true);
   expect(relatedProjects(projectEditions, gemma.id, djemma).some(p => p.project.slug === "airwwave")).toBe(true);
 });
+
+test("Meta selection preserves named awards and connects three gesture-based studies", () => {
+  const meta = projectEditions.find(edition => edition.id === "meta-global-ai-developer-hackathon-2026")!;
+  const synth = meta.projects.find(project => project.slug === "synthexis")!;
+  const related = relatedProjects(projectEditions, meta.id, synth).map(entry => entry.project.slug);
+  expect(related).toEqual(expect.arrayContaining(["djemma", "airwwave"]));
+  expect(meta.projects.map(project => project.award?.label)).toEqual(["附加奖 · Best Creative Build", "Startup 赛道 · 第一名", "附加奖 · Most Viral Project"]);
+  expect(meta.projects.every(project => project.award?.url === meta.galleryUrl && project.award?.overallRank === undefined)).toBe(true);
+});

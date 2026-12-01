@@ -526,3 +526,22 @@ for (const width of [1280, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }
+
+for (const width of [1280, 390]) {
+  test(`Meta edition preserves scoped awards and related work at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("Meta Global AI Developer Hackathon");
+    await page.locator("#hackathons").getByRole("link", { name: /Meta Global AI Developer Hackathon/ }).click();
+    await expect(page.getByRole("status")).toContainText("收录 3");
+    await expect(page.getByText("Startup 赛道 · 第一名", { exact: true })).toBeVisible();
+    await page.getByLabel("标签", { exact: true }).selectOption("音乐工具");
+    await page.getByRole("link", { name: "Synthexis" }).click();
+    await expect(page.getByRole("heading", { name: "Synthexis", level: 1 })).toBeVisible();
+    await expect(page.getByText("附加奖 · Best Creative Build", { exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "DJemma" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Airwwave" })).toBeVisible();
+    await page.getByRole("link", { name: /返回赛事作品/ }).click();
+    await expect(page.getByLabel("标签", { exact: true })).toHaveValue("音乐工具");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
