@@ -678,3 +678,28 @@ test("the folio keeps existing bookmarks visible and exports only a complete lis
   await expect(dialog.getByRole("heading", { name: "OtaghDB" })).toBeVisible();
   await expect(dialog.getByRole("button", { name: /导出策展笔记/ })).toBeVisible();
 });
+
+for (const width of [1280, 390]) {
+  test(`Tripothon separates official ranks and restores work filters at ${width}px`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.locator("#hackathons").getByRole("link", { name: /Tripothon S1/ }).click();
+    await expect(page.getByRole("heading", { level: 1, name: /Tripothon S1/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Aural Matter" })).toBeVisible();
+    await page.getByLabel("仅看已核实获奖").check();
+    await expect(page.getByRole("link", { name: "Aural Matter" })).toHaveCount(0);
+    await expect(page.getByText("全球总评 · 第三名", { exact: true })).toBeVisible();
+    await expect(page.getByText("旧金山 Demo Day · 第二名", { exact: true })).toBeVisible();
+    await page.getByLabel("标签", { exact: true }).selectOption("人工复核");
+    await page.getByRole("link", { name: "Dear Little Me" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Dear Little Me" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /查看原项目/ })).toHaveAttribute("href", "https://developers.tripo3d.ai/zh/showcase/dear-little-me");
+    await page.getByRole("link", { name: /返回赛事作品/ }).click();
+    await expect(page.getByLabel("标签", { exact: true })).toHaveValue("人工复核");
+    await expect(page.getByLabel("仅看已核实获奖")).toBeChecked();
+    await expect(page.getByRole("status")).toContainText("显示 1 / 收录 3 件");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    if (process.env.SPARKHUB_PREVIEW_SCREENSHOTS === "1") {
+      await page.screenshot({ path: info.outputPath(`sparkhub-${width}-tripothon.png`) });
+    }
+  });
+}

@@ -365,3 +365,13 @@ test("Meta selection preserves named awards and connects three gesture-based stu
   expect(meta.projects.map(project => project.award?.label)).toEqual(["附加奖 · Best Creative Build", "Startup 赛道 · 第一名", "附加奖 · Most Viral Project"]);
   expect(meta.projects.every(project => project.award?.url === meta.galleryUrl && project.award?.overallRank === undefined)).toBe(true);
 });
+
+test("Tripothon records only the global award as an overall rank", () => {
+  const edition = projectEditions.find(edition => edition.id === "tripothon-s1-2026")!;
+  const [craftia, dear, aural] = edition.projects;
+  expect(craftia.award?.overallRank).toBe(3);
+  expect(dear.award?.label).toContain("旧金山 Demo Day");
+  expect(dear.award?.overallRank).toBeUndefined();
+  expect(aural.award).toBeUndefined();
+  expect(relatedProjects(projectEditions, edition.id, aural).map(item => item.project.slug)).toContain("synthexis");
+});

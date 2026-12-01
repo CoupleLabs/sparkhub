@@ -1,3 +1,4 @@
+import tripothon from "../content/hackathon-projects/tripothon-s1-2026.json";
 import { projectPath } from "./project-index";
 import metaGlobal from "../content/hackathon-projects/meta-global-ai-developer-hackathon-2026.json";
 import figmaMakeathon from "../content/hackathon-projects/figma-make-a-thon-mar-2026.json";
@@ -12,7 +13,7 @@ import gemma from "../content/hackathon-projects/gemma-hardware-hackathon-2026.j
 import vexo from "../content/hackathon-projects/vexohacks-2026.json";
 import type { ProjectEdition, ProjectEditionSummary } from "./project-index";
 
-export const projectEditions: ProjectEdition[] = [vexo, gemma, aie, husky, tokyo, zurich, buildDay, appleAwards, fashion, figmaMakeathon, metaGlobal] as ProjectEdition[];
+export const projectEditions: ProjectEdition[] = [vexo, gemma, aie, husky, tokyo, zurich, buildDay, appleAwards, fashion, figmaMakeathon, metaGlobal, tripothon] as ProjectEdition[];
 export const projectEditionSummaries: ProjectEditionSummary[] = projectEditions.map(({ id, name, date, endDate, dateBasis, kind, projects }) => ({ id, name, date, endDate, dateBasis, kind, projectCount: projects.length }));
 export const getProjectEdition = (id: string) => projectEditions.find(edition => edition.id === id);
 

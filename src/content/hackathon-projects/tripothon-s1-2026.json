@@ -1,0 +1,60 @@
+{
+  "id": "tripothon-s1-2026",
+  "name": "Tripothon S1 · AI 世界构建黑客松",
+  "date": "2026-09-15",
+  "endDate": "2026-10-20",
+  "location": "Tripo AI · 全球线上及城市 Demo Day",
+  "officialUrl": "https://developers.tripo3d.ai/en/events/tripothon-s1",
+  "galleryUrl": "https://developers.tripo3d.ai/en/events/tripothon-s1/gallery",
+  "galleryLabel": "浏览主办方作品展廊",
+  "provenance": "线上提交期为 9 月 15 日至 10 月 5 日，随后还有城市 Demo Day；10 月 27 日的主办方公告用于核对奖项。以下三件是本站精选，不是总榜前三。全球总评与旧金山现场名次分开；原型功能按项目说明整理，未独立试玩。",
+  "projects": [
+    {
+      "slug": "craftia",
+      "name": "Craftia",
+      "sourceUrl": "https://developers.tripo3d.ai/en/showcase/craftia",
+      "summary": "Hiro Namekawa 用手工作品的三张照片生成 3D 生物。能绑骨的生物会走路，形状无法绑骨时改用跳跃或飞行，也能进入共享世界。孩子用印章打招呼，不用自由文本聊天。",
+      "takeaway": "先为失败的绑骨流程设计一个仍可参与的动作；把跨语言打招呼做成可选印章，不必先做翻译或开放聊天。",
+      "tags": [
+        "生成式 3D",
+        "生成失败回退",
+        "儿童创作"
+      ],
+      "award": {
+        "label": "全球总评 · 第三名",
+        "overallRank": 3,
+        "url": "https://www.prnewswire.com/news-releases/tripo-ai-announces-winners-of-inaugral-world-building-hackathon-302921139.html"
+      }
+    },
+    {
+      "slug": "dear-little-me",
+      "name": "Dear Little Me",
+      "sourceUrl": "https://developers.tripo3d.ai/zh/showcase/dear-little-me",
+      "summary": "Dulce Baerga（Dulce Dotcom）把儿童画转成可活动的 3D 伙伴。成人先在控制台预览和批准，生成物才进入 WebXR 房间；角色行为由脚本设定。公开演示使用合成示例图，并非真实儿童画。",
+      "takeaway": "把生成和公开展示拆成两个步骤，让成年人先看到将发布的内容；把孩子能触发的动作设成可预期的脚本，不依赖开放式模型对话。",
+      "tags": [
+        "生成式 3D",
+        "WebXR",
+        "儿童创作",
+        "人工复核"
+      ],
+      "award": {
+        "label": "旧金山 Demo Day · 第二名",
+        "url": "https://www.prnewswire.com/news-releases/tripo-ai-announces-winners-of-inaugral-world-building-hackathon-302921139.html"
+      }
+    },
+    {
+      "slug": "aural-matter",
+      "name": "Aural Matter",
+      "sourceUrl": "https://developers.tripo3d.ai/zh/showcase/aural-matter",
+      "summary": "wegotvibes 在黑客松重做了早期原型：把生成的场景和网格、现场音频接入 TouchDesigner，可以在粒子、点云与表面之间切换；表演者仍控制切换时机和效果强度。",
+      "takeaway": "生成负责备料，演出界面要给人留出节奏控制。与 Synthexis 对照：一个让音频调制视觉参数，另一个让摄像头手势写进音乐软件的控制轨。",
+      "tags": [
+        "生成式 3D",
+        "实时视效",
+        "TouchDesigner",
+        "音乐工具"
+      ]
+    }
+  ]
+}
