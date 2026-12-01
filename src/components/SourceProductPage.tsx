@@ -1,4 +1,6 @@
-import AtelierCover from "./AtelierCover";
+import ProjectSpread from "./ProjectSpread";
+import ProjectPlate from "./ProjectPlate";
+import styles from "./gallery.module.css";
 import ProductReading from "./ProductReading";
 import Link from "next/link";
 import ProductScreenshot, { screenPath } from "./ProductScreenshot";
@@ -22,31 +24,26 @@ export default function SourceProductPage({ product, source }: { product: Source
       <a className="block rounded-lg bg-white/95 p-2 shadow-lg" href={screenPath(shot.file)} target="_blank" rel="noreferrer" aria-label={`放大 ${product.name} 官方截图`}>
         <ProductScreenshot shot={shot} large />
       </a>
-      <figcaption className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-white/85">
+      <figcaption className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-secondary">
         <span>官方截图 · {shot.credit}</span><a href={shot.url} className="underline">图片出处 ↗</a><a href={shot.licenseUrl} className="underline">许可说明 ↗</a>
       </figcaption>
     </figure>
-  ) : (
-    <aside>
-      <h2 className="font-mono-meta text-xs text-[#efb09d]">策展手记</h2>
-      <p className="mt-3 font-editorial text-xl leading-relaxed">{product.curatorNote}</p>
-    </aside>
-  );
+  ) : <ProjectPlate slug={product.slug} large />;
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pb-14 sm:px-10">
       <SourceNavigation back={{ href: sourcePath(source.id) + "#" + product.id, label: source.name }} />
       <article className="pb-2">
-        <AtelierCover eyebrow={product.categoryLabel} title={product.name} plate={plate}>
+        <ProjectSpread classification={product.categoryLabel} name={product.name} visual={plate}>
           <p className="font-editorial text-xl leading-snug text-dark sm:text-2xl">{product.tagline}</p>
           <p>{product.creatorOrHost}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <a href={product.href} target="_blank" rel="noreferrer" className="rounded-full bg-dark px-5 py-2.5 text-sm font-medium text-surface hover:bg-accent hover:text-white">{product.actionLabel} ↗</a>
+          <div className={styles.actions}>
+            <a href={product.href} target="_blank" rel="noreferrer" className={styles.primary}>{product.actionLabel} ↗</a>
             {product.galleryUrl && <a href={product.galleryUrl} target="_blank" rel="noreferrer" className="text-sm underline underline-offset-4">查看官方界面截图 ↗</a>}
             {product.projectUrl && <a href={product.projectUrl} target="_blank" rel="noreferrer" className="text-sm underline underline-offset-4">进入项目主页 ↗</a>}
             {product.discussionUrl && <a href={product.discussionUrl} target="_blank" rel="noreferrer" className="text-sm underline underline-offset-4">查看发布讨论 ↗</a>}
             <ProductBookmarkButton productId={product.id} productTitle={product.name} />
           </div>
-        </AtelierCover>
+        </ProjectSpread>
         <section className="max-w-2xl py-6 sm:py-8">
           <h2 className="font-editorial text-2xl font-bold">产品怎么用</h2>
           <p className="mt-3 leading-8 text-secondary">{product.summary}</p>
@@ -54,10 +51,10 @@ export default function SourceProductPage({ product, source }: { product: Source
             {product.tags.map(tag => <li key={tag}><Link href={`/catalog?q=${encodeURIComponent(tag)}`} className="text-sm text-secondary underline decoration-border underline-offset-4 hover:text-accent">#{tag}</Link></li>)}
           </ul>
         </section>
-        {shot && <section className="max-w-2xl rounded-r-xl border-l-4 border-accent bg-surface p-5 sm:p-6">
+        <section className={styles.notes}>
           <h2 className="font-editorial text-xl font-bold">策展手记</h2>
-          <p className="mt-2 leading-8 text-secondary">{product.curatorNote}</p>
-        </section>}
+          <p className="font-editorial">{product.curatorNote}</p>
+        </section>
         <section className="mt-7 grid gap-4 sm:grid-cols-2" aria-label="优势与取舍">
           <div className="rounded-2xl border border-border bg-surface p-5"><h2 className="font-editorial text-xl font-bold text-green">优势</h2><p className="mt-2 text-sm leading-7">{product.strength}</p></div>
           <div className="rounded-2xl border border-border bg-surface p-5"><h2 className="font-editorial text-xl font-bold text-accent">取舍</h2><p className="mt-2 text-sm leading-7">{product.tradeoff}</p></div>

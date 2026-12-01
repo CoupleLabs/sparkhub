@@ -73,6 +73,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh-CN"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className="h-full antialiased selection:bg-accent selection:text-white"
     >

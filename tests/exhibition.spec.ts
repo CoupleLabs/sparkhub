@@ -12,6 +12,13 @@ async function revealDailyOpener(page: Page) {
   return opener;
 }
 
+async function chooseEditionTag(page: Page, tag: string) {
+  const group = page.getByRole("group", { name: "按标签筛选作品" });
+  const option = group.getByRole("button", { name: tag, exact: true });
+  if (!(await option.isVisible())) await group.getByRole("button", { name: /更多标签/ }).click();
+  await option.click();
+}
+
 let runtimeErrors: string[] = [];
 
 test.beforeEach(async ({ page }) => {
@@ -395,7 +402,7 @@ for (const width of [1280, 390]) {
     await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("VexoHacks");
     await page.locator("#hackathons").getByRole("link", { name: /VexoHacks/ }).click();
     await expect(page.getByRole("status")).toContainText("显示 6");
-    await page.getByLabel("标签", {exact:true}).selectOption("隐私设计");
+    await chooseEditionTag(page, "隐私设计");
     await page.getByRole("checkbox", { name: /仅看已核实获奖/ }).check();
     await page.getByRole("searchbox").fill("Veil");
     await expect(page.getByRole("status")).toContainText("显示 1");
@@ -407,7 +414,7 @@ for (const width of [1280, 390]) {
     await expect(page.getByRole("link", { name:"查看原项目与奖项依据 ↗" })).toHaveAttribute("href", "https://devpost.com/software/veil-6nywez");
     await page.getByRole("link", { name:/返回赛事作品/ }).click();
     await expect(page.getByRole("searchbox")).toHaveValue("Veil");
-    await expect(page.getByLabel("标签", {exact:true})).toHaveValue("隐私设计");
+    await expect(page.getByRole("button", { name: "隐私设计", exact: true })).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByRole("status")).toContainText("显示 1");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
@@ -444,7 +451,7 @@ for (const width of [1280, 390]) {
     await expect(page.getByRole("heading", { level: 1, name: "OtaghDB" })).toBeVisible();
     await expect(page.getByRole("link", { name: /打开原始演示/ })).toHaveAttribute("href", /docs\/demo\.gif$/);
     await page.getByRole("link", { name: /返回赛事作品/ }).click();
-    await expect(page.getByLabel("标签", { exact: true })).toHaveValue("多物体识别");
+    await expect(page.getByRole("button", { name: "多物体识别", exact: true })).toHaveAttribute("aria-pressed", "true");
     await page.getByRole("link", { name: "OtaghDB" }).click();
     await page.getByRole("link", { name: "Capy Kondo" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Capy Kondo" })).toBeVisible();
@@ -492,7 +499,7 @@ for (const width of [1280, 390]) {
     await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("Figma Make-a-thon");
     await page.locator("#hackathons").getByRole("link", { name: /Figma Make-a-thon/ }).click();
     await expect(page.getByRole("status")).toContainText("收录 6");
-    await page.getByLabel("标签", { exact: true }).selectOption("手势交互");
+    await chooseEditionTag(page, "手势交互");
     await page.getByRole("searchbox").fill("Airwwave");
     await page.getByRole("link", { name: "Airwwave" }).click();
     await expect(page.getByRole("heading", { name: "Airwwave", level: 1 })).toBeVisible();
@@ -548,14 +555,14 @@ for (const width of [1280, 390]) {
     await page.locator("#hackathons").getByRole("link", { name: /Meta Global AI Developer Hackathon/ }).click();
     await expect(page.getByRole("status")).toContainText("收录 3");
     await expect(page.getByText("Startup 赛道 · 第一名", { exact: true })).toBeVisible();
-    await page.getByLabel("标签", { exact: true }).selectOption("音乐工具");
+    await chooseEditionTag(page, "音乐工具");
     await page.getByRole("link", { name: "Synthexis" }).click();
     await expect(page.getByRole("heading", { name: "Synthexis", level: 1 })).toBeVisible();
     await expect(page.getByText("附加奖 · Best Creative Build", { exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "DJemma" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Airwwave" })).toBeVisible();
     await page.getByRole("link", { name: /返回赛事作品/ }).click();
-    await expect(page.getByLabel("标签", { exact: true })).toHaveValue("音乐工具");
+    await expect(page.getByRole("button", { name: "音乐工具", exact: true })).toHaveAttribute("aria-pressed", "true");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }
@@ -733,12 +740,12 @@ for (const width of [1280, 390]) {
     await expect(page.getByRole("link", { name: "Aural Matter" })).toHaveCount(0);
     await expect(page.getByText("全球总评 · 第三名", { exact: true })).toBeVisible();
     await expect(page.getByText("旧金山 Demo Day · 第二名", { exact: true })).toBeVisible();
-    await page.getByLabel("标签", { exact: true }).selectOption("人工复核");
+    await chooseEditionTag(page, "人工复核");
     await page.getByRole("link", { name: "Dear Little Me" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Dear Little Me" })).toBeVisible();
     await expect(page.getByRole("link", { name: /查看原项目/ })).toHaveAttribute("href", "https://developers.tripo3d.ai/zh/showcase/dear-little-me");
     await page.getByRole("link", { name: /返回赛事作品/ }).click();
-    await expect(page.getByLabel("标签", { exact: true })).toHaveValue("人工复核");
+    await expect(page.getByRole("button", { name: "人工复核", exact: true })).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByLabel("仅看已核实获奖")).toBeChecked();
     await expect(page.getByRole("status")).toContainText("显示 1 / 收录 3 件");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
