@@ -1,0 +1,111 @@
+{
+  "id": "figma-make-a-thon-mar-2026",
+  "kind": "design-award",
+  "name": "Figma Make-a-thon · 2026 年 2–3 月",
+  "date": "2026-02-24",
+  "endDate": "2026-03-02",
+  "location": "Figma × Contra · 线上（主办方太平洋时间）",
+  "officialUrl": "https://contra.com/community/HgwVrbC9-we-are-live-dollar100k-is-on",
+  "galleryUrl": "https://www.figma.com/blog/6-designs-that-reimagine-how-we-interact-with-software/",
+  "galleryLabel": "查看 Figma 原始获奖案例",
+  "provenance": "举办区间为 Contra 公布的线上征集期（太平洋时间）；Figma 于 4 月 1 日刊出这六件案例。总评、评审奖项和社交平台票选分开标注。Figma Make 用于制作，不代表原型运行时都使用 AI。",
+  "projects": [
+    {
+      "slug": "common-thread",
+      "name": "Common Thread",
+      "sourceUrl": "https://volt-harp-38332355.figma.site/",
+      "summary": "Charlota Blunárová 把刺绣做成共享画布：每人选线和针法，在同一块布上添几针。",
+      "takeaway": "给每个人一个小而明确的动作，作品在多人连续参与后自然留下共同痕迹。",
+      "tags": [
+        "多人协作",
+        "数字手工",
+        "共享画布"
+      ],
+      "award": {
+        "label": "总评最佳（Best Overall）",
+        "url": "https://www.figma.com/blog/6-designs-that-reimagine-how-we-interact-with-software/",
+        "overallRank": 1
+      }
+    },
+    {
+      "slug": "pucker",
+      "name": "Pucker",
+      "sourceUrl": "https://pucker.figma.site/",
+      "summary": "Aleyna Çatak 的 Pucker to Confirm 原型用头部移动控制焦点，以噘嘴确认，不需要用手或说话；未验证适用于所有使用者。",
+      "takeaway": "把移动焦点和提交分给不同动作；误触、疲劳和替代输入仍值得实测。",
+      "tags": [
+        "无障碍",
+        "面部手势",
+        "免手操作"
+      ],
+      "award": {
+        "label": "New Interaction 获奖",
+        "url": "https://www.figma.com/blog/6-designs-that-reimagine-how-we-interact-with-software/"
+      }
+    },
+    {
+      "slug": "duet-booth",
+      "name": "Duet Booth",
+      "sourceUrl": "https://duet-booth.figma.site/",
+      "summary": "Paige Latimer 把双人照相亭做成异步体验。两人不用同时在线，各自拍完后合成一张双人照片条。",
+      "takeaway": "把协作的成果做成可保存的物件，参与者不用同步在线也能看见两个人的贡献。",
+      "tags": [
+        "异步协作",
+        "照片合成",
+        "影像创作"
+      ],
+      "award": {
+        "label": "Reimagining Iconic Interactions 获奖",
+        "url": "https://www.figma.com/blog/6-designs-that-reimagine-how-we-interact-with-software/"
+      }
+    },
+    {
+      "slug": "airwwave",
+      "name": "Airwwave",
+      "sourceUrl": "https://airwwave.figma.site/",
+      "summary": "Lee Black 让摄像头把手部动作转成环境声景。动作会改变声音，但并不要求像弹琴那样逐个指定音符。",
+      "takeaway": "用连续反馈帮助人摸索手势；可与 DJemma 将触发音符和生成伴奏拆开的做法对读。",
+      "tags": [
+        "手势交互",
+        "音乐工具",
+        "实时反馈"
+      ],
+      "award": {
+        "label": "Boundary Pushing 获奖",
+        "url": "https://www.figma.com/blog/6-designs-that-reimagine-how-we-interact-with-software/"
+      }
+    },
+    {
+      "slug": "tokyo",
+      "name": "TOKYO",
+      "sourceUrl": "https://jazz-device-04043672.figma.site/",
+      "summary": "Kiel Cole 把像素东京做成可散步的小城，可走进商店、翻唱片，也可以只听街景声音。",
+      "takeaway": "可探索的场所能替代一部分菜单，让读者在感知内容主题的同时找到入口。",
+      "tags": [
+        "像素艺术",
+        "场景探索",
+        "互动叙事"
+      ],
+      "award": {
+        "label": "Excellence in Craft 获奖",
+        "url": "https://www.figma.com/blog/6-designs-that-reimagine-how-we-interact-with-software/"
+      }
+    },
+    {
+      "slug": "reframe-it",
+      "name": "Reframe It",
+      "sourceUrl": "https://reframeit.figma.site/",
+      "summary": "Dann Petty 把一张界面截图放进同屏的多种版式里，供设计师选择作品展示构图。",
+      "takeaway": "把同时比较多种构图放在细调之前，让用户先选方向，再投入编辑时间。",
+      "tags": [
+        "截图排版",
+        "设计工具",
+        "模板"
+      ],
+      "award": {
+        "label": "社交平台观众选择（Fan Favorite on Social）",
+        "url": "https://www.figma.com/blog/6-designs-that-reimagine-how-we-interact-with-software/"
+      }
+    }
+  ]
+}

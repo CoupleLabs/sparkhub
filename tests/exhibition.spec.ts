@@ -463,3 +463,23 @@ for (const width of [1280, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }
+
+for (const width of [1280, 390]) {
+  test(`Figma edition search and cross-edition links work at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("Figma Make-a-thon");
+    await page.locator("#hackathons").getByRole("link", { name: /Figma Make-a-thon/ }).click();
+    await expect(page.getByRole("status")).toContainText("收录 6");
+    await page.getByLabel("标签", { exact: true }).selectOption("手势交互");
+    await page.getByRole("searchbox").fill("Airwwave");
+    await page.getByRole("link", { name: "Airwwave" }).click();
+    await expect(page.getByRole("heading", { name: "Airwwave", level: 1 })).toBeVisible();
+    await expect(page.getByRole("link", { name: /核对官方奖项/ })).toHaveAttribute("href", /figma\.com\/blog/);
+    await page.getByRole("link", { name: /返回赛事作品/ }).click();
+    await expect(page.getByRole("searchbox")).toHaveValue("Airwwave");
+    await page.getByRole("link", { name: "Airwwave" }).click();
+    await page.getByRole("link", { name: "DJemma" }).click();
+    await expect(page.getByRole("link", { name: "Airwwave" })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}

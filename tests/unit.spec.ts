@@ -333,3 +333,15 @@ test("homepage separates current year from archive, sorts by the latest source d
   expect(splitCompetitionEditions(original, 2027).archived[0].id).toBe("latest");
   expect(original[0].id).toBe("old");
 });
+
+test("Figma Make-a-thon separates category awards and links musical gesture experiments", () => {
+  const figma = projectEditions.find(e => e.id === "figma-make-a-thon-mar-2026")!;
+  const gemma = projectEditions.find(e => e.id === "gemma-hardware-hackathon-2026")!;
+  const airwwave = figma.projects.find(p => p.slug === "airwwave")!;
+  const djemma = gemma.projects.find(p => p.slug === "djemma")!;
+  expect(figma.projects).toHaveLength(6);
+  expect(figma.projects.filter(p => p.award?.overallRank).map(p => p.slug)).toEqual(["common-thread"]);
+  expect(figma.projects.every(p => p.award?.url === figma.galleryUrl && !p.preview)).toBe(true);
+  expect(relatedProjects(projectEditions, figma.id, airwwave).some(p => p.project.slug === "djemma")).toBe(true);
+  expect(relatedProjects(projectEditions, gemma.id, djemma).some(p => p.project.slug === "airwwave")).toBe(true);
+});
