@@ -356,6 +356,7 @@ for (const width of [1280, 390]) {
     const wing = page.locator("#daily-curations");
     const website = wing.locator("article").filter({ has: page.getByRole("heading", { name: /HOVERSTAT/ }) });
     const event = wing.locator("article").filter({ has: page.getByRole("heading", { name: /VexoHacks/ }) });
+    if (!(await website.isVisible())) await wing.getByRole("button", { name: /展开全部 .* 条漫游志/ }).click();
     await expect(website).toBeVisible();
     await expect(website.locator("time")).toHaveCount(0);
     await expect(wing).not.toContainText("ISSUE 2026-10-27");
