@@ -15,7 +15,7 @@
 
 - 来源：[Google AI Edge 官方仓库快照](https://github.com/google-ai-edge/litert-samples/blob/a5ad6a69e782782af24e6b40c0e94f9ae054a099/community/gemma-hardware-hackathon/README.md#3-community-projects-using-litert--litert-lm)，Markdown blob `3bf7012e69da087b97f17b1e310c36ed6e14edef`，仓库 [Apache 2.0](https://github.com/google-ai-edge/litert-samples/blob/a5ad6a69e782782af24e6b40c0e94f9ae054a099/LICENSE)。可用 `git show <commit>:community/gemma-hardware-hackathon/README.md > organizer-readme.md` 从官方检出导出这一份，再执行 `node scripts/read-gemma-project-table.mjs organizer-readme.md > pending-projects.json`。脚本不请求项目链接、不复制原摘要、不会写正式馆藏。源结构变化或重复条目时停止，待人工审查。
 - 抽取结果 29 个公开 LiteRT 项目、25 个演示或展示原链接、4 个奖项。这不是活动全部投稿或总榜。本站候选只上线前审查了 6 个作品的原始资料，写入原创摘要、标签与策展分析；其中 4 个仅链接主办方所列的演示，未验证播放或取得图片转载授权。Chora 的两个展示网址不一致，暂只链接项目代码仓库。
-- 首页只接收届次名、日期及收录数，详情与演示地址不注入首页客户端数据。各届既有筛选与返回不变，Gemma 清单按钮明确列出范围，避免沿用适用于 VexoHacks 的“官方完整展廊”。
+- Gemma 试点时首页只接收届次摘要。当前首页另在检索或查看作品收藏时加载静态作品索引，包含名称、届次、摘要、标签、站内路径及原始材料链接；策展分析与演示仍在详情页。各届既有筛选与返回不变，Gemma 清单按钮明确列出范围，避免沿用适用于 VexoHacks 的“官方完整展廊”。
 
 此候选有 22 项单测通过（5 项源解析及导入、17 项既有单测），lint、类型和 /sparkhub 生产构建通过；验收了 7 条新增静态路由、首页数据边界、详情链接和站点地图。桌面与移动流程登记在 42 项 Playwright 清单中，未运行真实浏览器；没有发布动作。
 

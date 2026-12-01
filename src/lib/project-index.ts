@@ -32,6 +32,15 @@ export interface ProjectEdition {
 
 export type ProjectEditionSummary = Pick<ProjectEdition, "id" | "name" | "date" | "endDate" | "dateBasis" | "kind"> & { projectCount: number };
 
+export interface SearchableProject {
+  sourceUrl: string;
+  path: string;
+  editionName: string;
+  name: string;
+  tags: string[];
+  summary: string;
+}
+
 export const editionPath = (id: string) => `/hackathons/${id}`;
 export const projectPath = (id: string, slug: string) => `${editionPath(id)}/projects/${slug}`;
 export function filterProjectSummaries<T extends Omit<ProjectRecord, "takeaway" | "sourceUrl">>(
@@ -69,6 +78,15 @@ export function splitCompetitionEditions<T extends Pick<ProjectEditionSummary, "
     archived: ordered.filter(entry => yearOf(entry) < year),
   };
 }
+export function homeCompetitionEditions(editions: ProjectEditionSummary[], year: number) {
+  const { current, archived } = splitCompetitionEditions(editions, year);
+  return {
+    featured: current.length ? current : archived.slice(0, 3),
+    searchable: [...current, ...archived],
+    showingRecent: current.length === 0 && archived.length > 0,
+  };
+}
+
 export function matchEditionTitle<T extends Pick<ProjectEditionSummary, "name">>(editions: readonly T[], query: string) {
   const search = query.trim().toLowerCase();
   return editions.filter(entry => entry.name.toLowerCase().includes(search));

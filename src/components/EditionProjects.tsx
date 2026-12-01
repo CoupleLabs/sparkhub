@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import ProductBookmarkButton from "./ProductBookmarkButton";
 import Link from "next/link";
 import { editionFilterQuery, filterProjectSummaries, projectPath, type ProjectRecord } from "@/lib/project-index";
 
@@ -60,6 +61,7 @@ export default function EditionProjects({ editionId, projects }: { editionId: st
           <h3 className="font-editorial text-xl font-bold">
             <Link className="underline-offset-4 hover:underline" href={projectPath(editionId, project.slug) + (returnState ? "?" + returnState : "")}>{project.name} <span aria-hidden="true">→</span></Link>
           </h3>
+          <ProductBookmarkButton productId={projectPath(editionId, project.slug)} productTitle={project.name} />
           <p className="my-3 text-sm leading-relaxed text-secondary">{project.summary}</p>
           <div className="flex flex-wrap gap-2">{project.tags.map(value => <button key={value} type="button" aria-pressed={validTag === value} onClick={() => change(query, validTag === value ? "" : value, awards)} className={`rounded-full border border-border px-2 py-1 text-xs ${validTag === value ? "bg-dark text-surface" : "bg-bg-light"}`}>#{value}</button>)}</div>
         </li>)}

@@ -17,7 +17,7 @@ SparkHub 是一座专注于数字界面美学、先锋创客实验与生成式�
 - **WING III · 黑客松与设计大赛 (Curated Competition Archive)**
   - 按 **移动端 App (iOS / Android)**、**Web 网站与应用**、**AI 智能体与系统**、**跨端硬件与空间计算** 四大平台深度分类。
   - 精选 Google Devpost、ETHGlobal、Solana Colosseum、Stanford TreeHacks、Cerebral Valley、DoraHacks、VisionDevCamp 与 Anthropic 等各大平台的赛事排期（标注几月几号办、哪一期、所属平台与总奖池）。
-  - 首页按日期倒序展示当年赛事。旧赛事进入[往届归档](https://couplelabs.github.io/sparkhub/hackathons/archive)，历史详情与收藏不迁移地址。首页按届次名匹配，进入届次后可搜作品关键词、标签及经核实的奖项。结果公告日不是产品上线日。
+  - 首页按日期倒序展示当年赛事。当年尚无收录时，首页显示最近三届往届赛事及其实际日期。旧赛事进入[往届归档](https://couplelabs.github.io/sparkhub/hackathons/archive)，历史详情与收藏不迁移地址。首页支持按届次名检索，也可按作品名、摘要和标签跨届搜索所有已建索引的作品。搜索结果、届次列表和作品详情均可收藏，画夹和导出的笔记包含作品详情与原始材料链接。结果公告日不是产品上线日。
 - **WING IV · 算法与合成美学 (Generative Symposium / 暗房特展)**
   - 探索高维隐空间、多模态意图与生成式参数化艺术（Midjourney 概念建筑、Flux.1 美学实验、Magnific 8K 超分重构、GPT-4o 沉浸式桌面等）。
 - **WING V · 灵感信源图谱 (Inspiration Source Atlas)**
@@ -40,7 +40,7 @@ SparkHub 是一座专注于数字界面美学、先锋创客实验与生成式�
    - **展区聚焦切换**：支持在「全部展区」与单一展区（每日漫游、常设画廊、极客造物、算法美学、信源图谱）之间一键切换，避免长页面信息过载。
    - **舒适视图 / 紧凑列表切换**：支持在图文详实的社论卡片视图与高密度多列紧凑列表之间即时切换。
    - **URL 查询参数同步**：搜索词（`q`）、当前聚焦展区（`wing`）、只看收藏（`fav`）、视图密度（`view`）与各馆子分类自动同步至 URL 查询参数，支持直接分享筛选链接或在详情页返回时恢复阅读位置。
-   - **默认精简展示与按需展开**：「全部展区」默认优先呈现各馆精选条目（漫游志 6 条、常设馆藏 6 件、信源图谱 12 站），可按需展开；赛事只列当年索引，往届另见归档。
+   - **默认精简展示与按需展开**：「全部展区」默认优先呈现各馆精选条目（漫游志 6 条、常设馆藏 6 件、信源图谱 12 站），可按需展开；赛事优先展示当年索引，跨年暂无新内容时显示最近三届；完整往届可在归档查看。
 5. **深色暗房 / 浅色纸本双主题模式 (Dark & Light Theme Mode)**
    - 支持一键切换浅色「暖羊皮纸」与深色「黑曜石暗房」主题，自动同步系统 `prefers-color-scheme: dark` 偏好并持久化至 `localStorage`（`sparkhub:theme`），首屏内联脚本保障零闪烁渲染。
 6. **独立产品详情页与赛事专区 (Dedicated Product & Hackathon Pages)**

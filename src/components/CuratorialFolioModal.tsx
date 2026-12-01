@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { useProjectDirectory } from "@/lib/useProjectDirectory";
 import Modal from "./Modal";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -34,10 +36,14 @@ export default function CuratorialFolioModal({
     if (exportTimer.current) clearTimeout(exportTimer.current);
   }, []);
 
+  const needsProjects = likedIds.some(id => id.startsWith("/hackathons/"));
+  const directory = useProjectDirectory(needsProjects);
+  const waitingForProjects = needsProjects && !directory.projects;
+
   // Aggregate all bookmarked items across wings
   const allSavedItems: FolioItem[] = useMemo(
-    () => getFolioItems(likedIds),
-    [likedIds]
+    () => getFolioItems(likedIds, directory.projects),
+    [likedIds, directory.projects]
   );
 
   const displayedItems = useMemo(() => {
@@ -95,7 +101,7 @@ export default function CuratorialFolioModal({
                 PERSONAL CURATORIAL FOLIO
               </span>
               <span>·</span>
-              <span>我的典藏画夹 [{allSavedItems.length}]</span>
+              <span>我的典藏画夹 [{likedIds.length}]</span>
             </div>
             <h3
               id="folio-title"
@@ -106,7 +112,7 @@ export default function CuratorialFolioModal({
           </div>
 
           <div className="flex items-center gap-2">
-            {allSavedItems.length > 0 && (
+            {!waitingForProjects && allSavedItems.length > 0 && (
               <button
                 type="button"
                 onClick={handleExportMarkdown}
@@ -200,7 +206,10 @@ export default function CuratorialFolioModal({
 
         {/* Items List */}
         <div className="p-6 min-h-0 overflow-y-auto overscroll-contain flex-1 space-y-4">
-          {displayedItems.length === 0 ? (
+          {waitingForProjects && (
+            directory.failed ? <button onClick={directory.retry}>作品索引加载失败，重试</button> : <p>正在加载已收藏作品…</p>
+          )}
+          {displayedItems.length === 0 && !waitingForProjects ? (
             <div className="py-16 text-center space-y-3">
               <div className="w-12 h-12 rounded-full border border-dashed border-border mx-auto flex items-center justify-center text-muted font-editorial italic text-lg">
                 ❦
@@ -251,6 +260,7 @@ export default function CuratorialFolioModal({
                 </div>
 
                 <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
+                  {item.detailPath && <Link className="text-sm underline" href={item.detailPath} onClick={onClose}>作品详情 →</Link>}
                   {item.href && (
                     <a
                       href={item.href}

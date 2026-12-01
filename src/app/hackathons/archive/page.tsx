@@ -20,7 +20,7 @@ export default function CompetitionArchivePage() {
   const groups = Map.groupBy(splitCompetitionEditions(editions, year).archived, entry => (entry.endDate ?? entry.date).slice(0, 4));
   return <main className="mx-auto min-h-screen max-w-[1000px] space-y-8 px-5 py-8 text-dark sm:px-12">
     <nav aria-label="赛事归档导航" className="flex items-center justify-between gap-4">
-      <Link href="/#hackathons" className="underline underline-offset-4">← 返回今年赛事</Link><ThemeToggleButton />
+      <Link href="/#hackathons" className="underline underline-offset-4">← 返回赛事展厅</Link><ThemeToggleButton />
     </nav>
     <header className="space-y-3 border-b border-border pb-5">
       <h1 className="font-editorial text-4xl font-bold">往届赛事归档</h1>

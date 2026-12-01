@@ -9,7 +9,8 @@ import {
   useState,
 } from "react";
 import { CurationCategory } from "./data";
-import { matchEditionTitle, type ProjectEditionSummary } from "./project-index";
+import { useProjectDirectory } from "./useProjectDirectory";
+import { matchEditionTitle, type homeCompetitionEditions } from "./project-index";
 import { PlatformCategory } from "./hackathons";
 import {
   filterAIContestCards,
@@ -32,7 +33,7 @@ export interface SearchTelemetryStats {
   sourceCount: number;
 }
 
-export function useExhibitionFilters(likedIds: string[], editions: ProjectEditionSummary[]) {
+export function useExhibitionFilters(likedIds: string[], editions: ReturnType<typeof homeCompetitionEditions>) {
   const [activeCategory, setActiveCategory] = useState("all");
   const [dailyCategory, setDailyCategory] = useState<CurationCategory>("all");
   const [hackathonPlatform, setHackathonPlatform] =
@@ -103,6 +104,21 @@ export function useExhibitionFilters(likedIds: string[], editions: ProjectEditio
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const normalizedQuery = deferredSearchQuery.trim().toLowerCase();
 
+  const searchingProjects = !!normalizedQuery || favoritesOnly;
+  const directory = useProjectDirectory(searchingProjects);
+  const matchingEditions = useMemo(() => {
+    if (favoritesOnly) return [];
+    return normalizedQuery ? matchEditionTitle(editions.searchable, normalizedQuery) : editions.featured;
+  }, [editions, normalizedQuery, favoritesOnly]);
+  const matchingProjects = useMemo(() => {
+    if (!searchingProjects) return [];
+    const terms = normalizedQuery.split(/\s+/).filter(Boolean);
+    return (directory.projects ?? []).filter(project => {
+      const text = [project.name, ...project.tags, project.summary].join(" ").toLowerCase();
+      return (!favoritesOnly || likedIds.includes(project.path)) && terms.every(term => text.includes(term));
+    });
+  }, [searchingProjects, normalizedQuery, favoritesOnly, likedIds, directory.projects]);
+
   const searchStats = useMemo<SearchTelemetryStats | null>(() => {
     if (!normalizedQuery) return null;
 
@@ -120,7 +136,7 @@ export function useExhibitionFilters(likedIds: string[], editions: ProjectEditio
       likedIds
     ).length;
 
-    const hackathonCount = favoritesOnly ? 0 : matchEditionTitle(editions, normalizedQuery).length;
+    const hackathonCount = matchingProjects.length + matchingEditions.length;
 
     const aiCount = filterAIContestCards(
       normalizedQuery,
@@ -147,7 +163,8 @@ export function useExhibitionFilters(likedIds: string[], editions: ProjectEditio
     normalizedQuery,
     activeCategory,
     dailyCategory,
-    editions,
+    matchingEditions,
+    matchingProjects,
     sourceSection,
     favoritesOnly,
     likedIds,
@@ -196,6 +213,9 @@ export function useExhibitionFilters(likedIds: string[], editions: ProjectEditio
     favoritesOnly,
     setFavoritesOnly,
     searchStats,
+    matchingEditions,
+    matchingProjects,
+    directory,
     handleToggleTag,
     handleHeaderNavigate,
   };

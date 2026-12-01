@@ -1,34 +1,54 @@
+import ProductBookmarkButton from "./ProductBookmarkButton";
 import Link from "next/link";
-import { editionPath, matchEditionTitle, type ProjectEditionSummary } from "@/lib/project-index";
+import { editionPath, type SearchableProject, type ProjectEditionSummary } from "@/lib/project-index";
 
 export default function HackathonSection({
-  indexedEditions,
+  projects, directory, editions, recent,
   year,
   searchQuery,
   favoritesOnly,
 }: {
-  indexedEditions: ProjectEditionSummary[];
+  projects: SearchableProject[];
+  directory: { projects?: SearchableProject[]; failed: boolean; retry: () => void };
+  recent: boolean;
+  editions: ProjectEditionSummary[];
   year: number;
   searchQuery: string;
   favoritesOnly: boolean;
 }) {
-  const visible = favoritesOnly ? [] : matchEditionTitle(indexedEditions, searchQuery);
+  const filtering = Boolean(searchQuery.trim()) || favoritesOnly;
+  const title = recent ? "最近收录的黑客松与设计大赛" : "今年的黑客松与设计大赛";
   return <section id="hackathons" className="border-b border-border bg-bg-card/65 px-6 py-14 lg:px-12">
     <div className="mx-auto max-w-[1440px] space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
         <div className="space-y-2">
           <p className="text-xs font-mono-meta text-muted">WING III · {year} 年</p>
-          <h2 className="font-editorial text-3xl font-bold text-dark sm:text-4xl">今年的黑客松与设计大赛</h2>
-          <p className="max-w-[48rem] text-sm leading-relaxed text-secondary">最新届次排在前面。打开赛事后可搜作品、按标签筛选和核对官方奖项。</p>
+          <h2 className="font-editorial text-3xl font-bold text-dark sm:text-4xl">{filtering ? "黑客松与设计大赛" : title}</h2>
+          <p className="max-w-[48rem] text-sm leading-relaxed text-secondary">{recent && !filtering ? `${year} 年暂无收录，以下为最近收录的往届赛事。` : "最新届次排在前面。"}全馆检索可按关键词跨赛事找作品。打开赛事可筛选标签、核对奖项。</p>
         </div>
         <Link href="/hackathons/archive" className="rounded-full border border-border bg-surface px-4 py-2 text-sm underline-offset-4 hover:underline">往届赛事归档 →</Link>
       </header>
-      {visible.length > 0 ? <ul className="grid gap-3 sm:grid-cols-2">{visible.map(({ id, name, date, endDate, dateBasis, kind, projectCount }) => <li key={id}>
+      {editions.length > 0 ? <ul className="grid gap-3 sm:grid-cols-2">{editions.map(({ id, name, date, endDate, dateBasis, kind, projectCount }) => <li key={id}>
         <Link href={editionPath(id)} className="block rounded-xl border border-border bg-surface p-5 hover:border-accent">
           <strong className="font-editorial text-xl">{name} <span aria-hidden="true">→</span></strong>
           <span className="mt-1 block text-sm text-secondary">{kind === "design-award" ? "设计大赛" : "黑客松"} · {dateBasis === "results" ? "结果公布 " : ""}<time dateTime={date}>{date}</time>{endDate && <> 至 <time dateTime={endDate}>{endDate}</time></>} · {projectCount} 件精选作品</span>
         </Link>
-      </li>)}</ul> : <p className="text-sm text-secondary">{favoritesOnly ? "往届收藏仍在画夹里，也可以通过归档进入。" : "没有符合条件的今年赛事。可以按届次名搜索，或者查看往届归档。"}</p>}
+      </li>)}</ul> : null}
+      {projects.length > 0 && <div>
+        <h3 className="mb-3 font-editorial text-xl font-bold">赛事作品</h3>
+        <ul className="grid gap-3 sm:grid-cols-2">{projects.map(project => <li key={project.path} className="rounded-xl border border-border bg-surface p-4">
+          <Link href={project.path} className="mb-2 block hover:underline">
+            <strong>{project.name}</strong>
+            <span className="block text-sm text-secondary">{project.editionName} · {project.tags.join(" · ")}</span>
+          </Link>
+          <ProductBookmarkButton productId={project.path} productTitle={project.name} />
+        </li>)}</ul>
+      </div>}
+      {filtering && !directory.projects ? <p className="text-sm text-secondary">
+        {directory.failed ? <button onClick={directory.retry}>作品索引加载失败，重试</button> : "正在加载作品索引…"}
+      </p> : !editions.length && !projects.length && <p className="text-sm text-secondary">
+        {favoritesOnly ? "没有匹配的已收藏赛事作品。往届产品收藏仍在画夹里。" : "暂无匹配的赛事或作品，可查看往届归档。"}
+      </p>}
     </div>
   </section>;
 }

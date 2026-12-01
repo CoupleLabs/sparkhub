@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "sparkhub:curatorial-folio";
 const CHANGE_EVENT = "sparkhub:folio-change";
@@ -65,6 +65,8 @@ export const VALID_FOLIO_IDS: ReadonlySet<string> = new Set([
   "digitaling", "ui-cn",
 ]);
 
+export const BookmarkIdsContext = createContext(VALID_FOLIO_IDS);
+
 function getSnapshot() {
   if (memoryOnly) return memorySnapshot;
   try {
@@ -78,7 +80,7 @@ function getServerSnapshot() {
   return "[]";
 }
 
-export function parseFolioIds(snapshot: string): string[] {
+export function parseFolioIds(snapshot: string, validIds = VALID_FOLIO_IDS): string[] {
   try {
     const parsed: unknown = JSON.parse(snapshot);
     return Array.isArray(parsed)
@@ -86,7 +88,7 @@ export function parseFolioIds(snapshot: string): string[] {
           ...new Set(
             parsed.filter(
               (id): id is string =>
-                typeof id === "string" && VALID_FOLIO_IDS.has(id)
+                typeof id === "string" && validIds.has(id)
             )
           ),
         ]
@@ -109,10 +111,9 @@ function subscribe(onChange: () => void) {
 }
 
 function save(ids: string[]) {
-  const validIds = ids.filter((id) => VALID_FOLIO_IDS.has(id));
-  memorySnapshot = JSON.stringify(validIds);
+  memorySnapshot = JSON.stringify(ids);
   try {
-    if (validIds.length) window.localStorage.setItem(STORAGE_KEY, memorySnapshot);
+    if (ids.length) window.localStorage.setItem(STORAGE_KEY, memorySnapshot);
     else window.localStorage.removeItem(STORAGE_KEY);
   } catch {
     // Keep the current session usable when browser storage is unavailable.
@@ -125,13 +126,14 @@ export function useCuratorialFolio() {
   // The server and initial hydration render both start empty. React reads the
   // browser snapshot after hydration, without replacing the server-rendered tree.
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const likedIds = useMemo(() => parseFolioIds(snapshot), [snapshot]);
+  const validIds = useContext(BookmarkIdsContext);
+  const likedIds = useMemo(() => parseFolioIds(snapshot, validIds), [snapshot, validIds]);
 
   return {
     likedIds,
     toggleLike(id: string) {
-      if (!VALID_FOLIO_IDS.has(id)) return;
-      const current = parseFolioIds(getSnapshot());
+      if (!validIds.has(id)) return;
+      const current = parseFolioIds(getSnapshot(), validIds);
       save(
         current.includes(id)
           ? current.filter((value) => value !== id)

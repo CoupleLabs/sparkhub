@@ -5,6 +5,7 @@ import { SearchTelemetryStats } from "@/lib/useExhibitionFilters";
 interface SearchTelemetryBarProps {
   searchQuery: string;
   stats: SearchTelemetryStats;
+  projectsPending: boolean;
   onNavigateSection: (sectionId: string) => void;
   onResetSearch: () => void;
 }
@@ -12,6 +13,7 @@ interface SearchTelemetryBarProps {
 export default function SearchTelemetryBar({
   searchQuery,
   stats,
+  projectsPending,
   onNavigateSection,
   onResetSearch,
 }: SearchTelemetryBarProps) {
@@ -30,7 +32,7 @@ export default function SearchTelemetryBar({
           <span className="text-white/40">|</span>
           <span>
             关键词 “<strong className="text-white">{searchQuery}</strong>” 共命中{" "}
-            <strong className="text-darkroom-blush">{stats.total}</strong> 项馆藏：
+            <strong className="text-darkroom-blush">{stats.total}</strong> 项馆藏{projectsPending && "（赛事作品待加载）"}
           </span>
           <a
             href="#daily-curations"
