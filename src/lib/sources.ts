@@ -15,6 +15,7 @@
  */
 
 export type SourceSectionId =
+  | "launch-discovery"
   | "product-flows"
   | "saas"
   | "web-visual"
@@ -69,6 +70,13 @@ export interface SourceSection {
 export const SOURCES_LAST_VERIFIED = "2026-10-27";
 
 export const sourceSections: SourceSection[] = [
+  {
+    id: "launch-discovery",
+    no: "11",
+    label: "新品与原型发现",
+    en: "LAUNCHES & PROTOTYPES",
+    intro: "从新品榜、作者讨论、开源仓库和可试玩的 AI 原型找灵感，再回原站核对。名次和票数不代表产品成熟度。",
+  },
   {
     id: "product-flows",
     no: "01",
@@ -172,6 +180,58 @@ export const sourceSections: SourceSection[] = [
 ];
 
 export const inspirationSources: InspirationSource[] = [
+  {
+    id: "product-hunt-daily",
+    name: "Product Hunt 每日榜",
+    url: "https://www.producthunt.com/leaderboard",
+    sections: ["launch-discovery"],
+    summary: "按太平洋日期回看新品发布，从作者介绍追到官网或演示。",
+    focus: ["新品发布", "独立产品"],
+    diet: "product",
+    cadence: "daily",
+  },
+  {
+    id: "show-hn",
+    name: "Show HN New",
+    url: "https://news.ycombinator.com/shownew",
+    sections: ["launch-discovery"],
+    summary: "按新帖发现作者刚分享的小工具与原型，优先读实际链接和作者答疑。",
+    focus: ["作者讨论", "开源原型"],
+    diet: "frontier",
+    cadence: "daily",
+  },
+  {
+    id: "uneed-launches",
+    name: "Uneed",
+    url: "https://www.uneed.best/",
+    sections: ["launch-discovery"],
+    summary: "追踪独立开发者发布的小工具，重点看产品是否能解决一个清晰的问题。",
+    focus: ["独立产品", "新品发布"],
+    diet: "product",
+    cadence: "weekly",
+    caveat: "站点提供付费曝光，榜单不作为质量证据。",
+  },
+  {
+    id: "github-trending",
+    name: "GitHub Trending",
+    url: "https://github.com/trending",
+    sections: ["launch-discovery"],
+    summary: "找可拆解的开源工具和实现，入库前回仓库检查 README、演示与许可证。",
+    focus: ["开源工具", "实现参考"],
+    diet: "toolkit",
+    cadence: "weekly",
+  },
+  {
+    id: "hugging-face-spaces",
+    name: "Hugging Face Spaces",
+    url: "https://huggingface.co/spaces",
+    sections: ["launch-discovery"],
+    summary: "按图像编辑、语音、视频等任务看 AI 应用原型，优先选择能打开且说明输入输出的示例。",
+    focus: ["AI Demo", "创作工作流"],
+    diet: "frontier",
+    cadence: "weekly",
+  },
+
   // ── 01 · App 与产品流程 ─────────────────────────────────────────
   {
     id: "mobbin",

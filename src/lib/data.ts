@@ -1,3 +1,4 @@
+import { discoveryCurations } from "../content/curations/2026-12-01-discovery";
 import { creativeWorkflowCurations } from "../content/curations/2026-12-01-creative-workflows";
 import { december01Curations } from "../content/curations/2026-12-01";
 import { november30Curations } from "../content/curations/2026-11-30";
@@ -406,6 +407,7 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...discoveryCurations,
   ...creativeWorkflowCurations,
   ...december01Curations,
   ...november30Curations,

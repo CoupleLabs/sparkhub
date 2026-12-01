@@ -23,3 +23,9 @@
 - README 的展馆 I 写成“每日”自动采撷，并使用“6 期”；`src/lib/data.ts` 实际为静态记录，`DailyCurationsSection.tsx` 是按条展示，网站本身无采集任务。改为持续收录与“6 条”，不暗示站点自己每天生成一期。
 - README 将展馆 III 描述为“完整收录”；`src/lib/hackathons.ts` 含人工选编的赛事和产品，不是完整的参赛索引。改为“精选”。
 - README 只描述推送 `main` 触发部署；`.github/workflows/deploy.yml` 还监听 `master` 和手动触发。已补齐说明。
+
+## 新品和原型发现渠道
+
+- [Product Hunt 每日榜](https://www.producthunt.com/leaderboard)按太平洋日期统计，[Show HN](https://news.ycombinator.com/show)与 [Show HN New](https://news.ycombinator.com/shownew)分别用于看有讨论的作品和新发布的原型。榜单和作者讨论仅作发现线索，保留可核对的作品链接。
+- 用 [Uneed](https://www.uneed.best/) 补独立产品、[GitHub Trending](https://github.com/trending) 补开源实现、[Hugging Face Spaces](https://huggingface.co/spaces) 补可试玩 AI 原型。设计案例仍沿用已有 Awwwards 等来源。常青发现渠道不显示发布日期，不承诺逐站逐日抓取。
+- 本批：[bg-be-gone 作者讨论](https://news.ycombinator.com/item?id=50711166) → [源码说明](https://github.com/cristeigabriela/bg-be-gone)与 [v1.2.0](https://github.com/cristeigabriela/bg-be-gone/releases/tag/v1.2.0)；[Episode 发布讨论](https://www.producthunt.com/products/episode-2) → [产品演示](https://www.useepisode.com/)。产品卡不继承榜单日期、名次或演示数据。

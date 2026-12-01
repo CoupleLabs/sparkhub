@@ -8,6 +8,8 @@ let memorySnapshot = "[]";
 let memoryOnly = false;
 
 export const VALID_FOLIO_IDS: ReadonlySet<string> = new Set([
+  "bg-be-gone", "episode-landing-page-experiments",
+  "product-hunt-daily", "show-hn", "uneed-launches", "github-trending", "hugging-face-spaces",
   // Featured cards (Wing II)
   "1", "2", "3", "4", "5", "6", "7", "8",
   "9", "10", "11", "12", "13", "14", "15", "16",

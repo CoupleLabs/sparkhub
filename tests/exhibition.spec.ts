@@ -545,3 +545,30 @@ for (const width of [1280, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }
+
+for (const width of [1280, 390]) {
+  test(`launch sources and original product evidence are discoverable at ${width}px`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 });
+    const atlas = page.locator("#sources");
+    await atlas.getByRole("button", { name: /新品与原型发现/ }).click();
+    await expect(atlas.getByRole("heading", { name: "Show HN New" })).toBeVisible();
+    await expect(atlas.locator('a[href="https://news.ycombinator.com/shownew"]')).toBeVisible();
+    await expect(atlas.locator('a[href="https://www.producthunt.com/leaderboard"]')).toBeVisible();
+    if (process.env.SPARKHUB_PREVIEW_SCREENSHOTS === "1") {
+      await atlas.getByRole("heading", { name: "Show HN New" }).scrollIntoViewIfNeeded();
+      await page.screenshot({ path: info.outputPath(`sparkhub-${width}-discovery.png`) });
+    }
+    const search = page.getByRole("textbox", { name: "全馆检索", exact: true });
+    const curations = page.locator("#daily-curations");
+    await search.fill("可编辑蒙版");
+    await expect(curations.getByRole("heading", { name: /bg-be-gone/ })).toBeVisible();
+    await expect(curations.getByRole("link", { name: /原始版本说明/ })).toHaveAttribute(
+      "href", "https://github.com/cristeigabriela/bg-be-gone/releases/tag/v1.2.0",
+    );
+    await search.fill("Episode");
+    const card = curations.locator("article").filter({ has: page.getByRole("heading", { name: /^Episode/ }) });
+    await expect(card.getByRole("link", { name: /官方产品演示/ })).toHaveAttribute("href", "https://www.useepisode.com/");
+    await expect(card.locator("time")).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
