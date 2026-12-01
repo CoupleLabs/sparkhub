@@ -21,7 +21,7 @@ SparkHub 是一座专注于数字界面美学、先锋创客实验与生成式�
 - **WING IV · 算法与合成美学 (Generative Symposium / 暗房特展)**
   - 探索高维隐空间、多模态意图与生成式参数化艺术（Midjourney 概念建筑、Flux.1 美学实验、Magnific 8K 超分重构、GPT-4o 沉浸式桌面等）。
 - **WING V · 灵感信源图谱 (Inspiration Source Atlas)**
-  - 覆盖 App、Web、SaaS、设计系统、品牌、字体、配色、动效、设计素材与中文社区等 10 大专业板块的全球信源总览。
+  - 覆盖 App、Web、SaaS、设计系统、品牌、字体、配色、动效、设计素材、中文社区与新品及原型发现等 11 个板块的全球信源总览。
   - 严格贯彻「真实产品 70% · 视觉案例 20% · 跨界实验 10%」巡航配比，内置核心 12 站快速筛选、巡航频次（`daily` / `weekly` / `monthly` / `on-demand`）与专业观察要点提示。
 
 ---
