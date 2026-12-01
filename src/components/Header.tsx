@@ -117,7 +117,7 @@ export default function Header({
       {/* Top Archival Colophon Ribbon */}
       <div className="hidden sm:flex items-center justify-between px-6 lg:px-12 h-8 border-b border-border/75 text-[10px] font-mono-meta text-muted bg-bg-card/65">
         <div className="flex items-center gap-4">
-          <span className="text-dark font-semibold">VOL. IV · № 2026.10</span>
+          <span className="text-dark font-semibold">SPARKHUB · 馆藏总览</span>
           <span className="text-border">|</span>
           <span>DIGITAL ART, DESIGN ENGINEERING &amp; POETIC COMPUTING ANTHOLOGY</span>
         </div>
@@ -134,7 +134,7 @@ export default function Header({
       </div>
 
       {/* Main Exhibition Masthead */}
-      <div className="flex items-center justify-between h-[70px] px-6 lg:px-12 max-w-[1440px] mx-auto gap-4">
+      <div className="flex flex-col items-stretch justify-between gap-2 px-4 py-2 sm:h-[70px] sm:flex-row sm:items-center sm:gap-4 sm:px-6 sm:py-0 lg:px-12 max-w-[1440px] mx-auto">
         {/* Left: Monograph Title + Numbered Wing Navigation */}
         <div className="flex items-center gap-8 lg:gap-10">
           <a
@@ -196,7 +196,7 @@ export default function Header({
         <div className="flex items-center gap-2 sm:gap-2.5">
           {/* Search Bar */}
           <div
-            className={`flex items-center gap-2 w-[150px] sm:w-[210px] md:w-[250px] h-10 px-3.5 rounded-full border transition-all ${
+            className={`flex min-w-0 flex-1 items-center gap-2 sm:flex-none sm:w-[180px] md:w-[250px] h-10 px-3.5 rounded-full border transition-all ${
               searchFocused
                 ? "bg-surface border-dark shadow-[0_4px_18px_rgba(20,19,18,0.08)]"
                 : "bg-bg-card/75 border-border hover:border-dark/35"
@@ -277,7 +277,7 @@ export default function Header({
             onClick={() => onNavigateSection?.("daily-curations")}
             className="hidden sm:inline-flex items-center gap-1.5 h-10 px-4 bg-dark hover:bg-accent text-surface hover:text-white text-[12px] font-mono-meta uppercase rounded-full transition-colors"
           >
-            <span>今日特刊</span>
+            <span>灵感漫游</span>
             <span className="text-xs">↗</span>
           </a>
         </div>

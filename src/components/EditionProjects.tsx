@@ -45,12 +45,13 @@ export default function EditionProjects({ editionId, projects }: { editionId: st
         <label className="grid gap-1 text-sm">搜索本届作品
           <input type="search" maxLength={100} value={query} placeholder="例如：语音交互、机器人" onChange={e => change(e.target.value, validTag, awards)} className="min-w-0 rounded-lg border border-border bg-bg-light px-3 py-2" />
         </label>
-        <label className="grid gap-1 text-sm">标签
-          <select value={validTag} onChange={e => change(query, e.target.value, awards)} className="min-w-0 rounded-lg border border-border bg-bg-light px-3 py-2">
+        <div className="grid gap-1 text-sm">
+          <label htmlFor="edition-project-tag">标签</label>
+          <select id="edition-project-tag" value={validTag} onChange={e => change(query, e.target.value, awards)} className="min-w-0 rounded-lg border border-border bg-bg-light px-3 py-2">
             <option value="">全部标签</option>
             {tags.map(value => <option key={value}>{value}</option>)}
           </select>
-        </label>
+        </div>
         {hasAwards && <label className="flex items-center gap-2 text-sm sm:py-2"><input type="checkbox" checked={awards} onChange={e => change(query, validTag, e.target.checked)} /> 仅看已核实获奖</label>}
       </div>
       {visible.length ? <ul className="grid gap-4 md:grid-cols-2">

@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 const storageKey = "sparkhub:curatorial-folio";
 const featuredTitle = "FinTech 秩序感资产叙事仪表盘";
 const featuredOpener = (page: Page) => page.getByRole("button", { name: `查看展品 ${featuredTitle} 详情` });
-const dailyOpener = (page: Page) => page.locator("#daily-curations").getByRole("button", { name: /FlowFest 2025/ });
+const dailyOpener = (page: Page) => page.locator("#daily-curations").getByRole("button", { name: /^FlowFest 2025/ });
 let runtimeErrors: string[] = [];
 
 test.beforeEach(async ({ page }) => {
@@ -136,9 +136,12 @@ for (const viewport of [{ width: 390, height: 667 }, { width: 320, height: 568 }
 for (const mobile of [false, true]) {
   test(`Markdown download includes all five types of bookmarks (${mobile ? "mobile" : "desktop"})`, async ({ page }) => {
     if (mobile) await page.setViewportSize({ width: 390, height: 667 });
-    for (const id of ["featured", "daily-curations", "hackathons", "ai-contests", "sources"]) {
+    for (const id of ["featured", "daily-curations", "ai-contests", "sources"]) {
       await page.locator(`#${id} button[aria-label^="收藏"]`).first().click();
     }
+    await page.goto("/products/jayu-ai-assistant");
+    await page.getByRole("button", { name: "收藏 Jayu (自由)", exact: true }).first().click();
+    await page.goto("/");
     await page.getByTitle("打开我的策展画夹").click();
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("button", { name: "每日漫游 [1]", exact: true }).click();
@@ -348,6 +351,7 @@ for (const width of [1280, 390]) {
     await expect(website).toBeVisible();
     await expect(website.locator("time")).toHaveCount(0);
     await expect(wing).not.toContainText("ISSUE 2026-10-27");
+    await expect(page.locator("header").first()).not.toContainText("VOL. IV · № 2026.10");
     await expect(event.locator("time")).toHaveAttribute("datetime", "2026-11-14");
     await expect(event.getByRole("link", { name: /Devpost/ })).toHaveAttribute("href", "https://vexohacks.devpost.com/project-gallery");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

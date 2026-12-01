@@ -102,7 +102,7 @@ export default function Hero({
                   }}
                   placeholder="输入关键词检索全馆：如 仪表盘、WebGL、AI、Awwwards..."
                   aria-label="检索全馆灵感与作品"
-                  className="flex-1 bg-transparent text-[15px] text-dark placeholder:text-muted outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-[15px] text-dark placeholder:text-muted outline-none"
                 />
                 {searchQuery ? (
                   <button
