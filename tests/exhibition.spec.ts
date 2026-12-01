@@ -124,6 +124,10 @@ test("featured navigation, modal bookmarks, backdrop and tag search still work",
 for (const viewport of [{ width: 390, height: 667 }, { width: 320, height: 568 }]) {
   test(`featured dialog scrolls and controls remain reachable at ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport);
+    if (viewport.width === 320) {
+      await expect(page.getByRole("region", { name: "快捷浏览与视图控制栏" })).toHaveCSS("position", "static");
+      await expect(page.locator("header").first()).toHaveCSS("position", "sticky");
+    }
     await featuredOpener(page).click();
     const dialog = page.getByRole("dialog");
     const close = dialog.getByRole("button", { name: /ESC \/ CLOSE/ });
