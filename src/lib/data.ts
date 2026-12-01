@@ -1,3 +1,5 @@
+import { journalCurations } from "../content/curations/journals-and-notes";
+import { defineSourceProduct, type SourceProduct } from "./source-product-record";
 import { v2exCurations } from "../content/curations/2026-12-01-v2ex";
 import { discoveryCurations } from "../content/curations/2026-12-01-discovery";
 import { creativeWorkflowCurations } from "../content/curations/2026-12-01-creative-workflows";
@@ -41,7 +43,7 @@ export interface AIContestCard {
 
 export type CurationCategory = "all" | "product" | "event" | "website";
 
-interface CurationFields {
+export interface CurationFields {
   id: string;
   issueNo: string;
   categoryLabel: string;
@@ -58,6 +60,7 @@ interface CurationFields {
 export type DailyCurationItem = CurationFields & (
   | { category: "event"; eventDate?: never; eventSource?: never }
   | { category: "event"; eventDate: string; eventSource: string }
+  | SourceProduct
   | { category: "product" | "website"; eventDate?: never; eventSource?: never }
 );
 
@@ -408,6 +411,7 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...journalCurations,
   ...v2exCurations,
   ...discoveryCurations,
   ...creativeWorkflowCurations,
@@ -518,12 +522,18 @@ export const dailyCurations: DailyCurationItem[] = [
     href: "https://www.awwwards.com/sites/hearst-exhibit-2026",
     sourceName: "Awwwards",
   },
-  {
+  defineSourceProduct({
     id: "c10",
+    topicId: "design-to-product",
+    strength: "原生画布和本地文件适合反复打磨图形的个人工作流。",
+    tradeoff: "从本地稿交给团队开发，仍要约定导出格式与交付方式。",
     issueNo: "CURATION · 10",
-    category: "product",
+    sourceId: "product-hunt-daily",
+    slug: "desigma",
+    actionLabel: "查看 Product Hunt 产品页",
     categoryLabel: "有趣产品 · 原生图形引擎",
-    title: "desigma — 基于 Rust 构建的高性能独立设计工具",
+    name: "desigma",
+    tagline: "基于 Rust 构建的高性能独立设计工具",
     creatorOrHost: "Product Hunt · 极客设计造物",
     summary:
       "基于 Rust 语言与原生图形渲染构建的自由设计套件，追求极致的画布帧率与离线优先体验。",
@@ -532,7 +542,7 @@ export const dailyCurations: DailyCurationItem[] = [
     accent: "purple",
     href: "https://www.producthunt.com/products/desigma",
     sourceName: "Product Hunt",
-  },
+  }, " — "),
   {
     id: "c11",
     issueNo: "CURATION · 11",
@@ -578,12 +588,18 @@ export const dailyCurations: DailyCurationItem[] = [
     href: "https://www.awwwards.com/sites/ponpon-mania",
     sourceName: "Awwwards",
   },
-  {
+  defineSourceProduct({
     id: "c2",
+    topicId: "design-to-product",
+    strength: "把多个想法排在同一画布，便于比较交互路径并继续编辑。",
+    tradeoff: "生成原型后仍需检查真实数据、异常状态和边界操作。",
     issueNo: "CURATION · 02",
-    category: "product",
+    sourceId: "product-hunt-daily",
+    slug: "magic-patterns",
+    actionLabel: "查看 Product Hunt 产品页",
     categoryLabel: "有趣产品 · AI 原型画布",
-    title: "Magic Patterns — 无限画布上的 AI 产品与交互设计 Agent",
+    name: "Magic Patterns",
+    tagline: "无限画布上的 AI 产品与交互设计 Agent",
     creatorOrHost: "Product Hunt · 4.9★ 高分产品",
     summary:
       "在无限画布上把灵感草图与自然语言提示词转化为符合真实 UX 规范的可交互原型，并支持导出至 Figma。",
@@ -592,7 +608,7 @@ export const dailyCurations: DailyCurationItem[] = [
     accent: "purple",
     href: "https://www.producthunt.com/products/magicpatterns",
     sourceName: "Product Hunt",
-  },
+  }, " — "),
   {
     id: "c3",
     issueNo: "CURATION · 03",
@@ -623,12 +639,18 @@ export const dailyCurations: DailyCurationItem[] = [
     href: "https://www.awwwards.com/sites/lando-norris",
     sourceName: "Awwwards",
   },
-  {
+  defineSourceProduct({
     id: "c5",
+    topicId: "design-to-product",
+    strength: "生成后保留图层，方便设计师逐项修改版式和文字。",
+    tradeoff: "用于验证多步业务流程时，还需把视觉稿接成可操作的原型。",
     issueNo: "CURATION · 05",
-    category: "product",
+    sourceId: "product-hunt-daily",
+    slug: "kodo",
+    actionLabel: "查看 Product Hunt 产品页",
     categoryLabel: "有趣产品 · 对话式视觉生成",
-    title: "Kodo — 对话即画布的可编辑视觉设计工坊",
+    name: "Kodo",
+    tagline: "对话即画布的可编辑视觉设计工坊",
     creatorOrHost: "Product Hunt · 新锐创意工具",
     summary:
       "无需繁琐图层操作，通过自然语言对话直接生成图层结构清晰、完全可二次编辑的平面与品牌视觉设计。",
@@ -637,7 +659,7 @@ export const dailyCurations: DailyCurationItem[] = [
     accent: "accent",
     href: "https://www.producthunt.com/products/kodo-3",
     sourceName: "Product Hunt",
-  },
+  }, " — "),
   {
     id: "c6",
     issueNo: "CURATION · 06",

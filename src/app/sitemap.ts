@@ -1,3 +1,5 @@
+import { productTopics, topicPath } from "@/lib/product-topics";
+import { productSources, sourceProducts, sourceProductPath, sourcePath } from "@/lib/source-products";
 import { projectEditions } from "@/lib/project-catalog";
 import { editionPath, projectPath } from "@/lib/project-index";
 import type { MetadataRoute } from "next";
@@ -14,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 1,
     },
+    { url: buildCanonicalUrl("/catalog") },
     { url: buildCanonicalUrl("/hackathons/archive") },
     ...hackathonEditions.map((edition) => ({
       url: buildCanonicalUrl(`/hackathons/${edition.id}`),
@@ -24,6 +27,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { url: buildCanonicalUrl(editionPath(edition.id)) },
       ...edition.projects.map(project => ({ url: buildCanonicalUrl(projectPath(edition.id, project.slug)) })),
     ]),
+    ...productTopics.map(topic => ({ url: buildCanonicalUrl(topicPath(topic.id)) })),
+    ...productSources.map(source => ({ url: buildCanonicalUrl(sourcePath(source.id)) })),
+    ...sourceProducts.map(product => ({ url: buildCanonicalUrl(sourceProductPath(product)) })),
     ...allHackathonProducts.map((product) => ({
       url: buildCanonicalUrl(`/products/${product.id}`),
       changeFrequency: "weekly" as const,

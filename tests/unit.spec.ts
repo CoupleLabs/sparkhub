@@ -1,3 +1,4 @@
+import { productTopics } from "@/lib/product-topics";
 import { homeCompetitionEditions } from "@/lib/project-index";
 import { projectEditions, projectEditionSummaries } from "@/lib/project-catalog";
 import { editionFilterQuery, filterProjectSummaries, relatedProjects, splitCompetitionEditions } from "@/lib/project-index";
@@ -47,6 +48,7 @@ import {
   buildWebsiteJsonLd,
   SITE_URL,
 } from "@/lib/seo";
+import { sourceProducts, productSources } from "@/lib/source-products";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 
@@ -67,6 +69,17 @@ test.describe("Catalog & Folio unit tests", () => {
 
     expect(new Set(catalogIds).size).toBe(catalogIds.length);
     expect([...VALID_FOLIO_IDS].sort()).toEqual([...catalogIds].sort());
+  });
+
+  test("older Product Hunt bookmarks open stable product URLs", () => {
+    const saved = getFolioItems(["c10", "c2", "c5", "product-hunt-daily", "show-hn"]);
+    expect(Object.fromEntries(saved.map(item => [item.id, item.detailPath]))).toEqual({
+      c10: "/products/desigma",
+      c2: "/products/magic-patterns",
+      c5: "/products/kodo",
+      "product-hunt-daily": "/sources/product-hunt-daily",
+      "show-hn": "/sources/show-hn",
+    });
   });
 
   test("parseFolioIds filters out unknown stale IDs, non-strings, and duplicates", () => {
@@ -236,7 +249,7 @@ test.describe("SEO, Sitemap, Robots & JSON-LD unit tests", () => {
   test("sitemap() and robots() include all static routes and canonical sitemap reference", () => {
     const entries = sitemap();
     expect(entries).toHaveLength(
-      2 + hackathonEditions.length + allHackathonProducts.length + projectEditions.reduce((sum, item) => sum + 1 + item.projects.length, 0)
+      3 + productTopics.length + productSources.length + sourceProducts.length + hackathonEditions.length + allHackathonProducts.length + projectEditions.reduce((sum, item) => sum + 1 + item.projects.length, 0)
     );
     expect(entries[0].url).toBe(`${SITE_URL}/`);
 

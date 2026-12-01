@@ -260,7 +260,7 @@ export default function CuratorialFolioModal({
                 </div>
 
                 <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-                  {item.detailPath && <Link className="text-sm underline" href={item.detailPath} onClick={onClose}>作品详情 →</Link>}
+                  {item.detailPath && <Link className="text-sm underline" href={item.detailPath} onClick={onClose}>{item.type === "source" ? "网站详情" : "作品详情"} →</Link>}
                   {item.href && (
                     <a
                       href={item.href}

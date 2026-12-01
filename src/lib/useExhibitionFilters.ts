@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { normalizeBuildQuery } from "./product-topics";
 import { CurationCategory } from "./data";
 import { useProjectDirectory } from "./useProjectDirectory";
 import { matchEditionTitle, type homeCompetitionEditions } from "./project-index";
@@ -112,7 +113,7 @@ export function useExhibitionFilters(likedIds: string[], editions: ReturnType<ty
   }, [editions, normalizedQuery, favoritesOnly]);
   const matchingProjects = useMemo(() => {
     if (!searchingProjects) return [];
-    const terms = normalizedQuery.split(/\s+/).filter(Boolean);
+    const terms = normalizeBuildQuery(normalizedQuery).split(/\s+/).filter(Boolean);
     return (directory.projects ?? []).filter(project => {
       const text = [project.name, ...project.tags, project.summary].join(" ").toLowerCase();
       return (!favoritesOnly || likedIds.includes(project.path)) && terms.every(term => text.includes(term));

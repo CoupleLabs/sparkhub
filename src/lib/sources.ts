@@ -1208,6 +1208,16 @@ export const inspirationSources: InspirationSource[] = [
     caveat: "站点提供付费曝光，榜单不作为质量证据。",
   },
   {
+    id: "github-projects",
+    name: "GitHub 开源项目",
+    url: "https://github.com/",
+    sections: ["launch-discovery"],
+    summary: "沿项目仓库阅读功能说明、界面截图和原始文档，再进入产品官网。",
+    focus: ["开源软件", "项目文档"],
+    diet: "toolkit",
+    cadence: "weekly",
+  },
+  {
     id: "github-trending",
     name: "GitHub Trending",
     url: "https://github.com/trending",

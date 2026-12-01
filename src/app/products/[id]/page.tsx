@@ -1,3 +1,5 @@
+import SourceProductPage from "@/components/SourceProductPage";
+import { productSources, sourceProducts, sourceProductPath } from "@/lib/source-products";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -19,7 +21,7 @@ import ProductBookmarkButton, {
 } from "@/components/ProductBookmarkButton";
 
 export function generateStaticParams() {
-  return allHackathonProducts.map((p) => ({ id: p.id }));
+  return [...allHackathonProducts.map(({ id }) => ({ id })), ...sourceProducts.map(({ slug }) => ({ id: slug }))];
 }
 
 export async function generateMetadata({
@@ -28,6 +30,16 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
+  const curated = sourceProducts.find(item => item.slug === id);
+  if (curated) {
+    const title = `${curated.title} | SparkHub`;
+    const url = buildCanonicalUrl(sourceProductPath(curated));
+    return {
+      title, description: curated.summary, alternates: { canonical: url },
+      openGraph: { type: "article", title, description: curated.summary, url },
+      twitter: { card: "summary", title, description: curated.summary },
+    };
+  }
   const product = getProductDetailById(id);
 
   if (!product) {
@@ -92,6 +104,12 @@ export default async function ProductDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const curated = sourceProducts.find(item => item.slug === id);
+  if (curated) {
+    const source = productSources.find(item => item.id === curated.sourceId);
+    if (!source) notFound();
+    return <SourceProductPage product={curated} source={source} />;
+  }
   const product = getProductDetailById(id);
 
   if (!product) {
@@ -436,7 +454,7 @@ export default async function ProductDetailPage({
                   {product.techStack.map((tech) => (
                     <Link
                       key={tech}
-                      href={`/?q=${encodeURIComponent(tech)}`}
+                      href={`/catalog?q=${encodeURIComponent(tech)}`}
                       className="px-3 py-1 rounded-full text-xs font-mono-meta bg-bg-card text-dark border border-border hover:bg-dark hover:text-surface hover:border-dark transition-colors"
                     >
                       #{tech}
@@ -535,7 +553,7 @@ export default async function ProductDetailPage({
         </div>
       </main>
 
-      <Footer />
+      <Footer directoryPath="/catalog" />
     </div>
   );
 }

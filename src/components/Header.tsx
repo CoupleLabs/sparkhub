@@ -45,6 +45,7 @@ const navItems = [
 interface HeaderProps {
   searchQuery?: string;
   onSearchChange?: (value: string) => void;
+  onSubmitSearch?: () => void;
   savedCount?: number;
   onOpenFolio?: () => void;
   onRandomSerendipity?: () => void;
@@ -55,6 +56,7 @@ interface HeaderProps {
 export default function Header({
   searchQuery = "",
   onSearchChange,
+  onSubmitSearch,
   savedCount = 0,
   onOpenFolio,
   onRandomSerendipity,
@@ -208,6 +210,7 @@ export default function Header({
               value={searchQuery}
               onChange={(e) => onSearchChange?.(e.target.value)}
               onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.nativeEvent.isComposing) onSubmitSearch?.();
                 if (e.key === "Escape" && searchQuery) {
                   onSearchChange?.("");
                 }

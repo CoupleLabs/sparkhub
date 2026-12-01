@@ -36,7 +36,7 @@ export function buildWebsiteJsonLd() {
     inLanguage: "zh-CN",
     potentialAction: {
       "@type": "SearchAction",
-      target: `${buildCanonicalUrl("/")}?q={search_term_string}`,
+      target: `${buildCanonicalUrl("/catalog")}?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };

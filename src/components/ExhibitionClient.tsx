@@ -1,8 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { sourceProductDetailPath } from "@/lib/source-products";
+import Link from "next/link";
+import { findProductTopic, topicPath } from "@/lib/product-topics";
 import dynamic from "next/dynamic";
 import Header from "@/components/Header";
+import CatalogIntro from "@/components/CatalogIntro";
 import Hero from "@/components/Hero";
 import QuickViewToolbar from "@/components/QuickViewToolbar";
 import SearchTelemetryBar from "@/components/SearchTelemetryBar";
@@ -37,11 +42,14 @@ export default function ExhibitionClient({
   children,
   indexedEditions,
   competitionYear,
+  catalogView = false,
 }: {
   children?: React.ReactNode;
   indexedEditions: ProjectEditionSummary[];
   competitionYear: number;
+  catalogView?: boolean;
 }) {
+  const router = useRouter();
   const editions = useMemo(() => homeCompetitionEditions(indexedEditions, competitionYear), [indexedEditions, competitionYear]);
   const [folioOpen, setFolioOpen] = useState(false);
   const [inspectingDossier, setInspectingDossier] =
@@ -77,20 +85,43 @@ export default function ExhibitionClient({
     handleHeaderNavigate,
   } = useExhibitionFilters(likedIds, editions);
 
+  const topic = findProductTopic(deferredSearchQuery);
+  function openSearchTopic() {
+    const match = findProductTopic(searchQuery);
+    if (match) router.push(topicPath(match.id));
+  }
+
   return (
     <>
       <Header
         searchQuery={searchQuery}
+        onSubmitSearch={openSearchTopic}
         onSearchChange={setSearchQuery}
         savedCount={likedIds.length}
         onOpenFolio={() => setFolioOpen(true)}
-        onRandomSerendipity={() => setInspectingDossier(pickRandomDossier())}
+        onRandomSerendipity={() => {
+          const item = pickRandomDossier();
+          const path = sourceProductDetailPath(item.id);
+          if (path) router.push(path);
+          else setInspectingDossier(item);
+        }}
         onNavigateSection={handleHeaderNavigate}
         activeWing={activeWing}
       />
 
       <main className="flex-1">
-        <Hero searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+        {catalogView ? (
+          <CatalogIntro searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+        ) : (
+          <Hero searchQuery={searchQuery} onSearchChange={setSearchQuery} onSubmitSearch={openSearchTopic} />
+        )}
+
+        {topic && !favoritesOnly && (activeWing === "all" || activeWing === "daily-curations") && <div className="mx-auto max-w-[1440px] px-6 pb-5 lg:px-12">
+          <Link href={topicPath(topic.id)} className="block rounded-2xl bg-darkroom p-5 text-darkroom-fg hover:underline">
+            <strong className="font-editorial text-2xl">{topic.title} · 查看产品对比 →</strong>
+            <span className="mt-1 block text-sm text-white/75">{topic.question}</span>
+          </Link>
+        </div>}
 
         <QuickViewToolbar
           activeWing={activeWing}
