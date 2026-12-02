@@ -1,0 +1,62 @@
+{
+  "id": "ai-creativity-awards-2026",
+  "name": "AI Creativity Awards 2026 · AI 创意奖",
+  "kind": "design-award",
+  "date": "2026-12-01",
+  "dateBasis": "results",
+  "location": "国际 · 线上",
+  "officialUrl": "https://aicreativityawards.com/press",
+  "galleryUrl": "https://www.aicreativityawards.com/results/2026",
+  "galleryLabel": "查看主办方 2026 获奖作品",
+  "provenance": "12 月 1 日是主办方公布结果的日期。展廊列出 7 个类别的 44 件获认可作品；以下三件为本站精选，奖项按类别标注，不是总榜。功能按主办方及作者材料整理，未独立试用。",
+  "projects": [
+    {
+      "slug": "designpresso",
+      "name": "DesignPresso",
+      "sourceUrl": "https://www.aicreativityawards.com/results/project/AICA-0A439A8E",
+      "summary": "Recon Labs 与汉阳大学团队的设计辅助项目。获奖页用咖啡冲煮器示范：先标出底座，再提出把底座做薄的修改。产品官网另列出局部遮罩和材质参考；未独立试用。",
+      "takeaway": "让一次改动有三个可追溯对象：所选区域、修改意图、对照结果。评审时可直接检查未选区域是否被连带改动。",
+      "tags": [
+        "局部编辑",
+        "设计评审",
+        "产品设计"
+      ],
+      "award": {
+        "label": "交互与体验 · 银奖",
+        "url": "https://www.aicreativityawards.com/results/project/AICA-0A439A8E"
+      }
+    },
+    {
+      "slug": "genpresso",
+      "name": "GenPresso",
+      "sourceUrl": "https://www.aicreativityawards.com/results/project/AICA-9BFD3080",
+      "summary": "获奖案例从狐狸与机器人的角色设定图出发，先定分镜，再制作三段镜头。团队公开的另一部作品展示同一角色素材可带入后续画布；这些是团队演示，不是跨镜头一致性实测。",
+      "takeaway": "让角色设定和已批准的分镜成为可复用素材，而不是每个镜头重新写提示词；在进剪辑前预留人工确认。",
+      "tags": [
+        "视频创作",
+        "分镜",
+        "人工复核"
+      ],
+      "award": {
+        "label": "交互与体验 · 银奖",
+        "url": "https://www.aicreativityawards.com/results/project/AICA-9BFD3080"
+      }
+    },
+    {
+      "slug": "hallucinations-of-the-unseen",
+      "name": "Hallucinations of the Unseen",
+      "sourceUrl": "https://www.aicreativityawards.com/results/project/AICA-24E02DA8",
+      "summary": "Katja Pilz 以家族档案制作互动装置。一次记录中的提问涉及最喜欢的音乐；档案没有依据，装置不编造答案，并用来源标签指出能找到的记录。它是展览装置，不是可在线试玩的产品。",
+      "takeaway": "把拒绝猜测和标示出处做成体验的一部分。先让观众看到资料能证实什么，再解释为什么不能回答其余问题。",
+      "tags": [
+        "来源可追溯",
+        "档案",
+        "交互装置"
+      ],
+      "award": {
+        "label": "负责任的 AI 创意 · 金奖／类别优胜",
+        "url": "https://www.aicreativityawards.com/results/project/AICA-24E02DA8"
+      }
+    }
+  ]
+}

@@ -877,3 +877,21 @@ for (const width of [1280, 390]) {
     await expect(card.getByRole("button", { name: /^收藏 Many-Videos Browsing/ })).toHaveAttribute("aria-pressed", "true");
   });
 }
+
+for (const width of [1280, 390]) {
+  test(`AI Creativity Awards preserves scoped awards and filters at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("AI Creativity Awards");
+    await page.locator("#hackathons").getByRole("link", { name: /AI Creativity Awards 2026/ }).click();
+    await expect(page.getByText(/设计大赛 · 结果公布/)).toBeVisible();
+    await page.getByRole("searchbox").fill("Hallucinations");
+    await page.getByLabel("仅看已核实获奖").check();
+    await page.getByRole("link", { name: "Hallucinations of the Unseen", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Hallucinations of the Unseen" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /核对官方奖项/ })).toHaveAttribute("href", /AICA-24E02DA8$/);
+    await page.getByRole("link", { name: /返回赛事作品/ }).click();
+    await expect(page.getByRole("searchbox")).toHaveValue("Hallucinations");
+    await expect(page.getByLabel("仅看已核实获奖")).toBeChecked();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}

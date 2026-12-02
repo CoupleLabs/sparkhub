@@ -324,7 +324,7 @@ test("photo intake projects link across editions by shared tags without unsuppor
 
 test("year scan records are unique and award results are separate from project releases", () => {
   const dates = projectEditions.filter(e => e.dateBasis === "results");
-  expect(dates.map(e => e.id)).toEqual(["claude-opus-48-build-day-2026", "apple-design-awards-2026", "firefly-ai-fashion-lab-2026"]);
+  expect(dates.map(e => e.id)).toEqual(["ai-creativity-awards-2026", "claude-opus-48-build-day-2026", "apple-design-awards-2026", "firefly-ai-fashion-lab-2026"]);
   expect(new Set(projectEditions.map(e => e.id)).size).toBe(projectEditions.length);
   const projectUrls = projectEditions.flatMap(e => e.projects.map(p => new URL(p.sourceUrl).origin + new URL(p.sourceUrl).pathname));
   expect(new Set(projectUrls).size).toBe(projectUrls.length);
@@ -409,4 +409,13 @@ test("Many-Videos Browsing keeps its program date, author material and bookmark 
   expect(talk.href).toBe("https://anranqi.github.io/img/mvb_author.pdf");
   expect(talk.summary).toContain("不是用画线控制生成");
   expect(parseFolioIds(JSON.stringify([talk.id]))).toEqual([talk.id]);
+});
+
+test("AI Creativity Awards records publication date and category recognition without overall ranks", () => {
+  const edition = projectEditions.find(e => e.id === "ai-creativity-awards-2026")!;
+  expect(edition.kind).toBe("design-award");
+  expect(edition.date).toBe("2026-12-01");
+  expect(edition.dateBasis).toBe("results");
+  expect(edition.projects.map(p => p.name)).toEqual(["DesignPresso", "GenPresso", "Hallucinations of the Unseen"]);
+  expect(edition.projects.every(p => p.award?.url === p.sourceUrl && !p.award?.overallRank && !p.preview)).toBe(true);
 });
