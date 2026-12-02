@@ -295,7 +295,7 @@ test("curations only show a sourced event date and preserve bookmark compatibili
 });
 
 test("edition index separates award types, searches AND terms and returns related project tags", () => {
-  const [edition] = projectEditions;
+  const edition = projectEditions.find(entry => entry.id === "vexohacks-2026")!;
   expect(edition.projects).toHaveLength(6);
   expect(filterProjectSummaries(edition.projects, "VEIL 语音", "隐私设计", true).map(p => p.slug)).toEqual(["veil"]);
   expect(filterProjectSummaries(edition.projects, "", "", true).map(p => p.slug)).toEqual(["watcher","veil","vocari","earshot","brightblind"]);
@@ -387,4 +387,17 @@ test("Tripothon records only the global award as an overall rank", () => {
   expect(dear.award?.overallRank).toBeUndefined();
   expect(aural.award).toBeUndefined();
   expect(relatedProjects(projectEditions, edition.id, aural).map(item => item.project.slug)).toContain("synthexis");
+});
+
+test("Paris official track winners stay separate and searchable, and EgoPlay uses the program date", () => {
+  const edition = projectEditions.find(e => e.id === "physical-ai-paris-2026")!;
+  expect(edition.date).toBe("2026-12-01");
+  expect(edition.projects.map(p => p.award?.label)).toEqual(["Demos 赛道 · 获奖", "DuckFightClub 赛道 · 获奖"]);
+  expect(edition.projects.every(p => p.award?.overallRank === undefined && !p.preview)).toBe(true);
+  expect(filterProjectSummaries(edition.projects, "地图", "人工复核", true).map(p => p.slug)).toEqual(["firewatch"]);
+  const talk = dailyCurations.find(c => c.id === "siggraph-asia-2026-egoplay")!;
+  expect(talk.eventDate).toBe("2026-12-01");
+  expect(talk.eventSource).toContain("papers_1844");
+  expect(talk.href).toBe("https://guochengqian.github.io/talks/egoplay/");
+  expect(parseFolioIds(JSON.stringify([talk.id]))).toEqual([talk.id]);
 });
