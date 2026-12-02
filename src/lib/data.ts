@@ -1,3 +1,4 @@
+import { imageDeliveryCurations } from "../content/curations/2026-12-02-image-workflows";
 import { journalCurations } from "../content/curations/journals-and-notes";
 import { defineSourceProduct, type SourceProduct } from "./source-product-record";
 import { v2exCurations } from "../content/curations/2026-12-01-v2ex";
@@ -411,6 +412,7 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...imageDeliveryCurations,
   ...journalCurations,
   ...v2exCurations,
   ...discoveryCurations,

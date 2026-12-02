@@ -9,6 +9,7 @@ let memoryOnly = false;
 
 export const VALID_FOLIO_IDS: ReadonlySet<string> = new Set([
   "rednotebook", "joplin", "qownnotes", "github-projects",
+  "pixeltokb-file-size-check", "cull-xmp-handoff",
   "v2ex-share-creation", "paperlens-ocr-review", "layerive-image-variants",
   "bg-be-gone", "episode-landing-page-experiments",
   "product-hunt-daily", "show-hn", "uneed-launches", "github-trending", "hugging-face-spaces",
