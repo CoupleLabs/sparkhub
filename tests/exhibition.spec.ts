@@ -829,3 +829,38 @@ test("read successive projects in one hackathon", async ({ page }) => {
   await page.getByRole("link", { name: /上一件 · Nihongo Quest/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nihongo Quest");
 });
+
+for (const width of [1280, 390]) {
+  test(`Paris entries preserve award filters and original demo access at ${width}px`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.locator("#hackathons").getByRole("link", { name: /Physical AI Builders Day/ }).click();
+    await expect(page.getByRole("heading", { level: 1, name: /Physical AI Builders Day/ })).toBeVisible();
+    await expect(page.getByText("DuckFightClub 赛道 · 获奖", { exact: true })).toBeVisible();
+    await page.getByLabel("仅看已核实获奖").check();
+    await page.getByLabel("标签", { exact: true }).selectOption("人工复核");
+    await page.getByRole("link", { name: "Firewatch", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Firewatch" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /打开原始演示/ })).toHaveAttribute("href", /loom.com\/share\/c9a5443535414beaa35c85d87f5f97f8$/);
+    await expect(page.getByRole("link", { name: /核对官方奖项/ })).toHaveAttribute("href", /h_14jiVuBIOdE\/results$/);
+    if (process.env.SPARKHUB_PREVIEW_SCREENSHOTS === "1") {
+      await page.screenshot({ path: info.outputPath(`sparkhub-${width}-paris.png`) });
+    }
+    await page.getByRole("link", { name: /返回赛事作品/ }).click();
+    await expect(page.getByLabel("标签", { exact: true })).toHaveValue("人工复核");
+    await expect(page.getByLabel("仅看已核实获奖")).toBeChecked();
+    await expect(page.getByRole("status")).toContainText("显示 1 / 收录 2 件");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`EgoPlay shows its scheduled date and original presentation at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("EgoPlay");
+    const card = page.locator("#daily-curations article").filter({ hasText: "EgoPlay" });
+    await expect(card).toHaveCount(1);
+    await expect(card.locator("time")).toHaveAttribute("datetime", "2026-12-01");
+    await expect(card.getByRole("link", { name: /作者讲稿与演示/ })).toHaveAttribute("href", "https://guochengqian.github.io/talks/egoplay/");
+    await expect(card).toContainText("不是已上线");
+  });
+}

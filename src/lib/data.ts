@@ -1,3 +1,4 @@
+import { siggraphAsiaCurations } from "../content/curations/2026-12-02-siggraph-asia";
 import { imageDeliveryCurations } from "../content/curations/2026-12-02-image-workflows";
 import { journalCurations } from "../content/curations/journals-and-notes";
 import { defineSourceProduct, type SourceProduct } from "./source-product-record";
@@ -412,6 +413,7 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...siggraphAsiaCurations,
   ...imageDeliveryCurations,
   ...journalCurations,
   ...v2exCurations,
