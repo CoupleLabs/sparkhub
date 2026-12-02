@@ -24,7 +24,7 @@ for (const width of [390, 1280]) {
       await expect(page).toHaveURL(`/sources/${item.source}#${item.id}`);
       await expect(page.getByRole("link", { name: new RegExp(item.name) })).toBeInViewport();
       await page.goto(`/?q=${encodeURIComponent(item.name)}`);
-      await page.locator("#daily-curations").getByRole("link", { name: new RegExp("^" + item.name) }).click();
+      await page.locator("#daily-curations").getByRole("heading", { name: new RegExp("^" + item.name + "：") }).getByRole("link").click();
       await expect(page).toHaveURL(`/products/${item.id}`);
       await page.goBack();
       await expect(page).toHaveURL(new RegExp("q=" + item.name));
