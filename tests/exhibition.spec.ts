@@ -864,3 +864,16 @@ for (const width of [1280, 390]) {
     await expect(card).toContainText("不是已上线");
   });
 }
+
+for (const width of [1280, 390]) {
+  test(`Many-Videos Browsing is searchable and links to author material at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("Many-Videos Browsing");
+    const card = page.locator("#daily-curations article").filter({ hasText: "Many-Videos Browsing" });
+    await expect(card).toHaveCount(1);
+    await expect(card.locator("time")).toHaveAttribute("datetime", "2026-12-01");
+    await expect(card.getByRole("link", { name: /作者论文与界面示例/ })).toHaveAttribute("href", "https://anranqi.github.io/img/mvb_author.pdf");
+    await card.getByRole("button", { name: /^收藏 Many-Videos Browsing/ }).click();
+    await expect(card.getByRole("button", { name: /^收藏 Many-Videos Browsing/ })).toHaveAttribute("aria-pressed", "true");
+  });
+}

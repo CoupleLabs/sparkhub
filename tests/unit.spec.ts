@@ -401,3 +401,12 @@ test("Paris official track winners stay separate and searchable, and EgoPlay use
   expect(talk.href).toBe("https://guochengqian.github.io/talks/egoplay/");
   expect(parseFolioIds(JSON.stringify([talk.id]))).toEqual([talk.id]);
 });
+
+test("Many-Videos Browsing keeps its program date, author material and bookmark identity", () => {
+  const talk = dailyCurations.find(item => item.id === "siggraph-asia-2026-many-videos-browsing")!;
+  expect(talk.eventDate).toBe("2026-12-01");
+  expect(talk.eventSource).toContain("papers_1484");
+  expect(talk.href).toBe("https://anranqi.github.io/img/mvb_author.pdf");
+  expect(talk.summary).toContain("不是用画线控制生成");
+  expect(parseFolioIds(JSON.stringify([talk.id]))).toEqual([talk.id]);
+});
