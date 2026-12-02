@@ -2,6 +2,22 @@ import type { DailyCurationItem } from "../../lib/data";
 
 export const siggraphAsiaCurations = [
   {
+    id: "siggraph-asia-2026-many-videos-browsing",
+    issueNo: "CURATION · 37",
+    category: "event",
+    categoryLabel: "AI 大会分享 · 视频筛选研究",
+    title: "Many-Videos Browsing：画一条线，从一批 AI 视频里找镜头",
+    creatorOrHost: "Jotaro Sakamiya、George Xu、Anran Qi 等 · SIGGRAPH Asia",
+    summary: "这项研究把同一图文提示词生成的一批视频叠成物体轨迹和速度图。创作者可以画出想找的运动路径、圈一块区域，再点开匹配的镜头；也能先看哪些物体是中途入画的。它筛选的是已经生成的镜头，不是用画线控制生成。作者论文有界面与实验，未核实有可公开试玩的版本。",
+    curatorNote: "给视频生成工具做多版本对比时，可以先让人按动作缩小候选集，再播放少量关键镜头；遇到遮挡或模糊，轨迹可能不准，别让图表替代原视频。",
+    eventDate: "2026-12-01",
+    eventSource: "https://sa2026.conference-schedule.org/presentation/?id=papers_1484&sess=sess138",
+    tags: ["AI 视频", "版本对比", "轨迹筛选", "研究原型"],
+    accent: "purple",
+    href: "https://anranqi.github.io/img/mvb_author.pdf",
+    sourceName: "作者论文与界面示例",
+  },
+  {
     id: "siggraph-asia-2026-egoplay",
     issueNo: "CURATION · 36",
     category: "event",
