@@ -2,7 +2,7 @@ import { defineSourceProduct } from "../../lib/source-product-record";
 
 export const brainstormingCurations = [
   defineSourceProduct({
-    id: "spike-notes", issueNo: "CURATION · 36", name: "Spike Notes",
+    id: "spike-notes", issueNo: "CURATION · 41", name: "Spike Notes",
     sourceId: "product-hunt-daily", topicId: "brainstorming", accent: "accent",
     categoryLabel: "脑暴 · 协作文档", tagline: "从收件箱里的讨论，走向共同编辑的一页笔记",
     creatorOrHost: "Spike · Collaborative Docs & Notes",
@@ -17,7 +17,7 @@ export const brainstormingCurations = [
     reading: { title: "Collaborating with Notes", publisher: "Spike Help", url: "https://www.spikenow.com/help/collaborating-with-notes/", focus: "沿图例看一条行内评论怎样被打开、回复，再回到正文。" },
   }),
   defineSourceProduct({
-    id: "kinopio", issueNo: "CURATION · 35", name: "Kinopio",
+    id: "kinopio", issueNo: "CURATION · 40", name: "Kinopio",
     sourceId: "github-projects", topicId: "brainstorming", accent: "purple",
     categoryLabel: "脑暴 · 空间卡片", tagline: "先把点子放在画布上，再拖出它们之间的关系",
     creatorOrHost: "Pirijan · Kinopio",
@@ -32,7 +32,7 @@ export const brainstormingCurations = [
     reading: { title: "Hello Kinopio", publisher: "Pirijan · 创作者手记", url: "https://pketh.org/hello-kinopio.html", focus: "从作者的界面演示看一张卡片如何长成一整张关系图。" },
   }),
   defineSourceProduct({
-    id: "excalidraw", issueNo: "CURATION · 34", name: "Excalidraw",
+    id: "excalidraw", issueNo: "CURATION · 39", name: "Excalidraw",
     sourceId: "github-projects", topicId: "brainstorming", accent: "green",
     categoryLabel: "脑暴 · 手绘白板", tagline: "用形状和箭头，在一张共享草图上推演流程",
     creatorOrHost: "Excalidraw · 开源白板",

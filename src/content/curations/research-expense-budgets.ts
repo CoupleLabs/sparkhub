@@ -10,7 +10,7 @@ export const expenseBudgetsStudies = [
       url: "https://github.com/actualbudget/actual/blob/b8ac38a20afe509618264052ed0298614d21b0f9/demo.png",
       licenseUrl: "https://github.com/actualbudget/actual/blob/b8ac38a20afe509618264052ed0298614d21b0f9/LICENSE.txt",
     },
-    issueNo: "CURATION · 68",
+    issueNo: "CURATION · 73",
     name: "Actual Budget",
     sourceId: "github-projects",
     topicId: "expense-budgets",
@@ -36,7 +36,7 @@ export const expenseBudgetsStudies = [
   }),
   defineSourceProduct({
     id: "cashew-expenses",
-    issueNo: "CURATION · 69",
+    issueNo: "CURATION · 74",
     name: "Cashew",
     sourceId: "github-projects",
     topicId: "expense-budgets",
@@ -62,7 +62,7 @@ export const expenseBudgetsStudies = [
   }),
   defineSourceProduct({
     id: "mmex-split",
-    issueNo: "CURATION · 70",
+    issueNo: "CURATION · 75",
     name: "Money Manager Ex",
     sourceId: "github-projects",
     topicId: "expense-budgets",

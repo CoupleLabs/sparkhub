@@ -23,6 +23,7 @@ export const VALID_FOLIO_IDS: ReadonlySet<string> = new Set([
   "spike-notes", "kinopio", "excalidraw",
   "apple-app-store", "alternativeto",
   "rednotebook", "joplin", "qownnotes", "github-projects",
+  "pixeltokb-file-size-check", "cull-xmp-handoff",
   "v2ex-share-creation", "paperlens-ocr-review", "layerive-image-variants",
   "bg-be-gone", "episode-landing-page-experiments",
   "product-hunt-daily", "show-hn", "uneed-launches", "github-trending", "hugging-face-spaces",
@@ -30,6 +31,8 @@ export const VALID_FOLIO_IDS: ReadonlySet<string> = new Set([
   "1", "2", "3", "4", "5", "6", "7", "8",
   "9", "10", "11", "12", "13", "14", "15", "16",
   // Daily curations (Wing I)
+  "siggraph-asia-2026-egoplay", "siggraph-asia-2026-many-videos-browsing",
+  "siggraph-asia-2026-memcomposer",
   "aie-code-2026-artcraft-workbenches", "agent-engineering-london-2026-colvin-constraints", "figma-config-2026-brand-studio-case",
   "aie-code-2026-lovable-long-running-agents", "aie-code-2026-duolingo-ios-test-workflow",
   "vexohacks-2026-wearables", "hoverstates-web-inspiration", "veil-vexohacks-prototype",

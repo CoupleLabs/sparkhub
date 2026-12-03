@@ -1,0 +1,37 @@
+{
+  "id": "physical-ai-paris-2026",
+  "name": "Physical AI Builders Day · 巴黎",
+  "date": "2026-12-01",
+  "location": "法国 · 巴黎拉德芳斯 CNIT",
+  "officialUrl": "https://paris.aitinkerers.org/hackathons/h_14jiVuBIOdE",
+  "galleryUrl": "https://paris.aitinkerers.org/hackathons/h_14jiVuBIOdE/showcase",
+  "galleryLabel": "主办方完整展廊 · 9 件作品",
+  "provenance": "AI Tinkerers 官方展廊列出 9 件作品；本站精选决赛结果页列出的两项分赛道获奖作品，不是总榜前两名。原型功能依据团队提交说明整理；未独立复现、试飞或验证实际部署。",
+  "projects": [
+    {
+      "slug": "firewatch",
+      "name": "Firewatch",
+      "sourceUrl": "https://paris.aitinkerers.org/hackathons/h_14jiVuBIOdE/entries/ht_2MlXrhsShZU",
+      "demoUrl": "https://www.loom.com/share/c9a5443535414beaa35c85d87f5f97f8",
+      "summary": "团队的无人机视觉原型把检测结果标在地图上；参赛说明以识别地面漫游车为例，把这条链路设想为救援团队的线索来源。演示不代表已在真实救援现场部署。",
+      "takeaway": "地图上的标记不应看起来像已核实的结果。可以把模型发现的线索、人员复核和最终确认分成三个状态，让交接方知道哪些信息还要回看。",
+      "tags": ["计算机视觉", "无人机", "地图交互", "人工复核"],
+      "award": {
+        "label": "Demos 赛道 · 获奖",
+        "url": "https://paris.aitinkerers.org/hackathons/h_14jiVuBIOdE/results"
+      }
+    },
+    {
+      "slug": "guido",
+      "name": "Guido",
+      "sourceUrl": "https://paris.aitinkerers.org/hackathons/h_14jiVuBIOdE/entries/ht_sTCM1T22oEs",
+      "summary": "团队在 MuJoCo 模拟擂台上做了 MicroDuck 相扑原型，用低姿态移动代替直立行走，并用多组对手和未用于训练的随机种子筛选策略。主办方列其为 DuckFightClub 获奖作品；没有据此断言真机表现。",
+      "takeaway": "验收控制策略时，把动作看起来顺、能赢一种对手、换对手后仍有效分开检查。先明确在哪个环境、用哪些对照测试，再展示结果。",
+      "tags": ["机器人", "仿真", "强化学习", "评测"],
+      "award": {
+        "label": "DuckFightClub 赛道 · 获奖",
+        "url": "https://paris.aitinkerers.org/hackathons/h_14jiVuBIOdE/results"
+      }
+    }
+  ]
+}

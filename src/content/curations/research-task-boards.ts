@@ -3,7 +3,7 @@ import { defineSourceProduct } from "../../lib/source-product-record";
 export const taskBoardsStudies = [
   defineSourceProduct({
     id: "todoist-board",
-    issueNo: "CURATION · 45",
+    issueNo: "CURATION · 50",
     name: "Todoist",
     sourceId: "apple-app-store",
     topicId: "task-boards",
@@ -29,7 +29,7 @@ export const taskBoardsStudies = [
   }),
   defineSourceProduct({
     id: "trello-cards",
-    issueNo: "CURATION · 46",
+    issueNo: "CURATION · 51",
     name: "Trello",
     sourceId: "apple-app-store",
     topicId: "task-boards",
@@ -55,7 +55,7 @@ export const taskBoardsStudies = [
   }),
   defineSourceProduct({
     id: "linear-cycles",
-    issueNo: "CURATION · 47",
+    issueNo: "CURATION · 52",
     name: "Linear",
     sourceId: "product-hunt-daily",
     topicId: "task-boards",
@@ -81,7 +81,7 @@ export const taskBoardsStudies = [
   }),
   defineSourceProduct({
     id: "vikunja-views",
-    issueNo: "CURATION · 48",
+    issueNo: "CURATION · 53",
     name: "Vikunja",
     sourceId: "github-projects",
     topicId: "task-boards",

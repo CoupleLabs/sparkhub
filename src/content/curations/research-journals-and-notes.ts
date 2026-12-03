@@ -3,7 +3,7 @@ import { defineSourceProduct } from "../../lib/source-product-record";
 export const journalAppStudies = [
   defineSourceProduct({
     id: "day-one-revisit",
-    issueNo: "CURATION · 73",
+    issueNo: "CURATION · 78",
     name: "Day One",
     sourceId: "apple-app-store",
     topicId: "journals-and-notes",
@@ -29,7 +29,7 @@ export const journalAppStudies = [
   }),
   defineSourceProduct({
     id: "daylio-mood",
-    issueNo: "CURATION · 74",
+    issueNo: "CURATION · 79",
     name: "Daylio",
     sourceId: "apple-app-store",
     topicId: "journals-and-notes",

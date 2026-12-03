@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { sourceProductDetailPath } from "@/lib/source-products";
 import { useMemo, useState } from "react";
 import { filterDailyCurations } from "@/lib/filters";
@@ -272,7 +271,8 @@ export default function DailyCurationsSection({
                             } font-bold text-dark group-hover:text-accent transition-colors leading-snug`}
                           >
                             {archivePath ? (
-                              <Link href={archivePath} className="after:absolute after:inset-0 after:z-0 focus-visible:outline-2 focus-visible:outline-accent rounded-sm">{item.title}</Link>
+                              // Use a document navigation for static details, so a pending search-state update cannot cancel the click.
+                              <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${archivePath}`} className="after:absolute after:inset-0 after:z-0 focus-visible:outline-2 focus-visible:outline-accent rounded-sm">{item.title}</a>
                             ) : (
                             <button
                               type="button"

@@ -295,7 +295,7 @@ test("curations only show a sourced event date and preserve bookmark compatibili
 });
 
 test("edition index separates award types, searches AND terms and returns related project tags", () => {
-  const [edition] = projectEditions;
+  const edition = projectEditions.find(entry => entry.id === "vexohacks-2026")!;
   expect(edition.projects).toHaveLength(6);
   expect(filterProjectSummaries(edition.projects, "VEIL 语音", "隐私设计", true).map(p => p.slug)).toEqual(["veil"]);
   expect(filterProjectSummaries(edition.projects, "", "", true).map(p => p.slug)).toEqual(["watcher","veil","vocari","earshot","brightblind"]);
@@ -325,7 +325,7 @@ test("photo intake projects link across editions by shared tags without unsuppor
 
 test("year scan records are unique and award results are separate from project releases", () => {
   const dates = projectEditions.filter(e => e.dateBasis === "results");
-  expect(dates.map(e => e.id)).toEqual(["claude-opus-48-build-day-2026", "apple-design-awards-2026", "firefly-ai-fashion-lab-2026"]);
+  expect(dates.map(e => e.id)).toEqual(["ai-creativity-awards-2026", "claude-opus-48-build-day-2026", "apple-design-awards-2026", "firefly-ai-fashion-lab-2026"]);
   expect(new Set(projectEditions.map(e => e.id)).size).toBe(projectEditions.length);
   const projectUrls = projectEditions.flatMap(e => e.projects.map(p => new URL(p.sourceUrl).origin + new URL(p.sourceUrl).pathname));
   expect(new Set(projectUrls).size).toBe(projectUrls.length);
@@ -402,4 +402,35 @@ test("design research topics resolve build intents to multiple distinct, traceab
       expect(productSources.some(source => source.id === p.sourceId)).toBe(true);
     }
   }
+});
+
+test("Paris official track winners stay separate and searchable, and EgoPlay uses the program date", () => {
+  const edition = projectEditions.find(e => e.id === "physical-ai-paris-2026")!;
+  expect(edition.date).toBe("2026-12-01");
+  expect(edition.projects.map(p => p.award?.label)).toEqual(["Demos 赛道 · 获奖", "DuckFightClub 赛道 · 获奖"]);
+  expect(edition.projects.every(p => p.award?.overallRank === undefined && !p.preview)).toBe(true);
+  expect(filterProjectSummaries(edition.projects, "地图", "人工复核", true).map(p => p.slug)).toEqual(["firewatch"]);
+  const talk = dailyCurations.find(c => c.id === "siggraph-asia-2026-egoplay")!;
+  expect(talk.eventDate).toBe("2026-12-01");
+  expect(talk.eventSource).toContain("papers_1844");
+  expect(talk.href).toBe("https://guochengqian.github.io/talks/egoplay/");
+  expect(parseFolioIds(JSON.stringify([talk.id]))).toEqual([talk.id]);
+});
+
+test("Many-Videos Browsing keeps its program date, author material and bookmark identity", () => {
+  const talk = dailyCurations.find(item => item.id === "siggraph-asia-2026-many-videos-browsing")!;
+  expect(talk.eventDate).toBe("2026-12-01");
+  expect(talk.eventSource).toContain("papers_1484");
+  expect(talk.href).toBe("https://anranqi.github.io/img/mvb_author.pdf");
+  expect(talk.summary).toContain("不是用画线控制生成");
+  expect(parseFolioIds(JSON.stringify([talk.id]))).toEqual([talk.id]);
+});
+
+test("AI Creativity Awards records publication date and category recognition without overall ranks", () => {
+  const edition = projectEditions.find(e => e.id === "ai-creativity-awards-2026")!;
+  expect(edition.kind).toBe("design-award");
+  expect(edition.date).toBe("2026-12-01");
+  expect(edition.dateBasis).toBe("results");
+  expect(edition.projects.map(p => p.name)).toEqual(["DesignPresso", "GenPresso", "Hallucinations of the Unseen"]);
+  expect(edition.projects.every(p => p.award?.url === p.sourceUrl && !p.award?.overallRank && !p.preview)).toBe(true);
 });

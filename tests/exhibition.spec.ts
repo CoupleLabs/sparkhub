@@ -891,3 +891,87 @@ test("discover a researched app screen from the catalog and reopen it from bookm
   await page.getByTitle("打开我的策展画夹").click();
   await expect(page.getByRole("dialog").locator('a[href="/products/loop-habits"]')).toBeVisible();
 });
+
+for (const width of [1280, 390]) {
+  test(`Paris entries preserve award filters and original demo access at ${width}px`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.locator("#hackathons").getByRole("link", { name: /Physical AI Builders Day/ }).click();
+    await expect(page.getByRole("heading", { level: 1, name: /Physical AI Builders Day/ })).toBeVisible();
+    await expect(page.getByText("DuckFightClub 赛道 · 获奖", { exact: true })).toBeVisible();
+    await page.getByLabel("仅看已核实获奖").check();
+    await chooseEditionTag(page, "人工复核");
+    await page.getByRole("link", { name: "Firewatch", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Firewatch" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /打开原始演示/ })).toHaveAttribute("href", /loom.com\/share\/c9a5443535414beaa35c85d87f5f97f8$/);
+    await expect(page.getByRole("link", { name: /核对官方奖项/ })).toHaveAttribute("href", /h_14jiVuBIOdE\/results$/);
+    if (process.env.SPARKHUB_PREVIEW_SCREENSHOTS === "1") {
+      await page.screenshot({ path: info.outputPath(`sparkhub-${width}-paris.png`) });
+    }
+    await page.getByRole("link", { name: /返回赛事作品/ }).click();
+    await expect(page.getByRole("button", { name: "人工复核", exact: true })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByLabel("仅看已核实获奖")).toBeChecked();
+    await expect(page.getByRole("status")).toContainText("显示 1 / 收录 2 件");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`EgoPlay shows its scheduled date and original presentation at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("EgoPlay");
+    const card = page.locator("#daily-curations article").filter({ hasText: "EgoPlay" });
+    await expect(card).toHaveCount(1);
+    await expect(card.locator("time")).toHaveAttribute("datetime", "2026-12-01");
+    await expect(card.getByRole("link", { name: /作者讲稿与演示/ })).toHaveAttribute("href", "https://guochengqian.github.io/talks/egoplay/");
+    await expect(card).toContainText("不是已上线");
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`Many-Videos Browsing is searchable and links to author material at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("Many-Videos Browsing");
+    const card = page.locator("#daily-curations article").filter({ hasText: "Many-Videos Browsing" });
+    await expect(card).toHaveCount(1);
+    await expect(card.locator("time")).toHaveAttribute("datetime", "2026-12-01");
+    await expect(card.getByRole("link", { name: /作者论文与界面示例/ })).toHaveAttribute("href", "https://anranqi.github.io/img/mvb_author.pdf");
+    await card.getByRole("button", { name: /^收藏 Many-Videos Browsing/ }).click();
+    await expect(card.getByRole("button", { name: /^收藏 Many-Videos Browsing/ })).toHaveAttribute("aria-pressed", "true");
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`MemComposer keeps source and programme date distinct at ${width}px`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("MemComposer");
+    const card = page.locator("#daily-curations article").filter({ hasText: "MemComposer" });
+    await expect(card).toHaveCount(1);
+    await expect(card.locator("time")).toHaveAttribute("datetime", "2026-12-04");
+    await expect(card.getByRole("link", { name: /作者论文与原始演示/ })).toHaveAttribute("href", "https://cusuh.github.io/MemComposer/");
+    await expect(card).toContainText("不是大会回放");
+    await card.getByRole("button", { name: /^收藏 MemComposer/ }).click();
+    await expect(card.getByRole("button", { name: /^收藏 MemComposer/ })).toHaveAttribute("aria-pressed", "true");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    if (process.env.SPARKHUB_PREVIEW_SCREENSHOTS === "1") {
+      await card.screenshot({ path: info.outputPath(`sparkhub-${width}-memcomposer.png`) });
+    }
+  });
+}
+
+for (const width of [1280, 390]) {
+  test(`AI Creativity Awards preserves scoped awards and filters at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("AI Creativity Awards");
+    await page.locator("#hackathons").getByRole("link", { name: /AI Creativity Awards 2026/ }).click();
+    await expect(page.getByText(/设计大赛 · 结果公布/)).toBeVisible();
+    await page.getByRole("searchbox").fill("Hallucinations");
+    await page.getByLabel("仅看已核实获奖").check();
+    await page.getByRole("link", { name: "Hallucinations of the Unseen", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Hallucinations of the Unseen" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /核对官方奖项/ })).toHaveAttribute("href", /AICA-24E02DA8$/);
+    await page.getByRole("link", { name: /返回赛事作品/ }).click();
+    await expect(page.getByRole("searchbox")).toHaveValue("Hallucinations");
+    await expect(page.getByLabel("仅看已核实获奖")).toBeChecked();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}

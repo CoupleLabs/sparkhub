@@ -3,7 +3,7 @@ import { defineSourceProduct } from "../../lib/source-product-record";
 export const formStudies = [
   defineSourceProduct({
     id: "tally-forms",
-    issueNo: "CURATION · 49",
+    issueNo: "CURATION · 54",
     name: "Tally",
     sourceId: "product-hunt-daily",
     topicId: "forms-and-surveys",
@@ -29,7 +29,7 @@ export const formStudies = [
   }),
   defineSourceProduct({
     id: "typeform-logic",
-    issueNo: "CURATION · 50",
+    issueNo: "CURATION · 55",
     name: "Typeform",
     sourceId: "product-hunt-daily",
     topicId: "forms-and-surveys",
@@ -55,7 +55,7 @@ export const formStudies = [
   }),
   defineSourceProduct({
     id: "google-forms-sections",
-    issueNo: "CURATION · 51",
+    issueNo: "CURATION · 56",
     name: "Google Forms",
     sourceId: "alternativeto",
     topicId: "forms-and-surveys",
@@ -81,7 +81,7 @@ export const formStudies = [
   }),
   defineSourceProduct({
     id: "formbricks-surveys",
-    issueNo: "CURATION · 52",
+    issueNo: "CURATION · 57",
     name: "Formbricks",
     sourceId: "github-projects",
     topicId: "forms-and-surveys",

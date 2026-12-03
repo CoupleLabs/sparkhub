@@ -1,3 +1,5 @@
+import { siggraphAsiaCurations } from "../content/curations/2026-12-02-siggraph-asia";
+import { imageDeliveryCurations } from "../content/curations/2026-12-02-image-workflows";
 import { journalAppStudies } from "../content/curations/research-journals-and-notes";
 import { brainstormingStudies } from "../content/curations/research-brainstorming";
 import { expenseBudgetsStudies } from "../content/curations/research-expense-budgets";
@@ -424,6 +426,8 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...siggraphAsiaCurations,
+  ...imageDeliveryCurations,
   ...journalAppStudies,
   ...brainstormingStudies,
   ...expenseBudgetsStudies,

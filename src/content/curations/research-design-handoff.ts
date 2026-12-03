@@ -10,7 +10,7 @@ export const designHandoffStudies = [
       url: "https://github.com/penpot/penpot/blob/0d61912b53039397b08cd8535097566d9ae8c51d/docs/img/layers/copy-css.webp",
       licenseUrl: "https://github.com/penpot/penpot/blob/0d61912b53039397b08cd8535097566d9ae8c51d/LICENSE",
     },
-    issueNo: "CURATION · 59",
+    issueNo: "CURATION · 64",
     name: "Penpot",
     sourceId: "github-projects",
     topicId: "design-handoff",
@@ -36,7 +36,7 @@ export const designHandoffStudies = [
   }),
   defineSourceProduct({
     id: "figma-dev-mode",
-    issueNo: "CURATION · 60",
+    issueNo: "CURATION · 65",
     name: "Figma Dev Mode",
     sourceId: "product-hunt-daily",
     topicId: "design-handoff",
@@ -62,7 +62,7 @@ export const designHandoffStudies = [
   }),
   defineSourceProduct({
     id: "zeplin-version-diff",
-    issueNo: "CURATION · 61",
+    issueNo: "CURATION · 66",
     name: "Zeplin",
     sourceId: "product-hunt-daily",
     topicId: "design-handoff",

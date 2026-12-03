@@ -10,7 +10,7 @@ export const podcastPlayersStudies = [
       url: "https://github.com/AntennaPod/StoreMetadata/blob/145b2f0d7abc71e10fa7c9838493609e2f3513ee/listings/en-US/graphics/phone-screenshots/00.png",
       licenseUrl: "https://github.com/AntennaPod/StoreMetadata/blob/145b2f0d7abc71e10fa7c9838493609e2f3513ee/LICENSE",
     },
-    issueNo: "CURATION · 56",
+    issueNo: "CURATION · 61",
     name: "AntennaPod",
     sourceId: "github-projects",
     topicId: "podcast-players",
@@ -36,7 +36,7 @@ export const podcastPlayersStudies = [
   }),
   defineSourceProduct({
     id: "pocket-casts",
-    issueNo: "CURATION · 57",
+    issueNo: "CURATION · 62",
     name: "Pocket Casts",
     sourceId: "github-projects",
     topicId: "podcast-players",
@@ -62,7 +62,7 @@ export const podcastPlayersStudies = [
   }),
   defineSourceProduct({
     id: "overcast-audio",
-    issueNo: "CURATION · 58",
+    issueNo: "CURATION · 63",
     name: "Overcast",
     sourceId: "apple-app-store",
     topicId: "podcast-players",

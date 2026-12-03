@@ -3,7 +3,7 @@ import { defineSourceProduct } from "../../lib/source-product-record";
 export const brainstormingStudies = [
   defineSourceProduct({
     id: "figjam-voting",
-    issueNo: "CURATION · 71",
+    issueNo: "CURATION · 76",
     name: "FigJam",
     sourceId: "product-hunt-daily",
     topicId: "brainstorming",
@@ -29,7 +29,7 @@ export const brainstormingStudies = [
   }),
   defineSourceProduct({
     id: "milanote-columns",
-    issueNo: "CURATION · 72",
+    issueNo: "CURATION · 77",
     name: "Milanote",
     sourceId: "apple-app-store",
     topicId: "brainstorming",

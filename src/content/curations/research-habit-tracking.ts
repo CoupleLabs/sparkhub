@@ -10,7 +10,7 @@ export const habitTrackingStudies = [
       url: "https://github.com/iSoron/uhabits/blob/82c1ff287a8ac05321bfa95b61399fa8a2d1da5b/screenshots/1.png",
       licenseUrl: "https://github.com/iSoron/uhabits/blob/82c1ff287a8ac05321bfa95b61399fa8a2d1da5b/LICENSE.txt",
     },
-    issueNo: "CURATION · 65",
+    issueNo: "CURATION · 70",
     name: "Loop Habit Tracker",
     sourceId: "github-projects",
     topicId: "habit-tracking",
@@ -36,7 +36,7 @@ export const habitTrackingStudies = [
   }),
   defineSourceProduct({
     id: "streaks-habits",
-    issueNo: "CURATION · 66",
+    issueNo: "CURATION · 71",
     name: "Streaks",
     sourceId: "apple-app-store",
     topicId: "habit-tracking",
@@ -62,7 +62,7 @@ export const habitTrackingStudies = [
   }),
   defineSourceProduct({
     id: "habitica-tasks",
-    issueNo: "CURATION · 67",
+    issueNo: "CURATION · 72",
     name: "Habitica",
     sourceId: "github-projects",
     topicId: "habit-tracking",

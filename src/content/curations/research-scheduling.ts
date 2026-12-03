@@ -3,7 +3,7 @@ import { defineSourceProduct } from "../../lib/source-product-record";
 export const schedulingStudies = [
   defineSourceProduct({
     id: "google-calendar-bookings",
-    issueNo: "CURATION · 62",
+    issueNo: "CURATION · 67",
     name: "Google Calendar",
     sourceId: "apple-app-store",
     topicId: "scheduling",
@@ -29,7 +29,7 @@ export const schedulingStudies = [
   }),
   defineSourceProduct({
     id: "calcom-buffers",
-    issueNo: "CURATION · 63",
+    issueNo: "CURATION · 68",
     name: "Cal.com",
     sourceId: "product-hunt-daily",
     topicId: "scheduling",
@@ -55,7 +55,7 @@ export const schedulingStudies = [
   }),
   defineSourceProduct({
     id: "doodle-group-poll",
-    issueNo: "CURATION · 64",
+    issueNo: "CURATION · 69",
     name: "Doodle",
     sourceId: "apple-app-store",
     topicId: "scheduling",

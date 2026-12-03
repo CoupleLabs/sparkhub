@@ -3,7 +3,7 @@ import { defineSourceProduct } from "../../lib/source-product-record";
 export const assetLibrariesStudies = [
   defineSourceProduct({
     id: "eagle-asset-library",
-    issueNo: "CURATION · 37",
+    issueNo: "CURATION · 42",
     name: "Eagle",
     sourceId: "product-hunt-daily",
     topicId: "asset-libraries",
@@ -29,7 +29,7 @@ export const assetLibrariesStudies = [
   }),
   defineSourceProduct({
     id: "are-na",
-    issueNo: "CURATION · 38",
+    issueNo: "CURATION · 43",
     name: "Are.na",
     sourceId: "apple-app-store",
     topicId: "asset-libraries",
@@ -55,7 +55,7 @@ export const assetLibrariesStudies = [
   }),
   defineSourceProduct({
     id: "pureref",
-    issueNo: "CURATION · 39",
+    issueNo: "CURATION · 44",
     name: "PureRef",
     sourceId: "alternativeto",
     topicId: "asset-libraries",
@@ -88,7 +88,7 @@ export const assetLibrariesStudies = [
       url: "https://github.com/karakeep-app/karakeep/blob/c95ec8a7264289e7fd021a286f4ffb109bf689fd/screenshots/homepage.png",
       licenseUrl: "https://github.com/karakeep-app/karakeep/blob/c95ec8a7264289e7fd021a286f4ffb109bf689fd/LICENSE",
     },
-    issueNo: "CURATION · 40",
+    issueNo: "CURATION · 45",
     name: "Karakeep",
     sourceId: "github-projects",
     topicId: "asset-libraries",
