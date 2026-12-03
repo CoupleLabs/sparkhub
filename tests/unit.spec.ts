@@ -249,7 +249,7 @@ test.describe("SEO, Sitemap, Robots & JSON-LD unit tests", () => {
   test("sitemap() and robots() include all static routes and canonical sitemap reference", () => {
     const entries = sitemap();
     expect(entries).toHaveLength(
-      3 + productTopics.length + productSources.length + sourceProducts.length + hackathonEditions.length + allHackathonProducts.length + projectEditions.reduce((sum, item) => sum + 1 + item.projects.length, 0)
+      3 + projectEditions.length + hackathonEditions.length + productTopics.length + productSources.length + sourceProducts.length + hackathonEditions.length + allHackathonProducts.length + projectEditions.reduce((sum, item) => sum + 1 + item.projects.length, 0)
     );
     expect(entries[0].url).toBe(`${SITE_URL}/`);
 
@@ -315,7 +315,8 @@ test("photo intake projects link across editions by shared tags without unsuppor
     const project = edition.projects.find(value => value.slug === slug)!;
     expect(filterProjectSummaries(edition.projects, "拍照录入", "多物体识别", false).map(value => value.slug)).toEqual([slug]);
     expect(project.award).toBeUndefined();
-    expect(project.preview).toBeUndefined();
+    if (slug === "otaghdb") expect(project.preview?.path).toBe("/project-previews/otaghdb.webp");
+    else expect(project.preview).toBeUndefined();
     const [similar] = relatedProjects(projectEditions, editionId, project);
     expect(similar.project.slug).toBe(other);
     expect(similar.shared).toEqual(["拍照录入", "多物体识别", "图像分割"]);
@@ -387,6 +388,20 @@ test("Tripothon records only the global award as an overall rank", () => {
   expect(dear.award?.overallRank).toBeUndefined();
   expect(aural.award).toBeUndefined();
   expect(relatedProjects(projectEditions, edition.id, aural).map(item => item.project.slug)).toContain("synthexis");
+});
+
+test("design research topics resolve build intents to multiple distinct, traceable product screens", () => {
+  const slugs = [...allHackathonProducts.map(p => p.id), ...sourceProducts.map(p => p.slug)];
+  expect(new Set(slugs).size).toBe(slugs.length);
+  for (const topic of productTopics) {
+    const members = sourceProducts.filter(p => p.topicId === topic.id);
+    expect(members.length).toBeGreaterThanOrEqual(3);
+    const matches = filterDailyCurations(`我想做一个${topic.aliases[0]}App`, "product").map(p => p.id);
+    for (const p of members) {
+      expect(matches).toContain(p.id);
+      expect(productSources.some(source => source.id === p.sourceId)).toBe(true);
+    }
+  }
 });
 
 test("Paris official track winners stay separate and searchable, and EgoPlay uses the program date", () => {

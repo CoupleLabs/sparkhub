@@ -2,7 +2,7 @@ import Link from "next/link";
 import ThemeToggleButton from "@/components/ThemeToggleButton";
 import { hackathonEditions } from "@/lib/hackathons";
 import { projectEditionSummaries } from "@/lib/project-catalog";
-import { editionPath, splitCompetitionEditions } from "@/lib/project-index";
+import { editionFeedPath, splitCompetitionEditions } from "@/lib/project-index";
 import { buildCanonicalUrl } from "@/lib/seo";
 
 export const metadata = {
@@ -29,7 +29,7 @@ export default function CompetitionArchivePage() {
     {[...groups.entries()].map(([eventYear, items]) => <section key={eventYear} className="space-y-4">
       <h2 className="font-editorial text-2xl font-bold">{eventYear} 年</h2>
       <ul className="grid gap-3 sm:grid-cols-2">{items.map(item => <li key={item.id}>
-        <Link href={editionPath(item.id)} className="block rounded-xl border border-border bg-surface p-4 hover:border-accent">
+        <Link href={editionFeedPath(item.id)} className="block rounded-xl border border-border bg-surface p-4 hover:border-accent">
           <strong>{item.name}</strong><span className="block text-sm text-secondary">{item.dateBasis === "results" ? "结果公布 " : ""}{item.dateDisplay} · {item.projectCount} 件馆藏</span>
         </Link>
       </li>)}</ul>

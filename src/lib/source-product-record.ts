@@ -12,6 +12,8 @@ export type SourceProduct = CurationFields & {
   strength: string;
   tradeoff: string;
   screenshot?: { file: string; alt: string; credit: string; url: string; licenseUrl: string };
+  reading?: { title: string; publisher: string; url: string; focus: string };
+  directoryUrl?: string;
   discussionUrl?: string;
   projectUrl?: string;
   galleryUrl?: string;

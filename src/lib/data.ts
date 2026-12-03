@@ -1,5 +1,18 @@
 import { siggraphAsiaCurations } from "../content/curations/2026-12-02-siggraph-asia";
 import { imageDeliveryCurations } from "../content/curations/2026-12-02-image-workflows";
+import { journalAppStudies } from "../content/curations/research-journals-and-notes";
+import { brainstormingStudies } from "../content/curations/research-brainstorming";
+import { expenseBudgetsStudies } from "../content/curations/research-expense-budgets";
+import { habitTrackingStudies } from "../content/curations/research-habit-tracking";
+import { schedulingStudies } from "../content/curations/research-scheduling";
+import { designHandoffStudies } from "../content/curations/research-design-handoff";
+import { podcastPlayersStudies } from "../content/curations/research-podcast-players";
+import { photoLibrariesStudies } from "../content/curations/research-photo-libraries";
+import { formStudies } from "../content/curations/research-forms-and-surveys";
+import { taskBoardsStudies } from "../content/curations/research-task-boards";
+import { readingInboxesStudies } from "../content/curations/research-reading-inboxes";
+import { assetLibrariesStudies } from "../content/curations/research-asset-libraries";
+import { brainstormingCurations } from "../content/curations/brainstorming";
 import { journalCurations } from "../content/curations/journals-and-notes";
 import { defineSourceProduct, type SourceProduct } from "./source-product-record";
 import { v2exCurations } from "../content/curations/2026-12-01-v2ex";
@@ -415,9 +428,22 @@ export const featuredCards: DesignCard[] = [
 export const dailyCurations: DailyCurationItem[] = [
   ...siggraphAsiaCurations,
   ...imageDeliveryCurations,
+  ...journalAppStudies,
+  ...brainstormingStudies,
+  ...expenseBudgetsStudies,
+  ...habitTrackingStudies,
+  ...schedulingStudies,
+  ...designHandoffStudies,
+  ...podcastPlayersStudies,
+  ...photoLibrariesStudies,
+  ...formStudies,
+  ...taskBoardsStudies,
+  ...readingInboxesStudies,
+  ...assetLibrariesStudies,
   ...journalCurations,
   ...v2exCurations,
   ...discoveryCurations,
+  ...brainstormingCurations,
   ...creativeWorkflowCurations,
   ...december01Curations,
   ...november30Curations,

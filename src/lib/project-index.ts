@@ -12,6 +12,7 @@ export interface ProjectRecord {
   tags: string[];
   sourceUrl: string;
   demoUrl?: string;
+  youtubeDemoId?: string;
   award?: { label: string; overallRank?: number; url?: string };
   preview?: ProjectPreview;
 }
@@ -42,6 +43,7 @@ export interface SearchableProject {
 }
 
 export const editionPath = (id: string) => `/hackathons/${id}`;
+export const editionFeedPath = (id: string) => `${editionPath(id)}/feed`;
 export const projectPath = (id: string, slug: string) => `${editionPath(id)}/projects/${slug}`;
 export function filterProjectSummaries<T extends Omit<ProjectRecord, "takeaway" | "sourceUrl">>(
   projects: readonly T[], query: string, tag: string, winnersOnly: boolean,

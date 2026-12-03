@@ -1,11 +1,11 @@
+import { editionFeedPath } from "@/lib/project-index";
 import Link from "next/link";
 import EditionProjects from "./EditionProjects";
 import ThemeToggleButton from "./ThemeToggleButton";
 import type { ProjectEdition } from "@/lib/project-index";
 
 export default function ProjectEditionPage({ edition }: { edition: ProjectEdition }) {
-  // Pass only list fields; details, source URLs and previews remain build-time.
-  const summaries = edition.projects.map(({ slug, name, summary, tags, award }) => ({ slug, name, summary, tags, award: award ? { label: award.label, overallRank: award.overallRank } : undefined }));
+  const summaries = edition.projects.map(({ slug, name, summary, tags, preview, youtubeDemoId, demoUrl, award }) => ({ slug, name, summary, tags, preview, youtubeDemoId, demoUrl, award: award ? { label: award.label, overallRank: award.overallRank } : undefined }));
   return (
     <main className="mx-auto min-h-screen max-w-[1100px] space-y-9 px-5 py-8 text-dark sm:px-12 sm:py-12">
       <nav aria-label="赛事导航" className="flex items-center justify-between text-sm">
@@ -17,6 +17,7 @@ export default function ProjectEditionPage({ edition }: { edition: ProjectEditio
         <h1 className="font-editorial text-3xl font-bold sm:text-5xl">{edition.name}</h1>
         <p className="text-sm leading-relaxed text-secondary">这里是已核验的精选作品，不是完整排名。{edition.kind !== "design-award" && "参赛作品不代表已商用。"}{edition.provenance}</p>
         <div className="flex flex-wrap gap-5 text-sm">
+          <Link className="font-semibold text-accent hover:underline" href={editionFeedPath(edition.id)}>浏览本届作品 Feed →</Link>
           <a className="underline underline-offset-4" href={edition.officialUrl}>{edition.dateBasis === "results" ? "主办方结果公告" : "主办方活动页"} ↗</a>
           <a className="underline underline-offset-4" href={edition.galleryUrl}>{edition.galleryLabel ?? "查看官方完整展廊"} ↗</a>
         </div>

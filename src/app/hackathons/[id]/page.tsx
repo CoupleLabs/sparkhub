@@ -1,3 +1,4 @@
+import { editionFeedPath } from "@/lib/project-index";
 import { getProjectEdition, projectEditions } from "@/lib/project-catalog";
 import ProjectEditionPage from "@/components/ProjectEditionPage";
 import { Metadata } from "next";
@@ -163,6 +164,8 @@ export default async function HackathonEditionPage({
             </div>
           </section>
 
+          <Link href={editionFeedPath(id)} className="inline-block rounded-full bg-dark px-5 py-3 text-sm text-surface">打开本届作品 Feed →</Link>
+
           {/* Winning / Top Voted Products Section */}
           <section className="space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -186,27 +189,9 @@ export default async function HackathonEditionPage({
                   key={prd.id}
                   className="group relative flex flex-col justify-between bg-surface rounded-3xl border border-border overflow-hidden hover:border-dark/60 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  {/* Top Gradient Header Plate */}
-                  <div
-                    className={`relative w-full h-[190px] bg-gradient-to-br ${prd.coverGradient} p-6 flex flex-col justify-between overflow-hidden`}
-                  >
-                    <div className="absolute inset-3 border border-white/20 rounded-2xl pointer-events-none" />
-
-                    <div className="relative z-10 flex items-center justify-between text-xs font-mono-meta text-white/80">
-                      <span>{prd.catalogNo}</span>
-                      <span className="px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-white border border-white/30 text-[10px]">
-                        {prd.targetPlatform}
-                      </span>
-                    </div>
-
-                    <div className="relative z-10 flex items-end justify-between">
-                      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-dark/70 text-white backdrop-blur-sm border border-white/20">
-                        {prd.award.split(" (")[0]}
-                      </span>
-                      <span className="text-xs font-mono-meta text-white/90 font-semibold">
-                        🔥 {prd.votes.toLocaleString()} 票
-                      </span>
-                    </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-7 py-3 text-xs text-secondary">
+                    <span>{prd.catalogNo} · {prd.targetPlatform}</span>
+                    <span>{prd.award.split(" (")[0]} · {prd.votes.toLocaleString()} 票</span>
                   </div>
 
                   {/* Body Content */}

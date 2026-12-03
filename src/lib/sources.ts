@@ -1208,6 +1208,16 @@ export const inspirationSources: InspirationSource[] = [
     caveat: "站点提供付费曝光，榜单不作为质量证据。",
   },
   {
+    id: "apple-app-store", name: "Apple App Store", url: "https://apps.apple.com/",
+    sections: ["launch-discovery"], focus: ["移动应用", "原版界面"], diet: "product", cadence: "weekly",
+    summary: "从开发者的商店页核对产品身份和设备界面，进一步阅读官方使用指南。",
+  },
+  {
+    id: "alternativeto", name: "AlternativeTo", url: "https://alternativeto.net/",
+    sections: ["launch-discovery"], focus: ["同类产品", "平台差异"], diet: "product", cadence: "weekly",
+    summary: "按同一用途发现可比较的工具，再到产品官网核对具体操作与平台。",
+  },
+  {
     id: "github-projects",
     name: "GitHub 开源项目",
     url: "https://github.com/",

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { productTopics, topicPath } from "@/lib/product-topics";
 import { hotTags } from "@/lib/data";
 
 export default function CatalogIntro({ searchQuery, onSearchChange }: {
@@ -17,6 +18,12 @@ export default function CatalogIntro({ searchQuery, onSearchChange }: {
           aria-label="检索全馆灵感与作品" placeholder="检索全馆灵感与作品"
           className="w-full rounded-full border border-border bg-surface px-4 py-2 text-sm sm:w-80" />
       </div>
+      <details className="rounded-xl border border-border bg-surface px-4 py-2.5 text-sm">
+        <summary className="cursor-pointer font-semibold">按设计需求浏览 · {productTopics.length} 个对比专题</summary>
+        <nav aria-label="设计参考专题" className="mt-3 flex flex-wrap gap-2 border-t border-border pt-3">
+          {productTopics.map(topic => <Link key={topic.id} className="rounded-full border border-border px-3 py-1 hover:border-accent hover:text-accent" href={topicPath(topic.id)}>{topic.title} →</Link>)}
+        </nav>
+      </details>
       <div className="flex flex-wrap gap-2" aria-label="热门标签">
         {hotTags.map(tag => (
           <button type="button" key={tag.label} aria-pressed={searchQuery === tag.label}

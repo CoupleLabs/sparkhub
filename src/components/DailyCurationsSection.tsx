@@ -195,7 +195,7 @@ export default function DailyCurationsSection({
               {visibleItems.map((item, idx) => {
                 const folioNumber = String(idx + 1).padStart(2, "0");
                 const isLiked = likedIds.includes(item.id);
-                const archivePath = item.id === "vexohacks-2026-wearables" ? "/hackathons/vexohacks-2026"
+                const archivePath = item.id === "vexohacks-2026-wearables" ? "/hackathons/vexohacks-2026/feed"
                   : item.id === "veil-vexohacks-prototype" ? "/hackathons/vexohacks-2026/projects/veil" : sourceProductDetailPath(item.id);
 
                 return (
@@ -296,6 +296,10 @@ export default function DailyCurationsSection({
                         >
                           {item.summary}
                         </p>
+
+                        {normalizedQuery && "sourceId" in item && item.reading && (
+                          <a href={item.reading.url} target="_blank" rel="noreferrer" className="relative z-10 inline-block text-sm text-accent underline underline-offset-4">读原文 · {item.reading.title} ↗</a>
+                        )}
 
                         {/* Curator's Critique Pull-Quote (Comfort mode only) */}
                         {!isCompact && (

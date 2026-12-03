@@ -20,7 +20,13 @@
         "家庭盘点"
       ],
       "sourceUrl": "https://github.com/A-Shalchian/otaghdb/blob/e07db5ed1bcb52d676ea25a154692b48b612a820/DEMO.md#1-photograph-a-messy-desk-drawer",
-      "demoUrl": "https://github.com/A-Shalchian/otaghdb/blob/e07db5ed1bcb52d676ea25a154692b48b612a820/docs/demo.gif"
+      "demoUrl": "https://github.com/A-Shalchian/otaghdb/blob/e07db5ed1bcb52d676ea25a154692b48b612a820/docs/demo.gif",
+      "preview": {
+        "path": "/project-previews/otaghdb.webp",
+        "alt": "OtaghDB 从卧室照片识别物件，并在右侧列出物品卡片",
+        "credit": "Arash Shalchian · OtaghDB 官方演示截帧",
+        "licenseUrl": "https://github.com/A-Shalchian/otaghdb/blob/e07db5ed1bcb52d676ea25a154692b48b612a820/LICENSE"
+      }
     }
   ]
 }
