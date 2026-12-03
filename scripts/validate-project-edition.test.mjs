@@ -60,3 +60,13 @@ test("the Tokyo embedded demo matches its author video and the Toronto frame has
   const toronto = validateEdition(load("huskyhack-toronto-2026"));
   assert.equal(toronto.projects[0].preview.path, "/project-previews/otaghdb.webp");
 });
+
+test("Tipstat allows distinct overall ranks sourced to one official results page", () => {
+  const actual = JSON.parse(readFileSync(new URL("../src/content/hackathon-projects/tipstat-memory-hack-2026.json", import.meta.url), "utf8"));
+  assert.equal(validateEdition(actual), actual);
+  const duplicate = structuredClone(actual);
+  duplicate.projects[1].award.overallRank = 1;
+  assert.throws(() => validateEdition(duplicate), /duplicate overall rank/);
+  delete duplicate.projects[1].award;
+  assert.throws(() => validateEdition(duplicate), /Duplicate project/);
+});

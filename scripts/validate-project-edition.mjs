@@ -24,7 +24,7 @@ export function validateEdition(input) {
     throw new Error("Invalid edition metadata or project count");
   }
   const slugs = new Set();
-  const urls = new Set();
+  const urls = new Map();
   const ranks = new Set();
   for (const p of input.projects) {
     if (!ownKeys(p, ["slug", "name", "summary", "takeaway", "sourceUrl", "tags", "award", "preview", "demoUrl", "youtubeDemoId"]) ||
@@ -36,8 +36,13 @@ export function validateEdition(input) {
     }
     const uri = new URL(p.sourceUrl);
     const key = uri.hostname.replace(/^www\./, "") + uri.pathname.replace(/\/+$/, "");
-    if (slugs.has(p.slug) || urls.has(key)) throw new Error(`Duplicate project: ${p.slug}`);
-    slugs.add(p.slug); urls.add(key);
+    // A first-party gallery can be the only source for distinct ranked entries.
+    const usesRankedGallery = p.sourceUrl === input.galleryUrl &&
+      p.award?.url === input.galleryUrl && Number.isInteger(p.award.overallRank);
+    if (slugs.has(p.slug) || (urls.has(key) && !(urls.get(key) && usesRankedGallery))) {
+      throw new Error(`Duplicate project: ${p.slug}`);
+    }
+    slugs.add(p.slug); urls.set(key, usesRankedGallery);
     if (p.award !== undefined) {
       if (!ownKeys(p.award, ["label", "overallRank", "url"]) || !text(p.award.label, 140) || (p.award.url !== undefined && !https(p.award.url))) throw new Error(`Invalid award: ${p.slug}`);
       const position = p.award.overallRank;

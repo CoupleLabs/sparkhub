@@ -327,8 +327,22 @@ test("year scan records are unique and award results are separate from project r
   const dates = projectEditions.filter(e => e.dateBasis === "results");
   expect(dates.map(e => e.id)).toEqual(["ai-creativity-awards-2026", "claude-opus-48-build-day-2026", "apple-design-awards-2026", "firefly-ai-fashion-lab-2026"]);
   expect(new Set(projectEditions.map(e => e.id)).size).toBe(projectEditions.length);
-  const projectUrls = projectEditions.flatMap(e => e.projects.map(p => new URL(p.sourceUrl).origin + new URL(p.sourceUrl).pathname));
-  expect(new Set(projectUrls).size).toBe(projectUrls.length);
+  const linksByPath = new Map<string, { editionId: string; rankedGallery: boolean }>();
+  const allProjects = projectEditions.flatMap(edition => edition.projects.map(project => ({ edition, project })));
+  for (const { edition, project } of allProjects) {
+    const source = new URL(project.sourceUrl);
+    const key = source.origin + source.pathname;
+    const previous = linksByPath.get(key);
+    const rankedGallery = project.sourceUrl === edition.galleryUrl && project.award?.url === edition.galleryUrl && Number.isInteger(project.award.overallRank);
+    // An event may publish all design write-ups on one official results page.
+    // A shared edition page is not a duplicate across products or competitions.
+    if (previous) {
+      expect(previous.editionId).toBe(edition.id);
+      expect(previous.rankedGallery && rankedGallery).toBe(true);
+    } else {
+      linksByPath.set(key, { editionId: edition.id, rankedGallery });
+    }
+  }
   const tokyo = projectEditions.find(e => e.id === "ai-companion-tokyo-2026")!;
   expect(tokyo.projects).toHaveLength(4);
   expect(tokyo.projects.every(p => !p.award && !p.preview)).toBe(true);
@@ -433,4 +447,13 @@ test("AI Creativity Awards records publication date and category recognition wit
   expect(edition.dateBasis).toBe("results");
   expect(edition.projects.map(p => p.name)).toEqual(["DesignPresso", "GenPresso", "Hallucinations of the Unseen"]);
   expect(edition.projects.every(p => p.award?.url === p.sourceUrl && !p.award?.overallRank && !p.preview)).toBe(true);
+});
+
+
+test("Tipstat lists only the published overall top three, not the ten live demos", () => {
+  const edition = projectEditions.find(e => e.id === "tipstat-memory-hack-2026")!;
+  expect(edition.date).toBe("2026-11-28");
+  expect(edition.projects.map(p => p.award?.overallRank)).toEqual([1, 2, 3]);
+  expect(edition.projects.every(p => p.sourceUrl === edition.galleryUrl && !p.demoUrl && !p.preview)).toBe(true);
+  expect(filterProjectSummaries(edition.projects, "SQLite", "", true).map(p => p.slug)).toEqual(["avinash-pr"]);
 });

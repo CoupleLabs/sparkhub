@@ -1,0 +1,63 @@
+{
+  "id": "tipstat-memory-hack-2026",
+  "name": "Tipstat Memory Hack · AI 记忆黑客松",
+  "date": "2026-11-28",
+  "location": "印度班加罗尔",
+  "officialUrl": "https://tipstat.com/hackathon/memory-hack-2026/",
+  "galleryUrl": "https://tipstat.com/hackathon/memory-hack-2026/",
+  "galleryLabel": "查看主办方结果与前三名方案",
+  "provenance": "主办方公布总评前三及另列的评审奖，十组现场演示不等于公布十个名次。本站仅整理前三名的官方方案摘要；名称用作者加编辑描述，并非正式产品名。未找到可核实的独立代码或演示入口，未实测，不附未获许可截图。",
+  "projects": [
+    {
+      "slug": "avinash-pr",
+      "name": "Avinash PR · SQLite 版本链",
+      "sourceUrl": "https://tipstat.com/hackathon/memory-hack-2026/",
+      "summary": "原型用 SQLite 全文索引检索历史，把同一事实的更新接成版本链。日历和任务状态由普通代码维护。",
+      "takeaway": "把检索、事实变更和业务规则分开：事情何时改过可以回查，日历约束也不用依赖模型记住。",
+      "tags": [
+        "AI 记忆",
+        "SQLite",
+        "版本追踪"
+      ],
+      "award": {
+        "label": "总评第 1 名",
+        "overallRank": 1,
+        "url": "https://tipstat.com/hackathon/memory-hack-2026/"
+      }
+    },
+    {
+      "slug": "chandan-s-patil",
+      "name": "Chandan S Patil · 图谱索引",
+      "sourceUrl": "https://tipstat.com/hackathon/memory-hack-2026/",
+      "summary": "原型把对话保留为原始依据，图谱只负责定位；先选要读的内容，再写入通过结构校验的更新。",
+      "takeaway": "图谱应能指出原文，而不必成为第二套事实库。涉及遗忘时，编辑建议额外验证缓存和派生摘要是否也已清除。",
+      "tags": [
+        "AI 记忆",
+        "知识图谱",
+        "来源追踪"
+      ],
+      "award": {
+        "label": "总评第 2 名",
+        "overallRank": 2,
+        "url": "https://tipstat.com/hackathon/memory-hack-2026/"
+      }
+    },
+    {
+      "slug": "rohit-arrunachalam",
+      "name": "Rohit Arrunachalam · 溯源事实卡",
+      "sourceUrl": "https://tipstat.com/hackathon/memory-hack-2026/",
+      "summary": "原型结合关键词和向量检索；事实卡须能在原消息里找到引文，更新另存版本；操作写入前检查日历冲突等约束。",
+      "takeaway": "对记忆设置两道门：事实能追溯至依据，实际操作也得经过独立规则检查。能记住不等于可以执行。",
+      "tags": [
+        "AI 记忆",
+        "来源追踪",
+        "版本追踪"
+      ],
+      "award": {
+        "label": "总评第 3 名",
+        "overallRank": 3,
+        "url": "https://tipstat.com/hackathon/memory-hack-2026/"
+      }
+    }
+  ]
+}
