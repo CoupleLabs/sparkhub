@@ -2,6 +2,22 @@ import type { DailyCurationItem } from "../../lib/data";
 
 export const siggraphAsiaCurations = [
   {
+    id: "siggraph-asia-2026-memcomposer",
+    issueNo: "CURATION · 38",
+    category: "event",
+    categoryLabel: "AI 大会论文 · 视频补镜研究",
+    title: "MemComposer：从自己的素材库找参考，再生成缺拍的镜头",
+    creatorOrHost: "Cusuh Ham、Fabian Caba Heilbron、Josef Sivic、Bryan Russell · SIGGRAPH Asia",
+    summary: "它先按人物、场景和物件整理原素材，再按每个镜头的需要找参考，最后生成补充画面。作者示例里，一部分成片镜头原本没有拍到。12 月 4 日是官方排期；链接是已公开的论文与作者演示，不是大会回放，也不是已上线的编辑工具。",
+    curatorNote: "做素材工作台时，可以让每个补镜同时显示原片参考和「AI 生成」标记。需要保真时先找真实片段；作者的对比里，只用原片拼接有时反而更贴合素材外观。",
+    eventDate: "2026-12-04",
+    eventSource: "https://sa2026.conference-schedule.org/presentation/?id=papers_1891&sess=sess153",
+    tags: ["AI 视频", "B-roll", "素材检索", "研究原型"],
+    accent: "purple",
+    href: "https://cusuh.github.io/MemComposer/",
+    sourceName: "作者论文与原始演示",
+  },
+  {
     id: "siggraph-asia-2026-many-videos-browsing",
     issueNo: "CURATION · 37",
     category: "event",
