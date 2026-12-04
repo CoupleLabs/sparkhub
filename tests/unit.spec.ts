@@ -1,3 +1,4 @@
+import { publishedCurations } from "@/lib/curation-details";
 import { productTopics } from "@/lib/product-topics";
 import { homeCompetitionEditions } from "@/lib/project-index";
 import { projectEditions, projectEditionSummaries } from "@/lib/project-catalog";
@@ -249,9 +250,10 @@ test.describe("SEO, Sitemap, Robots & JSON-LD unit tests", () => {
   test("sitemap() and robots() include all static routes and canonical sitemap reference", () => {
     const entries = sitemap();
     expect(entries).toHaveLength(
-      3 + projectEditions.length + hackathonEditions.length + productTopics.length + productSources.length + sourceProducts.length + hackathonEditions.length + allHackathonProducts.length + projectEditions.reduce((sum, item) => sum + 1 + item.projects.length, 0)
+      3 + publishedCurations.length + projectEditions.length + hackathonEditions.length + productTopics.length + productSources.length + sourceProducts.length + hackathonEditions.length + allHackathonProducts.length + projectEditions.reduce((sum, item) => sum + 1 + item.projects.length, 0)
     );
     expect(entries[0].url).toBe(`${SITE_URL}/`);
+    expect(entries.filter(item => item.url === `${SITE_URL}/curations/siggraph-asia-2026-canvascomposer`)).toHaveLength(1);
 
     const r = robots();
     expect(r.sitemap).toBe(`${SITE_URL}/sitemap.xml`);

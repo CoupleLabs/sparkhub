@@ -6,6 +6,7 @@ import {
 } from "./data";
 import { allHackathonProducts } from "./hackathons";
 import { sourceProductDetailPath, productSources, sourcePath } from "./source-products";
+import { curationDetailPath } from "./curation-details";
 import { inspirationSources } from "./sources";
 
 export interface FolioItem {
@@ -59,7 +60,7 @@ export function getFolioItems(likedIds: readonly string[], projects: readonly Se
         summary: d.summary,
         tags: d.tags,
         href: d.href,
-        detailPath: sourceProductDetailPath(d.id),
+        detailPath: curationDetailPath(d.id) ?? sourceProductDetailPath(d.id),
         accent: d.accent,
       });
     }

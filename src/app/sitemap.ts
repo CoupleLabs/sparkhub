@@ -1,3 +1,4 @@
+import { curationDetailPath, publishedCurations } from "@/lib/curation-details";
 import { productTopics, topicPath } from "@/lib/product-topics";
 import { productSources, sourceProducts, sourceProductPath, sourcePath } from "@/lib/source-products";
 import { projectEditions } from "@/lib/project-catalog";
@@ -30,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...[...projectEditions, ...hackathonEditions].map(edition => ({ url: buildCanonicalUrl(editionFeedPath(edition.id)) })),
     ...productTopics.map(topic => ({ url: buildCanonicalUrl(topicPath(topic.id)) })),
     ...productSources.map(source => ({ url: buildCanonicalUrl(sourcePath(source.id)) })),
+    ...publishedCurations.map(item => ({ url: buildCanonicalUrl(curationDetailPath(item.id)) })),
     ...sourceProducts.map(product => ({ url: buildCanonicalUrl(sourceProductPath(product)) })),
     ...allHackathonProducts.map((product) => ({
       url: buildCanonicalUrl(`/products/${product.id}`),

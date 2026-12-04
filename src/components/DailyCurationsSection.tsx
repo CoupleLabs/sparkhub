@@ -1,5 +1,6 @@
 "use client";
 
+import { curationDetailPath } from "@/lib/curation-details";
 import { sourceProductDetailPath } from "@/lib/source-products";
 import { useMemo, useState } from "react";
 import { filterDailyCurations } from "@/lib/filters";
@@ -69,6 +70,7 @@ const accentStripe: Record<DailyCurationItem["accent"], string> = {
 };
 
 interface DailyCurationsSectionProps {
+  curationQuery?: string;
   selectedTab: CurationCategory;
   onSelectTab: (tab: CurationCategory) => void;
   searchQuery?: string;
@@ -84,6 +86,7 @@ interface DailyCurationsSectionProps {
 const INITIAL_VISIBLE_COUNT = 6;
 
 export default function DailyCurationsSection({
+  curationQuery = "",
   selectedTab,
   onSelectTab,
   searchQuery = "",
@@ -195,7 +198,9 @@ export default function DailyCurationsSection({
               {visibleItems.map((item, idx) => {
                 const folioNumber = String(idx + 1).padStart(2, "0");
                 const isLiked = likedIds.includes(item.id);
-                const archivePath = item.id === "vexohacks-2026-wearables" ? "/hackathons/vexohacks-2026/feed"
+                const curationPath = curationDetailPath(item.id);
+                const archivePath = curationPath ? curationPath + (curationQuery ? "?" + curationQuery : "")
+                  : item.id === "vexohacks-2026-wearables" ? "/hackathons/vexohacks-2026/feed"
                   : item.id === "veil-vexohacks-prototype" ? "/hackathons/vexohacks-2026/projects/veil" : sourceProductDetailPath(item.id);
 
                 return (

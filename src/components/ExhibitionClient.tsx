@@ -23,7 +23,8 @@ import {
   DossierInspectItem,
   pickRandomDossier,
 } from "@/lib/dossier";
-import { ViewDensityMode, WingId } from "@/lib/filters";
+import { curationDetailPath } from "@/lib/curation-details";
+import { serializeFilterSearchParams, ViewDensityMode, WingId } from "@/lib/filters";
 import { useCuratorialFolio } from "@/lib/useCuratorialFolio";
 import { useExhibitionFilters } from "@/lib/useExhibitionFilters";
 
@@ -65,6 +66,7 @@ export default function ExhibitionClient({
     activeCategory,
     setActiveCategory,
     dailyCategory,
+    hackathonPlatform,
     setDailyCategory,
     sourceSection,
     setSourceSection,
@@ -85,6 +87,8 @@ export default function ExhibitionClient({
     handleHeaderNavigate,
   } = useExhibitionFilters(likedIds, editions);
 
+  const curationFilters = serializeFilterSearchParams({ searchQuery: searchQuery.slice(0, 200), activeWing, favoritesOnly, viewMode, dailyCategory, activeCategory, hackathonPlatform, sourceSection });
+  const curationQuery = [catalogView ? "from=catalog" : "", curationFilters].filter(Boolean).join("&");
   const topic = findProductTopic(deferredSearchQuery);
   function openSearchTopic() {
     const match = findProductTopic(searchQuery);
@@ -101,7 +105,7 @@ export default function ExhibitionClient({
         onOpenFolio={() => setFolioOpen(true)}
         onRandomSerendipity={() => {
           const item = pickRandomDossier();
-          const path = sourceProductDetailPath(item.id);
+          const path = curationDetailPath(item.id) ?? sourceProductDetailPath(item.id);
           if (path) router.push(path);
           else setInspectingDossier(item);
         }}
@@ -146,6 +150,7 @@ export default function ExhibitionClient({
 
         {(activeWing === "all" || activeWing === "daily-curations") && (
           <DailyCurationsSection
+            curationQuery={curationQuery}
             selectedTab={dailyCategory}
             onSelectTab={setDailyCategory}
             searchQuery={deferredSearchQuery}
