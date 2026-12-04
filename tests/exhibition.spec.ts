@@ -975,3 +975,24 @@ for (const width of [1280, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }
+
+for (const width of [1280, 390]) {
+  test(`GIVE distinguishes its author demo from a public editor at ${width}px`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("GIVE");
+    const card = page.locator("#daily-curations article").filter({ hasText: "GIVE：" });
+    await expect(card).toHaveCount(1);
+    await expect(card.locator("time")).toHaveAttribute("datetime", "2026-12-03");
+    await expect(card.getByRole("link", { name: /作者论文与前后对比/ })).toHaveAttribute("href", "https://geometry-instructed-video-editing.github.io/give/");
+    await expect(card).toContainText("未核实可公开操作的编辑器");
+    const favorite = card.getByRole("button", { name: /^收藏 GIVE/ });
+    await favorite.click();
+    await expect(favorite).toHaveAttribute("aria-pressed", "true");
+    await page.reload();
+    await expect(favorite).toHaveAttribute("aria-pressed", "true");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    if (process.env.SPARKHUB_PREVIEW_SCREENSHOTS === "1") {
+      await card.screenshot({ path: info.outputPath(`sparkhub-${width}-give.png`) });
+    }
+  });
+}
