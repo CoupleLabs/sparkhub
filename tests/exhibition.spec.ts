@@ -996,3 +996,24 @@ for (const width of [1280, 390]) {
     }
   });
 }
+
+for (const width of [1280, 390]) {
+  test(`CanvasComposer distinguishes canvas inputs from flattened output at ${width}px`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole("textbox", { name: "全馆检索", exact: true }).fill("CanvasComposer");
+    const card = page.locator("#daily-curations article").filter({ hasText: "CanvasComposer：" });
+    await expect(card).toHaveCount(1);
+    await expect(card.locator("time")).toHaveAttribute("datetime", "2026-12-04");
+    await expect(card.getByRole("link", { name: /作者讲稿与演示/ })).toHaveAttribute("href", "https://guochengqian.github.io/talks/canvascomposer/");
+    await expect(card).toContainText("不是可再次编辑的分层文件");
+    const favorite = card.getByRole("button", { name: /^收藏 CanvasComposer/ });
+    await favorite.click();
+    await expect(favorite).toHaveAttribute("aria-pressed", "true");
+    await page.reload();
+    await expect(favorite).toHaveAttribute("aria-pressed", "true");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    if (process.env.SPARKHUB_PREVIEW_SCREENSHOTS === "1") {
+      await card.screenshot({ path: info.outputPath(`sparkhub-${width}-canvascomposer.png`) });
+    }
+  });
+}
