@@ -1,0 +1,45 @@
+{
+  "id": "generathon-3-2026",
+  "name": "Generathon #3 · 巴黎 AI 影像创作赛",
+  "date": "2026-10-31",
+  "endDate": "2026-11-01",
+  "location": "法国巴黎 · Paris Creator Week",
+  "officialUrl": "https://generathon.tech/en/editions/generathon-3",
+  "galleryUrl": "https://generathon.tech/projects?edition=generathon-3",
+  "galleryLabel": "浏览主办方 35 部作品",
+  "provenance": "主办方记录：活动于 2026 年 10 月 31 日至 11 月 1 日在巴黎举行，参赛者在 24 小时内制作 35 部影片。以下分别选两条赛道的评审第一名，广告作品另获观众奖，并非全场总排名。作品描述来自主办方项目页，未独立核验完整影片播放。",
+  "projects": [
+    {
+      "slug": "marianne",
+      "name": "Marianne",
+      "sourceUrl": "https://generathon.tech/projects/de5369e9-267f-4174-b65f-2d3036d8ed65",
+      "summary": "导演 Thomas L. 的恐怖短片。按项目简介，一名男子直视镜头，坦白一段被埋藏多年的往事；玛丽安仍在他身后跳舞。",
+      "takeaway": "试用同一画面承载两条信息：前景口述交代事实，背景用重复动作营造不安。短片出现难以解释的画面时，先问它能否独立建立情绪，而不是用对白补齐每个镜头。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "恐怖短片"
+      ],
+      "award": {
+        "label": "恐怖短片赛道 · 评审第一名",
+        "url": "https://generathon.tech/en/editions/generathon-3"
+      }
+    },
+    {
+      "slug": "hungry-lacoste",
+      "name": "HUNGRY - LACOSTE",
+      "sourceUrl": "https://generathon.tech/projects/3b073034-6e1a-41b9-bfef-1db158e13eb2",
+      "summary": "Creativmariam 的参赛广告短片。项目简介以球网两侧的对抗比喻与内在对手的较量。Lacoste 出现在作品标题中，未见品牌委托或商业投放依据。",
+      "takeaway": "先选一个观众一眼能认出的动作，例如发球，再用对手或场地的变化把紧张感具体化。这个动作可以成为短广告各镜头之间的共同线索。",
+      "tags": [
+        "AI 视频",
+        "品牌广告",
+        "短片叙事"
+      ],
+      "award": {
+        "label": "广告赛道 · 评审第一名；另获观众奖",
+        "url": "https://generathon.tech/en/editions/generathon-3"
+      }
+    }
+  ]
+}
