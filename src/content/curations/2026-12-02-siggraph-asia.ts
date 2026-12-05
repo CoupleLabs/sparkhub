@@ -2,6 +2,22 @@ import type { DailyCurationItem } from "../../lib/data";
 
 export const siggraphAsiaCurations = [
   {
+    id: "siggraph-asia-2026-cucat",
+    issueNo: "CURATION · 82",
+    category: "event",
+    categoryLabel: "AI 大会论文 · 舞蹈视频运镜",
+    title: "CuCaT：把切镜和镜头内运动分开编辑",
+    creatorOrHost: "SooBin Lim、SeongRae Noh、Jeongyoun Kwon、YoungBeom Kim、HyeongYeop Kang · SIGGRAPH Asia",
+    summary: "作者用音乐和已有的舞蹈动作规划镜头：切镜刻意改变观看角度，镜头内部再平滑运镜，并把舞者是否可见纳入设计。项目页提供同一支舞、同一段音乐的对比演示和具体方法说明，不是大会回放。作者仓库描述 MMD 工作流，需 WAV、舞蹈 VMD 和匹配的角色模型，可输出相机 VMD 与镜头计划；不是给现成 MP4 自动剪辑，本次未实跑完整推理。",
+    curatorNote: "做音乐视频编辑器时，可以把切换视角与镜头内部的缓动做成两类独立的编辑点。验收时同屏对照切点前后，检查主体是否还在画面里、节奏是否合拍，避免为了让所有运动都平滑而抹掉有意的硬切。",
+    eventDate: "2026-12-04",
+    eventSource: "https://sa2026.conference-schedule.org/presentation/?id=papers_2373&sess=sess134",
+    tags: ["AI 视频", "相机轨迹", "舞蹈", "镜头编排", "研究原型"],
+    accent: "purple",
+    href: "https://dnpcs12.github.io/CuCaT-Page/",
+    sourceName: "作者方法讲解与对比演示",
+  },
+  {
     id: "siggraph-asia-2026-memcomposer",
     issueNo: "CURATION · 38",
     category: "event",

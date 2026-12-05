@@ -33,7 +33,7 @@ export const VALID_FOLIO_IDS: ReadonlySet<string> = new Set([
   // Daily curations (Wing I)
   "siggraph-asia-2026-egoplay", "siggraph-asia-2026-many-videos-browsing",
   "siggraph-asia-2026-memcomposer", "siggraph-asia-2026-give",
-  "siggraph-asia-2026-canvascomposer",
+  "siggraph-asia-2026-canvascomposer", "siggraph-asia-2026-cucat",
   "aie-code-2026-artcraft-workbenches", "agent-engineering-london-2026-colvin-constraints", "figma-config-2026-brand-studio-case",
   "aie-code-2026-lovable-long-running-agents", "aie-code-2026-duolingo-ios-test-workflow",
   "vexohacks-2026-wearables", "hoverstates-web-inspiration", "veil-vexohacks-prototype",
