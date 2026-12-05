@@ -2,6 +2,19 @@ import { defineSourceProduct } from "../../lib/source-product-record";
 
 export const imageDeliveryCurations = [
   defineSourceProduct({
+    id: "offlaneai-bg-refine", issueNo: "CURATION · 83", name: "OfflaneAI",
+    sourceId: "show-hn", topicId: "image-workflows", accent: "green",
+    categoryLabel: "独立产品 · AI 抠图", creatorOrHost: "MykhailoSailor · Show HN",
+    tagline: "自动抠图后，把边缘交还给用户",
+    summary: "工具说明展示了一个浏览器抠图流程：原图和透明底结果并排，处理信息列出模型、像素尺寸和 GPU／CPU 路径。透明区域用棋盘格标出，用户可用笔刷擦除残留背景，或从原图恢复误删的细节，再导出 PNG。",
+    strength: "模型给初稿，用户可直接修正遮罩，不必为一根细带重跑整张图。",
+    tradeoff: "官方说明写明单张处理、长边最多 2048 像素；首次使用需下载模型，部分模式受设备限制。",
+    curatorNote: "做商品图工具时，可以把原图与结果并排、显示实际输出尺寸，再提供可撤销的擦除和恢复。端侧处理及离线能力为作者说明；本站未实测推理、断网使用或网络流量。",
+    tags: ["AI 抠图", "遮罩修边", "浏览器处理"],
+    href: "https://offlaneai.com/remove-background/", actionLabel: "查看抠图工具与规格", sourceName: "OfflaneAI 抠图工具说明",
+    discussionUrl: "https://news.ycombinator.com/item?id=50766754",
+  }),
+  defineSourceProduct({
     id: "pixeltokb-file-size-check", issueNo: "CURATION · 35", name: "PixelToKB",
     sourceId: "v2ex-share-creation", topicId: "image-workflows", accent: "green",
     categoryLabel: "独立产品 · 图片压缩", creatorOrHost: "yyyh · V2EX 分享创造",
