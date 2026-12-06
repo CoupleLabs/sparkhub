@@ -31,6 +31,7 @@ export const VALID_FOLIO_IDS: ReadonlySet<string> = new Set([
   "1", "2", "3", "4", "5", "6", "7", "8",
   "9", "10", "11", "12", "13", "14", "15", "16",
   // Daily curations (Wing I)
+  "neurips-2026-videomama-plusplus",
   "siggraph-asia-2026-egoplay", "siggraph-asia-2026-many-videos-browsing",
   "siggraph-asia-2026-memcomposer", "siggraph-asia-2026-give",
   "siggraph-asia-2026-canvascomposer", "siggraph-asia-2026-cucat",

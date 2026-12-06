@@ -1,3 +1,4 @@
+import { videoMattingCurations } from "../content/curations/2026-12-06-video-matting";
 import { siggraphAsiaCurations } from "../content/curations/2026-12-02-siggraph-asia";
 import { imageDeliveryCurations } from "../content/curations/2026-12-02-image-workflows";
 import { journalAppStudies } from "../content/curations/research-journals-and-notes";
@@ -426,6 +427,7 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...videoMattingCurations,
   ...siggraphAsiaCurations,
   ...imageDeliveryCurations,
   ...journalAppStudies,
