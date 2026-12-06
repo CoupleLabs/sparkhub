@@ -1,0 +1,25 @@
+{
+  "id": "ai-film-frontiers-2026",
+  "name": "AI Film Frontiers 2026 · SIGGRAPH Asia AI 影像竞赛",
+  "kind": "design-award",
+  "date": "2026-12-03",
+  "location": "马来西亚吉隆坡 · KLCC",
+  "officialUrl": "https://cveu.github.io/event/siga2026.html",
+  "galleryUrl": "https://cveu.github.io/event/siga2026.html",
+  "galleryLabel": "查看主办方获奖及提名名单",
+  "provenance": "12 月 3 日是 SIGGRAPH Asia 工作坊的颁奖及展映日，不是影片发布日期。主办方分别列出最佳影片、最佳技术创新、最佳作者表达和提名；本站只选录一项技术创新获奖作品，不是总排名。",
+  "projects": [
+    {
+      "slug": "but",
+      "name": "BUT",
+      "sourceUrl": "https://hhhsq888-alt.github.io/Houshiqin.github.io/",
+      "summary": "Shiqin Hou 的 AI 短片。作者作品集称其为「伪交互」电影，描述了让观众的选择改变故事走向的构想。主办方确认该片获最佳技术创新奖；尚未核实完整影片播放、可操作的公开版本或具体分支机制。",
+      "takeaway": "做互动短片原型时，可以先只设计一个可辨认的选择：让两条路径用不同的后续镜头兑现选择结果，再用同一个场景接回主线。测试时问观众哪一处画面因选择而改变，先验证选择是否有感，再决定要不要增加分支。这是编辑建议，不是对影片实现的描述。",
+      "tags": ["AI 视频", "短片叙事", "交互叙事"],
+      "award": {
+        "label": "最佳技术创新奖",
+        "url": "https://cveu.github.io/event/siga2026.html"
+      }
+    }
+  ]
+}
