@@ -1,3 +1,4 @@
+import { d20BenchCurations } from "../content/curations/2026-12-06-d20-bench";
 import { videoMattingCurations } from "../content/curations/2026-12-06-video-matting";
 import { siggraphAsiaCurations } from "../content/curations/2026-12-02-siggraph-asia";
 import { imageDeliveryCurations } from "../content/curations/2026-12-02-image-workflows";
@@ -427,6 +428,7 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...d20BenchCurations,
   ...videoMattingCurations,
   ...siggraphAsiaCurations,
   ...imageDeliveryCurations,

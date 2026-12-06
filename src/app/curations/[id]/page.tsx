@@ -48,7 +48,7 @@ export default async function CurationDetailPage({ params }: Props) {
           </div>
         </ProjectSpread>
         <section className="max-w-prose space-y-3 py-6">
-          <h2 className="font-editorial text-2xl font-bold">这项研究做了什么</h2>
+          <h2 className="font-editorial text-2xl font-bold">{item.category === "product" ? "这个工具做了什么" : "这项研究做了什么"}</h2>
           <p className="leading-8 text-secondary">{item.summary}</p>
           <ul aria-label="主题标签" className="flex flex-wrap gap-2 text-sm text-secondary">
             {item.tags.map(tag => <li key={tag} className="rounded-full border border-border px-3 py-1">{tag}</li>)}
