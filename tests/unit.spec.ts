@@ -329,20 +329,23 @@ test("year scan records are unique and award results are separate from project r
   const dates = projectEditions.filter(e => e.dateBasis === "results");
   expect(dates.map(e => e.id)).toEqual(["ai-creativity-awards-2026", "claude-opus-48-build-day-2026", "apple-design-awards-2026", "firefly-ai-fashion-lab-2026"]);
   expect(new Set(projectEditions.map(e => e.id)).size).toBe(projectEditions.length);
-  const linksByPath = new Map<string, { editionId: string; rankedGallery: boolean }>();
+  const linksByPath = new Map<string, { editionId: string; awards: Set<string | null> }>();
   const allProjects = projectEditions.flatMap(edition => edition.projects.map(project => ({ edition, project })));
   for (const { edition, project } of allProjects) {
     const source = new URL(project.sourceUrl);
     const key = source.origin + source.pathname;
     const previous = linksByPath.get(key);
-    const rankedGallery = project.sourceUrl === edition.galleryUrl && project.award?.url === edition.galleryUrl && Number.isInteger(project.award.overallRank);
-    // An event may publish all design write-ups on one official results page.
-    // A shared edition page is not a duplicate across products or competitions.
+    const officialAward = project.sourceUrl === edition.galleryUrl && project.award?.url === edition.galleryUrl
+      ? project.award.overallRank !== undefined ? `rank:${project.award.overallRank}` : `category:${project.award.label.trim().toLowerCase()}`
+      : null;
     if (previous) {
       expect(previous.editionId).toBe(edition.id);
-      expect(previous.rankedGallery && rankedGallery).toBe(true);
+      expect(previous.awards.has(null)).toBe(false);
+      expect(officialAward).not.toBeNull();
+      expect(previous.awards.has(officialAward)).toBe(false);
+      previous.awards.add(officialAward);
     } else {
-      linksByPath.set(key, { editionId: edition.id, rankedGallery });
+      linksByPath.set(key, { editionId: edition.id, awards: new Set([officialAward]) });
     }
   }
   const tokyo = projectEditions.find(e => e.id === "ai-companion-tokyo-2026")!;

@@ -70,3 +70,13 @@ test("Tipstat allows distinct overall ranks sourced to one official results page
   delete duplicate.projects[1].award;
   assert.throws(() => validateEdition(duplicate), /Duplicate project/);
 });
+
+test("robo.innovate shares official results without inventing category ranks", () => {
+  const race = JSON.parse(readFileSync(new URL("../src/content/hackathon-projects/robo-innovate-2026.json", import.meta.url), "utf8"));
+  assert.doesNotThrow(() => validateEdition(race));
+  assert.equal(race.projects.filter(p => p.award).length, 3);
+  assert.equal(race.projects.filter(p => p.award?.overallRank === 1).length, 1);
+  assert.equal(race.projects.find(p => p.slug === "kalmankrew-brick-sorting").award, undefined);
+  race.projects[2].award.label = race.projects[1].award.label;
+  assert.throws(() => validateEdition(race), /Duplicate project/);
+});

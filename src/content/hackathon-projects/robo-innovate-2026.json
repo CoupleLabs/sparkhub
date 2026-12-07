@@ -1,0 +1,50 @@
+{
+  "id": "robo-innovate-2026",
+  "name": "robo.innovate Hackathon 2026 · 慕尼黑机器人黑客松",
+  "date": "2026-10-23",
+  "endDate": "2026-10-28",
+  "location": "德国慕尼黑 · Munich Urban Colab 与 Geriatronics Research Center",
+  "officialUrl": "https://roboinnovate.mirmi.tum.de/hackathon/hackathon-2026/",
+  "galleryUrl": "https://www.mirmi.tum.de/en/mirmi/news/article/roboinnovate-hackathon-2026-three-winners-across-eight-challenges/",
+  "galleryLabel": "查看 TUM 公布的三项奖项",
+  "provenance": "10 月 23–28 日是第五届活动举办日期，12 月 2 日是 TUM MIRMI 结果报道日期。主办方确认 90 人、16 队、8 道挑战；本站收录三项跨赛题奖和一项编辑精选，不是全体名次。原型试验指标来自参赛团队，未独立复测。",
+  "projects": [
+    {
+      "slug": "smart-stack",
+      "name": "smart stack",
+      "sourceUrl": "https://blog.durst-group.com/first-glimpse-of-scalable-robotics-in-print/",
+      "demoUrl": "https://blog.durst-group.com/first-glimpse-of-scalable-robotics-in-print/#meet-smart-stack",
+      "summary": "Team 4B 用视觉识别纸张的位置、方向和尺寸，再让机械臂上下料；抓取失败后会调整并重试。Durst 的 59 秒演示展示了流程。团队报告实体机器人试验 500 次、成功抓取 497 次，不代表生产线表现。",
+      "takeaway": "演示别只剪成功镜头：把一次抓取失败、系统怎样识别失败、怎样重试接在一起。这样读者能看懂工具在什么情况下可以自救。",
+      "tags": ["机器视觉", "具身智能", "容错设计"],
+      "award": {"label": "Grand Prize · 总评大奖", "overallRank": 1, "url": "https://www.mirmi.tum.de/en/mirmi/news/article/roboinnovate-hackathon-2026-three-winners-across-eight-challenges/"}
+    },
+    {
+      "slug": "kyrall-grippers",
+      "name": "Team 6A · Kyrall AI-to-CAD Grippers",
+      "sourceUrl": "https://www.mirmi.tum.de/en/mirmi/news/article/roboinnovate-hackathon-2026-three-winners-across-eight-challenges/",
+      "summary": "Team 6A 将 Kyrall 的 AI-to-CAD 工作流用于三种旋转驱动夹具：软虹膜夹番茄、螺旋夹具固定湿滑管材、螺杆驱动吸盘抬玻璃。主办方授予工程卓越奖；未核实独立可用的 CAD 文件。",
+      "takeaway": "把生成式 CAD 的需求写成三组可检验的约束，例如不能压坏、不能打滑、必须吸稳，再分别看产出的几何形状是否满足约束，而不是只比较外观。",
+      "tags": ["生成式 CAD", "具身智能", "产品原型"],
+      "award": {"label": "Engineering Excellence Award · 工程卓越奖", "url": "https://www.mirmi.tum.de/en/mirmi/news/article/roboinnovate-hackathon-2026-three-winners-across-eight-challenges/"}
+    },
+    {
+      "slug": "blendbot",
+      "name": "BlendBot",
+      "sourceUrl": "https://www.mirmi.tum.de/en/mirmi/news/article/roboinnovate-hackathon-2026-three-winners-across-eight-challenges/",
+      "summary": "Team 5B 的移动原型一键混合并投放牛饲料。TUM 转述团队报告：在 13 平方米模型牛棚中跑完五次完整试验，计量准确度为 98.75%；未见商业牧场验证。",
+      "takeaway": "做自动化产品时，从一个可以端到端测量的流程起步。把环境尺寸、完整运行次数和计量指标并列，比一个没有分母的准确率更能说明产品目前做到哪一步。",
+      "tags": ["具身智能", "流程自动化", "产品原型"],
+      "award": {"label": "Future Venture Award · 未来创业奖", "url": "https://www.mirmi.tum.de/en/mirmi/news/article/roboinnovate-hackathon-2026-three-winners-across-eight-challenges/"}
+    },
+    {
+      "slug": "kalmankrew-brick-sorting",
+      "name": "KalmanKrew · Vision-Guided Brick Sorting",
+      "sourceUrl": "https://lshivarudra.github.io/project/brickpalletizing/",
+      "demoUrl": "https://lshivarudra.github.io/project/brickpalletizing/#from-61-masks-to-22-pick-targets",
+      "summary": "作者 Shiva Rudra Lolla 展示了一帧 RealSense 深度相机画面：SAM 3 生成 61 个掩膜，按堆叠高度筛到 23 个顶层掩膜，再输出 22 个供 Franka 机械臂处理的目标。页面提供公开代码和路演；这是桌面 LEGO 原型，不是砖厂验证。编辑精选，不列为获奖。",
+      "takeaway": "给识别工具加一页可回放的过程：同一个输入逐步显示模型候选、业务规则筛除的对象和最终动作。用户看到的不只是结果，还有哪一步让目标被保留或排除。",
+      "tags": ["机器视觉", "SAM 3", "具身智能", "可解释交互"]
+    }
+  ]
+}
