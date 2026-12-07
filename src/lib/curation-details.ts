@@ -1,6 +1,6 @@
 import { dailyCurations } from "./data";
 
-const publishedIds = new Set(["d20-bench", "neurips-2026-videomama-plusplus", "siggraph-asia-2026-canvascomposer", "siggraph-asia-2026-cucat"]);
+const publishedIds = new Set(["ultramock", "d20-bench", "neurips-2026-videomama-plusplus", "siggraph-asia-2026-canvascomposer", "siggraph-asia-2026-cucat"]);
 
 export const publishedCurations = dailyCurations.filter(item => publishedIds.has(item.id));
 
