@@ -1,0 +1,115 @@
+{
+  "id": "generathon-4-2026",
+  "name": "Generathon #4 · 巴黎 AI 节日短片赛",
+  "date": "2026-12-05",
+  "endDate": "2026-12-06",
+  "location": "法国巴黎 · Epitech Paris",
+  "officialUrl": "https://generathon.tech/en/editions/generathon-4",
+  "galleryUrl": "https://generathon.tech/projects?edition=generathon-4",
+  "galleryLabel": "浏览主办方 23 部影片",
+  "provenance": "主办方结果页列出三条赛道的名次。本馆仅收录已核到独立影片页的 Fiction IRL 与 Honda 赛道各前三名；Les Secrets de Loly 赛道结果见活动页，未收录无独立影片页可核的作品。这不是全场总排名，也不将赛道名次认作观众奖或商业投放。简介和作者据官方影片页，创作借鉴为编辑分析；未独立核验完整影片播放。",
+  "projects": [
+    {
+      "slug": "minecarft-world",
+      "name": "Minecarft World",
+      "sourceUrl": "https://generathon.tech/projects/9e3bc488-8671-4bdb-bd3b-f74eec034d15",
+      "summary": "Jesse B. 与 Jacob M. 把 Minecraft 角色带进纽约。片名沿用官方写法，Minecraft 是检索别名。",
+      "takeaway": "把熟悉角色放进一个观众无需解释就能认出的真实地点。写脚本时，先定一个地标和一个违和动作，测试只看首镜能否明白设定。",
+      "tags": [
+        "AI 视频",
+        "虚构入现实",
+        "Minecraft",
+        "短片叙事"
+      ],
+      "award": {
+        "label": "Fiction IRL赛道 · 评审第一名",
+        "url": "https://generathon.tech/en/editions/generathon-4"
+      }
+    },
+    {
+      "slug": "oh-my-god-they-killed-kenny",
+      "name": "Oh my God, they killed Kenny!",
+      "sourceUrl": "https://generathon.tech/projects/85c6a276-f0ae-4aa3-ba80-9df5416c8a07",
+      "summary": "Michelle O. 的短片借用观众熟悉的 Kenny 死亡梗，转而追问是谁收拾后事。",
+      "takeaway": "与其复刻观众已经熟悉的名场面，不如把镜头转向原作略过的那个角色或动作。用一个具体缺口搭起新故事。",
+      "tags": [
+        "AI 视频",
+        "虚构入现实",
+        "黑色幽默",
+        "短片叙事"
+      ],
+      "award": {
+        "label": "Fiction IRL赛道 · 评审第二名",
+        "url": "https://generathon.tech/en/editions/generathon-4"
+      }
+    },
+    {
+      "slug": "petitoursgraaa",
+      "name": "PetitOursGRAAA",
+      "sourceUrl": "https://generathon.tech/projects/ad1beb9d-5893-4535-a916-b8497bbf5e25",
+      "summary": "Thomas B. 在作品页称灵感来自一场梦。官方简介没有交代更详细的情节或制作流程。",
+      "takeaway": "把梦当作取材方法：只留一个让人忘不掉的画面，再给它设计能重复出现的声音或动作。这个练习是编辑建议，不是该片镜头记录。",
+      "tags": [
+        "AI 视频",
+        "虚构入现实",
+        "梦境",
+        "短片叙事"
+      ],
+      "award": {
+        "label": "Fiction IRL赛道 · 评审第三名",
+        "url": "https://generathon.tech/en/editions/generathon-4"
+      }
+    },
+    {
+      "slug": "defroisser-un-reve",
+      "name": "Défroisser un rêve",
+      "sourceUrl": "https://generathon.tech/projects/6c522927-b60b-41b2-b24f-377721179004",
+      "summary": "Jean D. 的 Honda 赛道短片围绕父子展开：小时候被丢弃的梦想被孩子留下，多年后他带父亲去实现它。",
+      "takeaway": "给品牌短片安排一个带时间差的承诺：先让观众看到什么被放弃，再让后半段的动作回应那件事。产品由此有了出场理由。",
+      "tags": [
+        "AI 视频",
+        "品牌广告",
+        "父子故事",
+        "短片叙事"
+      ],
+      "award": {
+        "label": "Honda 广告赛道 · 评审第一名",
+        "url": "https://generathon.tech/en/editions/generathon-4"
+      }
+    },
+    {
+      "slug": "heritage",
+      "name": "Héritage",
+      "sourceUrl": "https://generathon.tech/projects/489e8103-d7c5-4495-9255-3446e4adfb73",
+      "summary": "Ruggero K.、Alima S. 与 Gabriel K. 的作品以梦想在不同人手中传递为主题。项目页分别列出美术与故事、视觉生成、提示系统、声音及后期等分工。",
+      "takeaway": "做多人生成式视频时，先用一页分镜约定一个可贯穿全片的接力动作，再由视觉、声音与剪辑各自承接，避免把环节做成互不相关的片段。",
+      "tags": [
+        "AI 视频",
+        "品牌广告",
+        "美术指导",
+        "声音设计"
+      ],
+      "award": {
+        "label": "Honda 广告赛道 · 评审第二名",
+        "url": "https://generathon.tech/en/editions/generathon-4"
+      }
+    },
+    {
+      "slug": "la-prelude",
+      "name": "La Prelude",
+      "sourceUrl": "https://generathon.tech/projects/b178a18d-116c-4f38-ae92-6ac10e3a319c",
+      "summary": "Jalis K. 与 Paul M. 的短片以一个渴望看鸟的女孩为中心。影片页将两人列为美术、故事及导演的参与者，Jalis K. 另列剪辑。",
+      "takeaway": "先给角色一个可被镜头验证的小愿望，再用视线、方向和声音建立期待；不必一开场就讲解整套品牌主张。",
+      "tags": [
+        "AI 视频",
+        "品牌广告",
+        "人物动机",
+        "短片叙事"
+      ],
+      "award": {
+        "label": "Honda 广告赛道 · 评审第三名",
+        "url": "https://generathon.tech/en/editions/generathon-4"
+      }
+    }
+  ]
+}
