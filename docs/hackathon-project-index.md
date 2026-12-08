@@ -42,3 +42,9 @@ TUM 的结果文章同时给出多个项目的独立简介和奖项。主办方�
 [主办方](https://slapjam.ai/jams/slapjam-3/)和 [itch.io](https://itch.io/jam/slapjam-ai-3/results)都列出 387 件获评作品。结果于 2026 年 12 月 7 日 15:00 UTC 结束评审，不替代 11 月 28–30 日的活动日期。六件入选作品均有独立作者页，未取得截图转载许可，未标为实机试玩。最佳主题奖与总评第四并列在 Inklination 的奖项说明中分开写明。
 
 总评并列用显式 `tied: true`；相同名次只在各条均标记并列、依据是同一结果页、且原作 URL 不同的情况下接受。未经标记的重复名次仍拒绝。
+
+### 巴黎 Physical AI Builders Day：异步绘图与回合边界
+
+[主办方展廊](https://paris.aitinkerers.org/hackathons/h_14jiVuBIOdE/showcase)将 Thibault Hervier 的作品列为 Finalist，标题写作「Pictonagent feat. Reachy Mini」；正文和作者仓库使用「Pictionagent」，馆藏沿用作者拼写。它没有总评名次，也不计入已核实获奖筛选。展廊列出的两项赛道奖不变；云端直接请求参赛详情遇到 403，不视为失效，条目的主要来源使用可访问的作者代码。
+
+[绘图命令](https://github.com/funwithagents/pictionagent/blob/541ef30cd80efbfdcee228dab71d22c76e587f03/src/pictionagent/commands.py#L225-L265)在等待绘图结果之前记录回合状态；[作者测试](https://github.com/funwithagents/pictionagent/blob/541ef30cd80efbfdcee228dab71d22c76e587f03/tests/test_commands.py#L411-L444)覆盖结束回合和迟到结果不进入下一局。这里只审读代码和测试，没有运行作者硬件、游戏或验证视频播放。演示仅外链，不转载截图。

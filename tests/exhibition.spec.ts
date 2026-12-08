@@ -910,7 +910,7 @@ for (const width of [1280, 390]) {
     await page.getByRole("link", { name: /返回赛事作品/ }).click();
     await expect(page.getByRole("button", { name: "人工复核", exact: true })).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByLabel("仅看已核实获奖")).toBeChecked();
-    await expect(page.getByRole("status")).toContainText("显示 1 / 收录 2 件");
+    await expect(page.getByRole("status")).toContainText("显示 1 / 收录 3 件");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   });
 }

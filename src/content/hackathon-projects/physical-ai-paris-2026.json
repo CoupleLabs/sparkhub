@@ -6,7 +6,7 @@
   "officialUrl": "https://paris.aitinkerers.org/hackathons/h_14jiVuBIOdE",
   "galleryUrl": "https://paris.aitinkerers.org/hackathons/h_14jiVuBIOdE/showcase",
   "galleryLabel": "主办方完整展廊 · 9 件作品",
-  "provenance": "AI Tinkerers 官方展廊列出 9 件作品；本站精选决赛结果页列出的两项分赛道获奖作品，不是总榜前两名。原型功能依据团队提交说明整理；未独立复现、试飞或验证实际部署。",
+  "provenance": "AI Tinkerers 官方展廊列出 9 件作品，本站精选两件分赛道获奖作品和一件决赛入围作品，不是总榜前三。原型功能依据团队说明与公开代码整理，未独立复现或验证真机效果。",
   "projects": [
     {
       "slug": "firewatch",
@@ -32,6 +32,15 @@
         "label": "DuckFightClub 赛道 · 获奖",
         "url": "https://paris.aitinkerers.org/hackathons/h_14jiVuBIOdE/results"
       }
+    },
+    {
+      "slug": "pictionagent",
+      "name": "Pictionagent",
+      "sourceUrl": "https://github.com/funwithagents/pictionagent/blob/541ef30cd80efbfdcee228dab71d22c76e587f03/src/pictionagent/commands.py#L225-L265",
+      "demoUrl": "https://www.youtube.com/watch?v=HfXcOAcX3bs",
+      "summary": "Thibault Hervier 用 Reachy Mini 做了一个能主持你画我猜的原型。模型决定何时出题、提示和揭晓；程序记录当前回合，图片生成迟到时不会画进下一局。巴黎站官方展廊列为决赛入围，未获奖。作者说明支持真机、仿真或笔记本；本站核对了代码，未运行原型。",
+      "takeaway": "多人 AI 游戏不必把规则全交给提示词。可以让模型决定怎么主持，但开始回合、计时和接受结果由程序把关：发起生成时记下回合号，结果回来时只允许写入仍有效的同一局。验收时故意让上一局的画延迟到下一局才返回，确认它不会泄露答案或覆盖画板。",
+      "tags": ["机器人", "多人游戏", "语音交互", "异步状态", "生成式 AI"]
     }
   ]
 }

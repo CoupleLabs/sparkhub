@@ -426,7 +426,9 @@ test("design research topics resolve build intents to multiple distinct, traceab
 test("Paris official track winners stay separate and searchable, and EgoPlay uses the program date", () => {
   const edition = projectEditions.find(e => e.id === "physical-ai-paris-2026")!;
   expect(edition.date).toBe("2026-12-01");
-  expect(edition.projects.map(p => p.award?.label)).toEqual(["Demos 赛道 · 获奖", "DuckFightClub 赛道 · 获奖"]);
+  expect(edition.projects.flatMap(p => p.award ? [p.award.label] : [])).toEqual(["Demos 赛道 · 获奖", "DuckFightClub 赛道 · 获奖"]);
+  expect(filterProjectSummaries(edition.projects, "Pictionagent", "", false).map(p => p.slug)).toEqual(["pictionagent"]);
+  expect(edition.projects.find(p => p.slug === "pictionagent")?.award).toBeUndefined();
   expect(edition.projects.every(p => p.award?.overallRank === undefined && !p.preview)).toBe(true);
   expect(filterProjectSummaries(edition.projects, "地图", "人工复核", true).map(p => p.slug)).toEqual(["firewatch"]);
   const talk = dailyCurations.find(c => c.id === "siggraph-asia-2026-egoplay")!;
