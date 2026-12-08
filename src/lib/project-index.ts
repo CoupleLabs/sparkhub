@@ -13,7 +13,7 @@ export interface ProjectRecord {
   sourceUrl: string;
   demoUrl?: string;
   youtubeDemoId?: string;
-  award?: { label: string; overallRank?: number; url?: string };
+  award?: { label: string; overallRank?: number; tied?: true; url?: string };
   preview?: ProjectPreview;
 }
 export interface ProjectEdition {

@@ -80,3 +80,18 @@ test("robo.innovate shares official results without inventing category ranks", (
   race.projects[2].award.label = race.projects[1].award.label;
   assert.throws(() => validateEdition(race), /Duplicate project/);
 });
+
+test("explicit ties require the same official ranking and distinct project sources", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const edition = JSON.parse(await readFile(new URL("../src/content/hackathon-projects/slapjam-3-2026.json", import.meta.url)));
+  assert.deepEqual(validateEdition(edition).projects.map(p => p.award.overallRank), [1, 1, 3, 4, 4, 4]);
+  const implicit = structuredClone(edition);
+  delete implicit.projects[1].award.tied;
+  assert.throws(() => validateEdition(implicit), /duplicate overall rank/);
+  const differentSource = structuredClone(edition);
+  differentSource.projects[1].award.url = edition.officialUrl;
+  assert.throws(() => validateEdition(differentSource), /duplicate overall rank/);
+  const sameProject = structuredClone(edition);
+  sameProject.projects[1].sourceUrl = sameProject.projects[0].sourceUrl;
+  assert.throws(() => validateEdition(sameProject), /Duplicate project/);
+});

@@ -25,7 +25,7 @@ export function validateEdition(input) {
   }
   const slugs = new Set();
   const urls = new Map();
-  const ranks = new Set();
+  const ranks = new Map();
   for (const p of input.projects) {
     if (!ownKeys(p, ["slug", "name", "summary", "takeaway", "sourceUrl", "tags", "award", "preview", "demoUrl", "youtubeDemoId"]) ||
       !isId(p.slug) || !text(p.name, 160) || !https(p.sourceUrl) ||
@@ -48,11 +48,14 @@ export function validateEdition(input) {
     if (previous) previous.add(awardKey);
     else urls.set(key, new Set([awardKey]));
     if (p.award !== undefined) {
-      if (!ownKeys(p.award, ["label", "overallRank", "url"]) || !text(p.award.label, 140) || (p.award.url !== undefined && !https(p.award.url))) throw new Error(`Invalid award: ${p.slug}`);
+      if (!ownKeys(p.award, ["label", "overallRank", "tied", "url"]) || !text(p.award.label, 140) || (p.award.url !== undefined && !https(p.award.url))) throw new Error(`Invalid award: ${p.slug}`);
       const position = p.award.overallRank;
+      if (p.award.tied !== undefined && (p.award.tied !== true || position === undefined || !p.award.url)) throw new Error(`Tied rank needs an explicit overall position and a result source: ${p.slug}`);
       if (position !== undefined) {
-        if (!Number.isInteger(position) || position < 1 || ranks.has(position)) throw new Error(`Invalid or duplicate overall rank: ${p.slug}`);
-        ranks.add(position);
+        const prior = ranks.get(position);
+        if (!Number.isInteger(position) || position < 1 || (prior && !(p.award.tied === true && prior.tied && p.award.url === prior.url && !prior.projects.has(key)))) throw new Error(`Invalid or duplicate overall rank: ${p.slug}`);
+        if (prior) prior.projects.add(key);
+        else ranks.set(position, { tied: p.award.tied === true, url: p.award.url, projects: new Set([key]) });
       }
     }
     if (p.youtubeDemoId !== undefined) {
