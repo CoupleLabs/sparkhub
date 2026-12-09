@@ -1,0 +1,66 @@
+{
+  "id": "context-connected-paris-2026",
+  "name": "AI Tinkerers × Neo4j · Context, Connected 巴黎黑客松",
+  "date": "2026-12-08",
+  "location": "法国巴黎",
+  "officialUrl": "https://paris.aitinkerers.org/p/ai-tinkerers-x-neo4j-context-connected",
+  "galleryUrl": "https://paris.aitinkerers.org/hackathons/h_3YfYCl3Yg8o/showcase",
+  "galleryLabel": "查看主办方公布的前三名与九件作品",
+  "provenance": "12 月 8 日为巴黎活动举办日。这里收录主办方公布的巴黎站前三名，不是全球同名黑客松的结果；其余作品见主办方展廊。项目机制据参赛说明或作者仓库核对，未独立运行原型。",
+  "projects": [
+    {
+      "slug": "sovereign-stack",
+      "name": "Sovereign Stack",
+      "sourceUrl": "https://paris.aitinkerers.org/hackathons/h_3YfYCl3Yg8o/entries/ht_orXC857oCxM",
+      "summary": "Alex Beverage 把代码依赖、外部服务与企业归属连成一张图。原型能从用了某个网关的代码，顺着证据追到真正提供服务的厂商，并按日期查询归属变化。",
+      "takeaway": "给依赖盘点工具做一张可展开的证据链：每跳能回到来源，并把已确认、待核查、查无结果分开，不用一个总分替用户判断。",
+      "tags": [
+        "知识图谱",
+        "依赖分析",
+        "可解释交互",
+        "MCP"
+      ],
+      "award": {
+        "label": "巴黎站第一名",
+        "overallRank": 1,
+        "url": "https://paris.aitinkerers.org/hackathons/h_3YfYCl3Yg8o/showcase"
+      }
+    },
+    {
+      "slug": "same-plant",
+      "name": "Same Plant",
+      "sourceUrl": "https://paris.aitinkerers.org/hackathons/h_3YfYCl3Yg8o/entries/ht_aKliGRNe3wE",
+      "summary": "Dimitri Foucault 用公开召回记录与食品包装上的工厂识别码，关联同厂、不同品牌的商品。原型把已有官方召回通知的商品，与仅因同厂而值得复核的商品分开。",
+      "takeaway": "风险列表里把「已证实」和「值得核查」分成两种状态。两者都能打开各自的证据，但不能把同厂关系写成已召回或受到污染。",
+      "tags": [
+        "知识图谱",
+        "风险排查",
+        "证据分级",
+        "可解释交互"
+      ],
+      "award": {
+        "label": "巴黎站第二名",
+        "overallRank": 2,
+        "url": "https://paris.aitinkerers.org/hackathons/h_3YfYCl3Yg8o/showcase"
+      }
+    },
+    {
+      "slug": "lifeweave",
+      "name": "LifeWeave",
+      "sourceUrl": "https://paris.aitinkerers.org/hackathons/h_3YfYCl3Yg8o/entries/ht_bofMkP967Ls",
+      "summary": "Imene Mekideche 的原型将目标、限制、决定和未完成的想法接入同一个个人知识图谱，再生成行动建议。参赛说明给出的演示规模为 15 段合成材料、33 个关联实体，不代表长期使用效果。",
+      "takeaway": "在每日建议旁展示哪条旧决定、当前约束或未完成事项促成了这条建议，让人能检查系统是否理解错了上下文。",
+      "tags": [
+        "知识图谱",
+        "个人知识管理",
+        "Agent 记忆",
+        "产品原型"
+      ],
+      "award": {
+        "label": "巴黎站第三名",
+        "overallRank": 3,
+        "url": "https://paris.aitinkerers.org/hackathons/h_3YfYCl3Yg8o/showcase"
+      }
+    }
+  ]
+}
