@@ -1,0 +1,26 @@
+{
+  "id": "eos-melbourne-2026",
+  "name": "EOS Festival 2026 · 墨尔本 AI 电影节",
+  "kind": "design-award",
+  "date": "2026-12-05",
+  "dateBasis": "results",
+  "location": "澳大利亚墨尔本 · Village Cinemas Crown",
+  "officialUrl": "https://eosfestival.com.au/",
+  "galleryUrl": "https://eosfestival.com.au/#awards",
+  "galleryLabel": "查看主办方获奖名单",
+  "provenance": "12 月 5 日是墨尔本展映与颁奖日，不是影片发布日期。只选录一部双奖影片，不是总排名。奖项以主办方公布结果为准；制作方式来自主办方转述的创作者参赛材料，未独立核实正片播放或 Zero2V 的公开可用性。",
+  "projects": [
+    {
+      "slug": "homeward",
+      "name": "Homeward",
+      "sourceUrl": "https://eosfestival.com.au/ideas-on-ai-film",
+      "summary": "Tove Liu 的 AI 短片同时获得 Golden Eos 最佳影片和 Selene 最佳爱情故事。主办方制作复盘记录，她用自建的 Zero2V 把人物、服装、环境参考绑定到每个镜头，再分别做画面探索、单帧细化和视频生成。",
+      "takeaway": "做三镜头短片时，让每个镜头保存明确的参考版本。只改第二镜服装时，先新建一个候选版本，逐项对照人物、服装和环境，并确认第一、三镜仍指向原版本。这是可借鉴的验收做法，不是对 Zero2V 功能的实测描述。",
+      "tags": ["AI 视频", "短片叙事", "分镜", "角色一致性"],
+      "award": {
+        "label": "Golden Eos 最佳影片 · Selene 最佳爱情故事",
+        "url": "https://eosfestival.com.au/#awards"
+      }
+    }
+  ]
+}

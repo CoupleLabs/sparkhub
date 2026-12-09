@@ -327,7 +327,7 @@ test("photo intake projects link across editions by shared tags without unsuppor
 
 test("year scan records are unique and award results are separate from project releases", () => {
   const dates = projectEditions.filter(e => e.dateBasis === "results");
-  expect(dates.map(e => e.id)).toEqual(["ai-creativity-awards-2026", "claude-opus-48-build-day-2026", "apple-design-awards-2026", "firefly-ai-fashion-lab-2026"]);
+  expect(dates.map(e => e.id)).toEqual(["eos-melbourne-2026", "ai-creativity-awards-2026", "claude-opus-48-build-day-2026", "apple-design-awards-2026", "firefly-ai-fashion-lab-2026"]);
   expect(new Set(projectEditions.map(e => e.id)).size).toBe(projectEditions.length);
   const linksByPath = new Map<string, { editionId: string; awards: Set<string | null> }>();
   const allProjects = projectEditions.flatMap(edition => edition.projects.map(project => ({ edition, project })));
