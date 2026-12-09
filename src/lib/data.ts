@@ -1,3 +1,4 @@
+import { elevenCreativeFlowsCurations } from "../content/curations/elevencreative-flows";
 import { ultramockCurations } from "../content/curations/ultramock";
 import { d20BenchCurations } from "../content/curations/2026-12-06-d20-bench";
 import { videoMattingCurations } from "../content/curations/2026-12-06-video-matting";
@@ -429,6 +430,7 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...elevenCreativeFlowsCurations,
   ...ultramockCurations,
   ...d20BenchCurations,
   ...videoMattingCurations,
