@@ -35,6 +35,7 @@ export const VALID_FOLIO_IDS: ReadonlySet<string> = new Set([
   "d20-bench",
   "neurips-2026-videomama-plusplus",
   "elevencreative-flows-studio",
+  "callable-lipsync",
   "excalideo-ai-edit-history",
   "siggraph-asia-2026-egoplay", "siggraph-asia-2026-many-videos-browsing",
   "siggraph-asia-2026-memcomposer", "siggraph-asia-2026-give",
