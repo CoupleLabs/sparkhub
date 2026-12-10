@@ -34,6 +34,8 @@ export default async function ProjectDetail({ params }: Props) {
   const previous = edition.projects[position - 1];
   const next = edition.projects[position + 1];
   const similar = relatedProjects(projectEditions, id, project);
+  const sharedResults = project.sourceUrl === edition.galleryUrl && project.award?.url === project.sourceUrl
+    ? edition.galleryLabel : undefined;
   return <main className="mx-auto min-h-screen max-w-6xl space-y-7 px-5 pb-12 text-dark sm:px-10">
     <SourceNavigation><EditionReturnLink editionId={id} /></SourceNavigation>
     <ProjectSpread name={project.name} classification={edition.kind === "design-award" ? "设计赛事作品" : "参赛原型"}
@@ -44,10 +46,10 @@ export default async function ProjectDetail({ params }: Props) {
       <ul aria-label="项目标签">{project.tags.map(tag => <li key={tag}><Link href={`${editionFeedPath(id)}?tag=${encodeURIComponent(tag)}`}>#{tag}</Link></li>)}</ul>
       <div className={styles.actions}>
         {project.demoUrl && <a className={styles.primary} href={project.demoUrl}>打开原始演示 ↗</a>}
-        <a className={project.demoUrl ? styles.secondary : styles.primary} href={project.sourceUrl}>查看原项目{project.award && !project.award.url && !project.demoUrl ? "与奖项依据" : ""} ↗</a>
+        <a className={project.demoUrl ? styles.secondary : styles.primary} href={project.sourceUrl}>{sharedResults ?? ("查看原项目" + (project.award && !project.award.url && !project.demoUrl ? "与奖项依据" : ""))} ↗</a>
         <ProductBookmarkButton productId={projectPath(id, slug)} productTitle={project.name} />
       </div>
-      {(project.award?.url || (project.demoUrl && project.award)) && <div className={styles.sourceLinks}>
+      {!sharedResults && (project.award?.url || (project.demoUrl && project.award)) && <div className={styles.sourceLinks}>
         {project.award?.url ? <a href={project.award.url}>核对官方奖项 ↗</a> : <a href={edition.galleryUrl}>查活动清单与奖项 ↗</a>}
       </div>}
     </ProjectSpread>

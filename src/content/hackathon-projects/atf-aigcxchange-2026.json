@@ -1,0 +1,127 @@
+{
+  "id": "atf-aigcxchange-2026",
+  "name": "AIGCXCHANGE @ ATF 2026 · 新加坡 AI 短片决赛",
+  "date": "2026-12-03",
+  "location": "新加坡 · Marina Bay Sands",
+  "officialUrl": "https://www.asiatvforum.com/en-gb/in-development-at-atf/asian-aigc-hackathon-grand-finals-2026.html",
+  "galleryUrl": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html",
+  "galleryLabel": "查看主办方获奖名单（非正片）",
+  "provenance": "决赛于 2026 年 12 月 3 日举办，YoyWow Space 于 12 月 9 日发布获奖结果。官方赛后稿称五国二十余队参加四小时创作。这里按正式结果区分总评前三和特别奖，CAPTURED 同获两奖。主办方来源是获奖名单和活动照片；未核到完整正片或作品制作过程，不把商业合作公告视为获奖队伍签约。各页的创作建议是编辑练习，不是影片情节或制作事实。",
+  "projects": [
+    {
+      "slug": "captured",
+      "name": "CAPTURED",
+      "sourceUrl": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html",
+      "summary": "CMXNeverSleep（中国）的获奖短片。主办方公布的奖项为总评第一名 · 最佳故事奖；未核到可播放正片。",
+      "takeaway": "做限时短片时先写下主角想要什么、遇到什么阻力、最后做了哪一个决定；剪第一版时检查三个动作能不能不靠旁白读懂。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "故事"
+      ],
+      "award": {
+        "label": "总评第一名 · 最佳故事奖",
+        "overallRank": 1,
+        "url": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html"
+      }
+    },
+    {
+      "slug": "lovebug",
+      "name": "LOVEBUG",
+      "sourceUrl": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html",
+      "summary": "Two in A Million Studio（马来西亚）的获奖短片。主办方公布的奖项为总评第二名；未核到可播放正片。",
+      "takeaway": "把四小时拆成故事锁定、素材生成与剪辑交付，给最后一轮试映留时间；这是可借鉴的赛制练习，并非团队实录。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "限时创作"
+      ],
+      "award": {
+        "label": "总评第二名",
+        "overallRank": 2,
+        "url": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html"
+      }
+    },
+    {
+      "slug": "follow",
+      "name": "FOLLOW",
+      "sourceUrl": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html",
+      "summary": "WILD KIIWII（韩国）的获奖短片。主办方公布的奖项为总评第三名；未核到可播放正片。",
+      "takeaway": "临近交付时先保证能输出一版完整短片，再替换最弱的一镜；不要让一个重跑任务卡住整次导出。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "限时创作"
+      ],
+      "award": {
+        "label": "总评第三名",
+        "overallRank": 3,
+        "url": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html"
+      }
+    },
+    {
+      "slug": "api",
+      "name": "API",
+      "sourceUrl": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html",
+      "summary": "SAKA（马来西亚）的获奖短片。主办方公布的奖项为最佳真人素材运用奖；未核到可播放正片。",
+      "takeaway": "真人素材除了视觉效果，还有授权和可替换性。用素材清单标出同意范围、有效期和对应镜头，让换人或撤下素材时不必重剪全片。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "真人素材"
+      ],
+      "award": {
+        "label": "最佳真人素材运用奖",
+        "url": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html"
+      }
+    },
+    {
+      "slug": "the-companion",
+      "name": "The Companion",
+      "sourceUrl": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html",
+      "summary": "SPAYNE（新加坡）的获奖短片。主办方公布的奖项为最佳制作工艺奖；未核到可播放正片。",
+      "takeaway": "用一次无声预览检查镜头衔接，再只听声音检查节奏，分别发现画面与声音的问题。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "制作工艺"
+      ],
+      "award": {
+        "label": "最佳制作工艺奖",
+        "url": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html"
+      }
+    },
+    {
+      "slug": "foxwindow",
+      "name": "FOXWINDOW",
+      "sourceUrl": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html",
+      "summary": "LUREN（韩国）的获奖短片。主办方公布的奖项为最佳视觉创意奖；未核到可播放正片。",
+      "takeaway": "将视觉创意收敛成一种可反复识别的形状、光线或构图，让观众跨镜头仍能认出同一世界。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "视觉创意"
+      ],
+      "award": {
+        "label": "最佳视觉创意奖",
+        "url": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html"
+      }
+    },
+    {
+      "slug": "soul-calling",
+      "name": "Soul Calling",
+      "sourceUrl": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html",
+      "summary": "Never Wakeup（中国）的获奖短片。主办方公布的奖项为最佳 AI 运用奖；未核到可播放正片。",
+      "takeaway": "记下哪个具体镜头因生成工具才可实现，保留一次生成或编辑的前后对照，比分点罗列工具更有说服力。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "生成式工作流"
+      ],
+      "award": {
+        "label": "最佳 AI 运用奖",
+        "url": "https://www.globenewswire.com/news-release/2026/12/09/3418475/0/en/team-from-china-wins-first-international-aigc-hackathon-finals-atf-2026.html"
+      }
+    }
+  ]
+}
