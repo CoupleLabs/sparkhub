@@ -1,3 +1,4 @@
+import { colorSchemerCurations } from "../content/curations/color-schemer";
 import { callableLipsyncCurations } from "../content/curations/callable-lipsync";
 import { excalideoCurations } from "../content/curations/excalideo";
 import { elevenCreativeFlowsCurations } from "../content/curations/elevencreative-flows";
@@ -432,6 +433,7 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...colorSchemerCurations,
   ...callableLipsyncCurations,
   ...excalideoCurations,
   ...elevenCreativeFlowsCurations,

@@ -1,6 +1,6 @@
 import { dailyCurations } from "./data";
 
-const publishedIds = new Set(["callable-lipsync", "excalideo-ai-edit-history", "elevencreative-flows-studio", "ultramock", "d20-bench", "neurips-2026-videomama-plusplus", "siggraph-asia-2026-canvascomposer", "siggraph-asia-2026-cucat", "siggraph-asia-2026-mise-en-video"]);
+const publishedIds = new Set(["color-schemer-semantic-tokens", "callable-lipsync", "excalideo-ai-edit-history", "elevencreative-flows-studio", "ultramock", "d20-bench", "neurips-2026-videomama-plusplus", "siggraph-asia-2026-canvascomposer", "siggraph-asia-2026-cucat", "siggraph-asia-2026-mise-en-video"]);
 
 export const publishedCurations = dailyCurations.filter(item => publishedIds.has(item.id));
 
