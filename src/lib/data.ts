@@ -1,3 +1,4 @@
+import { nodetoolCurations } from "../content/curations/nodetool";
 import { colorSchemerCurations } from "../content/curations/color-schemer";
 import { callableLipsyncCurations } from "../content/curations/callable-lipsync";
 import { excalideoCurations } from "../content/curations/excalideo";
@@ -433,6 +434,7 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...nodetoolCurations,
   ...colorSchemerCurations,
   ...callableLipsyncCurations,
   ...excalideoCurations,
