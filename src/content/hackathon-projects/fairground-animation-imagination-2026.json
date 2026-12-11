@@ -1,0 +1,79 @@
+{
+  "id": "fairground-animation-imagination-2026",
+  "name": "Fairground × CapCut · Animation Imagination 2026",
+  "kind": "design-award",
+  "date": "2026-12-10",
+  "dateBasis": "results",
+  "location": "线上",
+  "officialUrl": "https://fairground.tv/creator/fairground-animation-imagination",
+  "galleryUrl": "https://fairground.tv/watch/collections/animation-imagination-finalisits",
+  "galleryLabel": "查看官方获奖与决赛展映",
+  "provenance": "12 月 10 日是主办方公布结果的日期，不是影片发布日期；报名于美国太平洋时间 12 月 1 日截止。展映页公布三个竞赛类别和一个 CapCut 特别奖，四件获奖作品没有跨赛道总排名。已核对原片页面及作者简介，未验证完整播放或制作过程；可借鉴之处是编辑练习，不是制作实录。",
+  "projects": [
+    {
+      "slug": "penguinja-mission-impossifish",
+      "name": "PENGUINJA — Mission Impossifish",
+      "sourceUrl": "https://fairground.tv/watch/6408981056112",
+      "summary": "Doraking 的雪地动画冒险：两只企鹅忍者去找鱼，失控的雪橇让原本安静的任务变成追逐。",
+      "takeaway": "用一个一眼就懂的目标开场，再用同一件道具制造转折。画追逐分镜时，让观众不用听台词也知道谁在追谁。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "追逐分镜"
+      ],
+      "award": {
+        "label": "合家欢故事奖（Family Friendly Stories）",
+        "url": "https://fairground.tv/watch/collections/animation-imagination-finalisits"
+      }
+    },
+    {
+      "slug": "monkey-business",
+      "name": "Monkey Business",
+      "sourceUrl": "https://fairground.tv/watch/6409069649112",
+      "summary": "Nicolas Dupuis 的动画短片：Nook 本应隐蔽守门，坐不住的 Kip 却把简单任务推向混乱。",
+      "takeaway": "给搭档写两条互相冲突的行动规则，例如一个必须安静、另一个必须动。把冲突写进连续三个动作，比用旁白解释角色性格更直观。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "角色反差"
+      ],
+      "award": {
+        "label": "周六晨间动画奖（Saturday Morning Cartoons）",
+        "url": "https://fairground.tv/watch/collections/animation-imagination-finalisits"
+      }
+    },
+    {
+      "slug": "employee-of-the-year",
+      "name": "Employee of the Year",
+      "sourceUrl": "https://fairground.tv/watch/6409108962112",
+      "summary": "Tamara Llorens 的冷面黑色喜剧：一个疲惫的北极熊上班族在强制参加的丑毛衣派对上遭遇荒诞变故。",
+      "takeaway": "做反差喜剧可以先拍一件人人熟悉的办公室小事，让演员和画面保持镇定，再只升级事件本身。用同一个镜位做两版节奏对照。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "黑色喜剧"
+      ],
+      "award": {
+        "label": "夜间动画奖（Past Your Bedtime）",
+        "url": "https://fairground.tv/watch/collections/animation-imagination-finalisits"
+      }
+    },
+    {
+      "slug": "mary-sue-doesnt-need-rescuing",
+      "name": "Mary Sue Doesn't Need Rescuing",
+      "sourceUrl": "https://fairground.tv/watch/6409034635112",
+      "summary": "Josh Daws 的系列第 5 集。Mary Sue 被龙带去云中城堡，却坚持自己不需要救援；作品页明确标注使用 CapCut。",
+      "takeaway": "检验系列短片能否独立观看：只给新观众一句背景，然后让角色主动做一件事，看看观众能否从行动而非前情回顾理解她为什么不等人救。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "系列动画",
+        "CapCut"
+      ],
+      "award": {
+        "label": "CapCut 特别奖（Best of CapCut）",
+        "url": "https://fairground.tv/watch/collections/animation-imagination-finalisits"
+      }
+    }
+  ]
+}

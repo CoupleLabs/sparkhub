@@ -18,7 +18,7 @@ export default function ProjectEditionPage({ edition }: { edition: ProjectEditio
         <p className="text-sm leading-relaxed text-secondary">这里是已核验的精选作品，不是完整排名。{edition.kind !== "design-award" && "参赛作品不代表已商用。"}{edition.provenance}</p>
         <div className="flex flex-wrap gap-5 text-sm">
           <Link className="font-semibold text-accent hover:underline" href={editionFeedPath(edition.id)}>浏览本届作品 Feed →</Link>
-          <a className="underline underline-offset-4" href={edition.officialUrl}>{edition.dateBasis === "results" ? "主办方结果公告" : "主办方活动页"} ↗</a>
+          <a className="underline underline-offset-4" href={edition.officialUrl}>{edition.dateBasis === "results" ? "主办方资料" : "主办方活动页"} ↗</a>
           <a className="underline underline-offset-4" href={edition.galleryUrl}>{edition.galleryLabel ?? "查看官方完整展廊"} ↗</a>
         </div>
       </header>
