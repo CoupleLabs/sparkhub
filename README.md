@@ -122,6 +122,8 @@ npm run test:e2e
 
 ## 内容维护与扩容
 
+先用[信源巡查与候选审核](docs/editor-inbox.md)收集待核实线索。编辑工作文件保存在本地 `.sparkhub/`，静态构建只读取正式馆藏。
+
 新增普通漫游详情只需在 `src/content/curations/` 中添加一份内容文件，声明批次顺序 `order`、条目 `id` 和 `detail: "article"`。开发和构建脚本自动注册批次，收藏 ID 从馆藏派生。开发服务已启动时，新增或删除文件后运行 `npm run curations`。详见[漫游收录流程](docs/curation-registration.md)、[馆藏维护与架构评估](docs/catalog-maintenance.md)和[黑客松作品导入规范](docs/hackathon-project-index.md)。
 
 ## 📄 许可与声明
