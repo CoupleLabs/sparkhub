@@ -1,5 +1,6 @@
 "use client";
 
+import { hasTag } from "@/lib/search-query";
 import { useMemo } from "react";
 import { AIContestCard } from "@/lib/data";
 import { filterAIContestCards } from "@/lib/filters";
@@ -18,6 +19,7 @@ const badgeColors: Record<string, string> = {
 
 interface AIContestSectionProps {
   searchQuery?: string;
+  selectedTags: readonly string[];
   onSelectTag?: (tag: string) => void;
   likedIds?: string[];
   onToggleLike?: (id: string) => void;
@@ -28,6 +30,7 @@ interface AIContestSectionProps {
 
 export default function AIContestSection({
   searchQuery = "",
+  selectedTags,
   onSelectTag,
   likedIds = [],
   onToggleLike,
@@ -36,8 +39,8 @@ export default function AIContestSection({
   favoritesOnly = false,
 }: AIContestSectionProps) {
   const filteredCards = useMemo(
-    () => filterAIContestCards(searchQuery, favoritesOnly, likedIds),
-    [searchQuery, favoritesOnly, likedIds]
+    () => filterAIContestCards(searchQuery, favoritesOnly, likedIds, selectedTags),
+    [searchQuery, favoritesOnly, likedIds, selectedTags]
   );
 
   const isCompact = viewMode === "compact";
@@ -82,7 +85,7 @@ export default function AIContestSection({
           <EmptySectionState
             favoritesOnly={favoritesOnly}
             favoritesText="算法美学展区中暂无已收藏作品，点击展品卡片右上角的「♡ 收藏」即可加入。"
-            emptyText={`暂无匹配“${searchQuery}”的生成式艺术佳作。`}
+            emptyText="暂无匹配的生成式艺术佳作。"
             className="py-12 text-center text-sm text-white/60 bg-white/5 rounded-2xl border border-white/10"
           />
         ) : (
@@ -185,6 +188,7 @@ export default function AIContestSection({
                           <TagChipButton
                             key={tag}
                             tag={tag}
+                            selected={hasTag(selectedTags, tag)}
                             onSelectTag={onSelectTag}
                             variant="dark"
                           />

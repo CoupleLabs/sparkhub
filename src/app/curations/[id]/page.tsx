@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import SourceNavigation from "@/components/SourceNavigation";
 import ProjectSpread from "@/components/ProjectSpread";
 import ProductBookmarkButton from "@/components/ProductBookmarkButton";
-import { CurationReturnLink, CurationShareButton } from "@/components/CurationDetailActions";
+import { CurationReturnLink, CurationShareButton, CurationTags } from "@/components/CurationDetailActions";
 import { curationDetailPath, publishedCurations } from "@/lib/curation-details";
 import { buildCanonicalUrl } from "@/lib/seo";
 
@@ -50,9 +50,7 @@ export default async function CurationDetailPage({ params }: Props) {
         <section className="max-w-prose space-y-3 py-6">
           <h2 className="font-editorial text-2xl font-bold">{item.category === "product" ? "这个工具做了什么" : "这项研究做了什么"}</h2>
           <p className="leading-8 text-secondary">{item.summary}</p>
-          <ul aria-label="主题标签" className="flex flex-wrap gap-2 text-sm text-secondary">
-            {item.tags.map(tag => <li key={tag} className="rounded-full border border-border px-3 py-1">{tag}</li>)}
-          </ul>
+          <CurationTags tags={item.tags} />
         </section>
         <section className="max-w-prose space-y-3 rounded-2xl border border-border bg-surface p-5 sm:p-7">
           <h2 className="font-editorial text-2xl font-bold">策展手记</h2>

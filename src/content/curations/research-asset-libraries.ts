@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const assetLibrariesStudies = [
+export const order = 80;
+export const curations = [
   defineSourceProduct({
     id: "eagle-asset-library",
     issueNo: "CURATION · 42",

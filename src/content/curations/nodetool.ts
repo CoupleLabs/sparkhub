@@ -1,8 +1,10 @@
 import type { DailyCurationItem } from "../../lib/data";
 
-export const nodetoolCurations = [
+export const order = 290;
+export const curations = [
   {
     id: "nodetool-storyboard-takes",
+    detail: "article",
     issueNo: "CURATION · 92",
     category: "product",
     categoryLabel: "创作工具 · 分镜剪辑",

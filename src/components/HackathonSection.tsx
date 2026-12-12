@@ -1,3 +1,5 @@
+import { hasTag } from "@/lib/search-query";
+import { TagChipButton } from "./CuratorialPrimitives";
 import ProductBookmarkButton from "./ProductBookmarkButton";
 import Link from "next/link";
 import { editionFeedPath, type SearchableProject, type ProjectEditionSummary } from "@/lib/project-index";
@@ -5,7 +7,7 @@ import { editionFeedPath, type SearchableProject, type ProjectEditionSummary } f
 export default function HackathonSection({
   projects, directory, editions, recent,
   year,
-  searchQuery,
+  searchQuery, selectedTags, onSelectTag, projectQuery,
   favoritesOnly,
 }: {
   projects: SearchableProject[];
@@ -14,9 +16,12 @@ export default function HackathonSection({
   editions: ProjectEditionSummary[];
   year: number;
   searchQuery: string;
+  projectQuery: string;
+  selectedTags: readonly string[];
+  onSelectTag: (tag: string) => void;
   favoritesOnly: boolean;
 }) {
-  const filtering = Boolean(searchQuery.trim()) || favoritesOnly;
+  const filtering = Boolean(searchQuery.trim() || selectedTags.length) || favoritesOnly;
   const title = recent ? "最近收录的黑客松与设计大赛" : "今年的黑客松与设计大赛";
   return <section id="hackathons" className="border-b border-border bg-bg-card/65 px-6 py-14 lg:px-12">
     <div className="mx-auto max-w-[1440px] space-y-6">
@@ -37,10 +42,15 @@ export default function HackathonSection({
       {projects.length > 0 && <div>
         <h3 className="mb-3 font-editorial text-xl font-bold">赛事作品</h3>
         <ul className="grid gap-3 sm:grid-cols-2">{projects.map(project => <li key={project.path} className="rounded-xl border border-border bg-surface p-4">
-          <Link href={project.path} className="mb-2 block hover:underline">
+          <Link href={project.path + "?" + projectQuery} className="mb-2 block hover:underline">
             <strong>{project.name}</strong>
-            <span className="block text-sm text-secondary">{project.editionName} · {project.tags.join(" · ")}</span>
+            <span className="block text-sm text-secondary">{project.editionName}</span>
           </Link>
+          <div className="mb-3 flex flex-wrap gap-1.5">
+            {project.tags.map(tag => (
+              <TagChipButton key={tag} tag={tag} selected={hasTag(selectedTags, tag)} onSelectTag={onSelectTag} />
+            ))}
+          </div>
           <ProductBookmarkButton productId={project.path} productTitle={project.name} />
         </li>)}</ul>
       </div>}

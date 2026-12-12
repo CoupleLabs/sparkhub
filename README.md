@@ -21,31 +21,32 @@ SparkHub 是一座专注于数字界面美学、先锋创客实验与生成式�
   - 精选涵盖 Web、Mobile、Brand Identity、3D Spatial、Kinetic Motion、Illustration、Interaction 及 **Design Engineering（设计工程）** 的经典数字造物。
   - 搭载七大生成式几何图腾（Bauhaus、Kinetic、Topography、Prism、Orbital、Editorial、Matrix）与双向键盘导航文献灯箱。
 - **WING III · 黑客松与设计大赛 (Curated Competition Archive)**
-  - 按 **移动端 App (iOS / Android)**、**Web 网站与应用**、**AI 智能体与系统**、**跨端硬件与空间计算** 四大平台深度分类。
+  - 旧版产品档案保留移动端 App、Web 应用、AI 系统、跨端硬件与空间计算四类平台信息。首页新版赛事索引按届次和作品检索，进入本届作品流可按标签和奖项筛选。
   - 精选 Google Devpost、ETHGlobal、Solana Colosseum、Stanford TreeHacks、Cerebral Valley、DoraHacks、VisionDevCamp 与 Anthropic 等各大平台的赛事排期（标注几月几号办、哪一期、所属平台与总奖池）。
   - 首页按日期倒序展示当年赛事。当年尚无收录时，首页显示最近三届往届赛事及其实际日期。旧赛事进入[往届归档](https://couplelabs.github.io/sparkhub/hackathons/archive)，历史详情与收藏不迁移地址。首页支持按届次名检索，也可按作品名、摘要和标签跨届搜索所有已建索引的作品。搜索结果、届次列表和作品详情均可收藏，画夹和导出的笔记包含作品详情与原始材料链接。结果公告日不是产品上线日。
 - **WING IV · 算法与合成美学 (Generative Symposium / 暗房特展)**
   - 探索高维隐空间、多模态意图与生成式参数化艺术（Midjourney 概念建筑、Flux.1 美学实验、Magnific 8K 超分重构、GPT-4o 沉浸式桌面等）。
 - **WING V · 灵感信源图谱 (Inspiration Source Atlas)**
   - 覆盖 App、Web、SaaS、设计系统、品牌、字体、配色、动效、设计素材、中文社区与新品及原型发现等 11 个板块的全球信源总览。
-  - 严格贯彻「真实产品 70% · 视觉案例 20% · 跨界实验 10%」巡航配比，内置核心 12 站快速筛选、巡航频次（`daily` / `weekly` / `monthly` / `on-demand`）与专业观察要点提示。
+  - 巡航目标为真实产品 70%、视觉案例 20%、跨界实验 10%，按需查阅的工具与规范不计入。提供核心 12 站快速筛选、建议巡航频次（`daily` / `weekly` / `monthly` / `on-demand`）和观察要点提示。
 
 ---
 
 ## ✨ 核心策展交互功能 (Curatorial Features)
 
 1. **全馆实时多维检索与遥测指示条 (Curatorial Telemetry Bar)**
-   - 输入关键词即时检索每日漫游、常设馆藏、黑客松、AI 特展与信源图谱五类内容；忽略大小写和首尾空格，两个搜索框同步。
-   - 命中数与当前分类筛选后的实际列表一致；「重置检索」清空关键词，保留各展区分类选择。
+   - 两个搜索框同步，忽略大小写与多余空格。多个词可以分别命中标题、摘要、标签等字段，例如「动效 分镜」和「分镜 动效」都能找到 givemotion。「稍后读」和「稍后阅读」进入同一产品专题。
+   - 展区和分类计数随检索更新。「重置检索」清空关键词及已选标签，保留当前分类、展区、视图和收藏筛选。
 2. **标签联动过滤 (Tag-based Cross-wing Filtering)**
-   - 全馆所有展品与文献中的 `#标签` 均可点击，即时聚焦特定学术领域（如 `#设计工程`、`#WebGL`、`#AI 应用`、`#Awwwards`、`#Rust`）。
+   - 全馆卡片的标签可多选，结果需同时符合全部已选标签和关键词。再次点击可移除标签。漫游详情的主题标签会带回检索页，赛事作品流还可以叠加获奖筛选。
 3. **个人策展画夹与页内收藏筛选 (Personal Curatorial Folio & Favorites Filter)**
    - 五类内容卡片均配有直观的「♡ 收藏 / ♥ 已收藏」按钮，支持在顶部「♥ 我的收藏」画夹弹窗中按类别查看和移除，亦可在主页面快捷栏一键开启「♥ 只看已收藏」页内筛选。收藏保存到当前浏览器的本地存储，刷新后恢复；存储被禁用时仅在当前页面内保留。
+   - 漫游和赛事若明确关联同一作品（如 Veil），两个入口共用收藏。旧收藏在读取时合并，下次修改时保存统一标识。同一获奖名单中的不同作品仍能分别收藏。
    - **一键导出 Markdown 策展笔记**：可从桌面或手机端下载 `.md` 文件，包含全部收藏（不受画夹当前分类影响）的类别、标题、作者/出处、摘要、标签和原站链接；文件名使用浏览器本地日期。
 4. **快捷浏览控制栏、URL 状态同步与渐进式展陈 (Quick View Bar, URL Sync & Progressive Disclosure)**
    - **展区聚焦切换**：支持在「全部展区」与单一展区（每日漫游、常设画廊、极客造物、算法美学、信源图谱）之间一键切换，避免长页面信息过载。
    - **舒适视图 / 紧凑列表切换**：支持在图文详实的社论卡片视图与高密度多列紧凑列表之间即时切换。
-   - **URL 查询参数同步**：搜索词（`q`）、当前聚焦展区（`wing`）、只看收藏（`fav`）、视图密度（`view`）与各馆子分类自动同步至 URL 查询参数，支持直接分享筛选链接或在详情页返回时恢复阅读位置。
+   - **URL 查询参数同步**。搜索词（`q`）、多选标签（重复的 `tag`）、当前聚焦展区（`wing`）、只看收藏（`fav`）、视图密度（`view`）与各馆子分类同步至 URL。分享链接可复用筛选条件，收藏内容仍取自接收者自己的浏览器。
    - **默认精简展示与按需展开**：「全部展区」默认优先呈现各馆精选条目（漫游志 6 条、常设馆藏 6 件、信源图谱 12 站），可按需展开；赛事优先展示当年索引，跨年暂无新内容时显示最近三届；完整往届可在归档查看。
 5. **深色暗房 / 浅色纸本双主题模式 (Dark & Light Theme Mode)**
    - 支持一键切换浅色「暖羊皮纸」与深色「黑曜石暗房」主题，自动同步系统 `prefers-color-scheme: dark` 偏好并持久化至 `localStorage`（`sparkhub:theme`），首屏内联脚本保障零闪烁渲染。
@@ -121,7 +122,7 @@ npm run test:e2e
 
 ## 内容维护与扩容
 
-新收录的漫游记录按批次放在 `src/content/curations/`，用稳定 ID 加入 `src/lib/data.ts` 的展示顺序。添加记录时同步收藏 ID、核实原始链接，并运行内容测试；详见[馆藏维护与架构评估](docs/catalog-maintenance.md)和[黑客松作品导入规范](docs/hackathon-project-index.md)。
+新增普通漫游详情只需在 `src/content/curations/` 中添加一份内容文件，声明批次顺序 `order`、条目 `id` 和 `detail: "article"`。开发和构建脚本自动注册批次，收藏 ID 从馆藏派生。开发服务已启动时，新增或删除文件后运行 `npm run curations`。详见[漫游收录流程](docs/curation-registration.md)、[馆藏维护与架构评估](docs/catalog-maintenance.md)和[黑客松作品导入规范](docs/hackathon-project-index.md)。
 
 ## 📄 许可与声明
 

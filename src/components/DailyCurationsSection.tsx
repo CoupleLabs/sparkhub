@@ -1,11 +1,12 @@
 "use client";
 
+import { hasTag } from "@/lib/search-query";
 import { curationDetailPath } from "@/lib/curation-details";
+import { bookmarkId, linkedCurationPath } from "@/lib/curation-targets";
 import { sourceProductDetailPath } from "@/lib/source-products";
 import { useMemo, useState } from "react";
 import { filterDailyCurations } from "@/lib/filters";
 import {
-  dailyCurations,
   CurationCategory,
   DailyCurationItem,
 } from "@/lib/data";
@@ -20,31 +21,26 @@ const filterTabs: {
   id: CurationCategory;
   label: string;
   en: string;
-  count: number;
 }[] = [
   {
     id: "all",
     label: "全部漫游",
     en: "ALL DISPATCHES",
-    count: dailyCurations.length,
   },
   {
     id: "product",
     label: "新锐器物",
     en: "PRODUCTS",
-    count: dailyCurations.filter((i) => i.category === "product").length,
   },
   {
     id: "event",
     label: "创意聚落",
     en: "EVENTS & HACKS",
-    count: dailyCurations.filter((i) => i.category === "event").length,
   },
   {
     id: "website",
     label: "独立站点与文献",
     en: "WEBSITES & ESSAYS",
-    count: dailyCurations.filter((i) => i.category === "website").length,
   },
 ];
 
@@ -74,6 +70,7 @@ interface DailyCurationsSectionProps {
   selectedTab: CurationCategory;
   onSelectTab: (tab: CurationCategory) => void;
   searchQuery?: string;
+  selectedTags: readonly string[];
   onSelectTag?: (tag: string) => void;
   likedIds?: string[];
   onToggleLike?: (id: string) => void;
@@ -90,6 +87,7 @@ export default function DailyCurationsSection({
   selectedTab,
   onSelectTab,
   searchQuery = "",
+  selectedTags,
   onSelectTag,
   likedIds = [],
   onToggleLike,
@@ -100,18 +98,21 @@ export default function DailyCurationsSection({
 }: DailyCurationsSectionProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const filteredItems = useMemo(
+  const allMatches = useMemo(
     () =>
-      filterDailyCurations(searchQuery, selectedTab, favoritesOnly, likedIds),
-    [searchQuery, selectedTab, favoritesOnly, likedIds]
+      filterDailyCurations(searchQuery, "all", favoritesOnly, likedIds, selectedTags),
+    [searchQuery, favoritesOnly, likedIds, selectedTags]
   );
 
-  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const itemsFor = (tab: CurationCategory) =>
+    tab === "all" ? allMatches : allMatches.filter(item => item.category === tab);
+  const filteredItems = itemsFor(selectedTab);
+  const searching = Boolean(searchQuery.trim() || selectedTags.length);
 
   const canCollapse =
     !forceExpanded &&
     selectedTab === "all" &&
-    !normalizedQuery &&
+    !searching &&
     !favoritesOnly &&
     filteredItems.length > INITIAL_VISIBLE_COUNT;
 
@@ -121,6 +122,9 @@ export default function DailyCurationsSection({
       : filteredItems;
 
   const isCompact = viewMode === "compact";
+  const projectParams = new URLSearchParams(curationQuery);
+  if (!projectParams.has("from")) projectParams.set("from", "home");
+  projectParams.set("entry", "daily");
 
   return (
     <section
@@ -170,7 +174,7 @@ export default function DailyCurationsSection({
                       active ? "text-accent-light" : "text-muted"
                     }`}
                   >
-                    {tab.en} [{tab.count}]
+                    {tab.en} [{itemsFor(tab.id).length}]
                   </span>
                 </button>
               );
@@ -183,7 +187,7 @@ export default function DailyCurationsSection({
           <EmptySectionState
             favoritesOnly={favoritesOnly}
             favoritesText="当前漫游志分栏中暂无已收藏的展品，点击卡片右上角「♡ 收藏」即可加入。"
-            emptyText={`暂无匹配“${searchQuery}”的每日漫游文献，请尝试切换上方分栏或清空检索词。`}
+            emptyText="暂无匹配的每日漫游文献，请尝试切换上方分栏或重置检索。"
             className="py-14 text-center text-sm text-muted bg-surface rounded-2xl border border-border mt-8"
           />
         ) : (
@@ -197,11 +201,12 @@ export default function DailyCurationsSection({
             >
               {visibleItems.map((item, idx) => {
                 const folioNumber = String(idx + 1).padStart(2, "0");
-                const isLiked = likedIds.includes(item.id);
+                const isLiked = likedIds.includes(bookmarkId(item.id));
                 const curationPath = curationDetailPath(item.id);
+                const linkedPath = linkedCurationPath(item.id);
                 const archivePath = curationPath ? curationPath + (curationQuery ? "?" + curationQuery : "")
-                  : item.id === "vexohacks-2026-wearables" ? "/hackathons/vexohacks-2026/feed"
-                  : item.id === "veil-vexohacks-prototype" ? "/hackathons/vexohacks-2026/projects/veil" : sourceProductDetailPath(item.id);
+                  : linkedPath && bookmarkId(item.id) !== item.id ? linkedPath + "?" + projectParams
+                  : linkedPath ?? sourceProductDetailPath(item.id);
 
                 return (
                   <article
@@ -302,7 +307,7 @@ export default function DailyCurationsSection({
                           {item.summary}
                         </p>
 
-                        {normalizedQuery && "sourceId" in item && item.reading && (
+                        {searching && "sourceId" in item && item.reading && (
                           <a href={item.reading.url} target="_blank" rel="noreferrer" className="relative z-10 inline-block text-sm text-accent underline underline-offset-4">读原文 · {item.reading.title} ↗</a>
                         )}
 
@@ -326,7 +331,7 @@ export default function DailyCurationsSection({
                             <TagChipButton
                               key={tag}
                               tag={tag}
-                              selected={normalizedQuery === tag.toLowerCase()}
+                              selected={hasTag(selectedTags, tag)}
                               onSelectTag={onSelectTag}
                               variant="card"
                             />

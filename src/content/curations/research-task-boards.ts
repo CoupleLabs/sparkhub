@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const taskBoardsStudies = [
+export const order = 100;
+export const curations = [
   defineSourceProduct({
     id: "todoist-board",
     issueNo: "CURATION · 50",

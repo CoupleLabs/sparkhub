@@ -1,8 +1,10 @@
 import type { DailyCurationItem } from "../../lib/data";
 
-export const siggraphAsiaCurations = [
+export const order = 210;
+export const curations = [
   {
     id: "siggraph-asia-2026-cucat",
+    detail: "article",
     issueNo: "CURATION · 82",
     category: "event",
     categoryLabel: "AI 大会论文 · 舞蹈视频运镜",
@@ -35,6 +37,7 @@ export const siggraphAsiaCurations = [
   },
   {
     id: "siggraph-asia-2026-canvascomposer",
+    detail: "article",
     issueNo: "CURATION · 81",
     category: "event",
     categoryLabel: "AI 大会分享 · 多人图像生成",
@@ -67,6 +70,7 @@ export const siggraphAsiaCurations = [
   },
   {
     id: "siggraph-asia-2026-mise-en-video",
+    detail: "article",
     issueNo: "CURATION · 87",
     category: "event",
     categoryLabel: "AI 大会论文 · 多镜头场面调度",

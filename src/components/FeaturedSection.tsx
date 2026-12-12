@@ -10,6 +10,7 @@ import { EmptySectionState, SectionExpandToggle } from "./CuratorialPrimitives";
 interface FeaturedSectionProps {
   activeCategory?: string;
   searchQuery?: string;
+  selectedTags: readonly string[];
   onSelectTag?: (tag: string) => void;
   likedIds?: string[];
   onToggleLike?: (id: string) => void;
@@ -23,6 +24,7 @@ const INITIAL_VISIBLE_COUNT = 6;
 export default function FeaturedSection({
   activeCategory = "all",
   searchQuery = "",
+  selectedTags,
   onSelectTag,
   likedIds = [],
   onToggleLike,
@@ -37,12 +39,13 @@ export default function FeaturedSection({
 
   const filteredCards = useMemo(
     () =>
-      filterFeaturedCards(searchQuery, activeCategory, favoritesOnly, likedIds),
-    [searchQuery, activeCategory, favoritesOnly, likedIds]
+      filterFeaturedCards(searchQuery, activeCategory, favoritesOnly, likedIds, selectedTags),
+    [searchQuery, activeCategory, favoritesOnly, likedIds, selectedTags]
   );
 
   const canCollapse =
     !forceExpanded &&
+    !selectedTags.length &&
     activeCategory === "all" &&
     !normalizedQuery &&
     !favoritesOnly &&
@@ -109,7 +112,7 @@ export default function FeaturedSection({
                   onToggleLike={onToggleLike}
                   onSelectCard={(item) => setSelectedCard(item)}
                   onSelectTag={onSelectTag}
-                  activeSearchQuery={searchQuery}
+                  selectedTags={selectedTags}
                   compact={isCompact}
                 />
               ))}

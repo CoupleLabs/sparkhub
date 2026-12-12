@@ -1,8 +1,10 @@
 import type { DailyCurationItem } from "../../lib/data";
 
-export const giveMotionCurations = [
+export const order = 310;
+export const curations = [
   {
     id: "givemotion-render-parts",
+    detail: "article",
     issueNo: "CURATION · 94",
     category: "website",
     categoryLabel: "开源工具 · 动效审片",

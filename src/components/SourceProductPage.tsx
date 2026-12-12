@@ -48,7 +48,7 @@ export default function SourceProductPage({ product, source }: { product: Source
           <h2 className="font-editorial text-2xl font-bold">产品怎么用</h2>
           <p className="mt-3 leading-8 text-secondary">{product.summary}</p>
           <ul aria-label="产品标签" className="mt-4 flex flex-wrap gap-2">
-            {product.tags.map(tag => <li key={tag}><Link href={`/catalog?q=${encodeURIComponent(tag)}`} className="text-sm text-secondary underline decoration-border underline-offset-4 hover:text-accent">#{tag}</Link></li>)}
+            {product.tags.map(tag => <li key={tag}><Link href={`/catalog?tag=${encodeURIComponent(tag)}`} className="text-sm text-secondary underline decoration-border underline-offset-4 hover:text-accent">#{tag}</Link></li>)}
           </ul>
         </section>
         <section className={styles.notes}>

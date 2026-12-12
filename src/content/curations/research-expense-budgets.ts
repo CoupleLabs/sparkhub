@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const expenseBudgetsStudies = [
+export const order = 170;
+export const curations = [
   defineSourceProduct({
     id: "actual-envelope",
     screenshot: {

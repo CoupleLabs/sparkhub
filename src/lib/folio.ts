@@ -7,6 +7,7 @@ import {
 import { allHackathonProducts } from "./hackathons";
 import { sourceProductDetailPath, productSources, sourcePath } from "./source-products";
 import { curationDetailPath } from "./curation-details";
+import { bookmarkId, linkedCurationPath } from "./curation-targets";
 import { inspirationSources } from "./sources";
 
 export interface FolioItem {
@@ -28,7 +29,7 @@ export const DEFAULT_SITE_URL =
 
 export function getFolioItems(likedIds: readonly string[], projects: readonly SearchableProject[] = []): FolioItem[] {
   if (likedIds.length === 0) return [];
-  const likedSet = new Set(likedIds);
+  const likedSet = new Set(likedIds.map(bookmarkId));
   const list: FolioItem[] = [];
 
   featuredCards.forEach((c) => {
@@ -49,9 +50,11 @@ export function getFolioItems(likedIds: readonly string[], projects: readonly Se
   });
 
   dailyCurations.forEach((d) => {
-    if (likedSet.has(d.id)) {
+    const id = bookmarkId(d.id);
+    // Prefer the indexed project. Keep the editorial link usable while its index is offline.
+    if (likedSet.has(id) && (id === d.id || !projects.some(project => project.path === id))) {
       list.push({
-        id: d.id,
+        id,
         type: "daily",
         typeLabel: "每日漫游",
         catalogNo: d.issueNo,
@@ -60,7 +63,7 @@ export function getFolioItems(likedIds: readonly string[], projects: readonly Se
         summary: d.summary,
         tags: d.tags,
         href: d.href,
-        detailPath: curationDetailPath(d.id) ?? sourceProductDetailPath(d.id),
+        detailPath: curationDetailPath(d.id) ?? linkedCurationPath(d.id) ?? sourceProductDetailPath(d.id),
         accent: d.accent,
       });
     }

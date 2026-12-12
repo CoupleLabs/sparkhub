@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const podcastPlayersStudies = [
+export const order = 130;
+export const curations = [
   defineSourceProduct({
     id: "antennapod-queue",
     screenshot: {

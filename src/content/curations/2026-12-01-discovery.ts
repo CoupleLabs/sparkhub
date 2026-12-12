@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const discoveryCurations = [
+export const order = 50;
+export const curations = [
   defineSourceProduct({
     id: "bg-be-gone",
     galleryUrl: "https://github.com/cristeigabriela/bg-be-gone/blob/HEAD/media/single.png",

@@ -1,34 +1,20 @@
 "use client";
 
-import {
-  aiContestCards,
-  dailyCurations,
-  featuredCards,
-} from "@/lib/data";
-import { inspirationSources } from "@/lib/sources";
-import { ViewDensityMode, WingId } from "@/lib/filters";
+import type { ViewDensityMode, WingId } from "@/lib/filters";
+import type { SearchTelemetryStats } from "@/lib/useExhibitionFilters";
 
-const getWingTabs = (editionCount: number): { id: WingId; label: string; count: number }[] => [
-  {
-    id: "all",
-    label: "全部展区",
-    count:
-      dailyCurations.length +
-      featuredCards.length +
-      editionCount +
-      aiContestCards.length +
-      inspirationSources.length,
-  },
-  { id: "daily-curations", label: "01 每日漫游", count: dailyCurations.length },
-  { id: "featured", label: "02 常设画廊", count: featuredCards.length },
-  { id: "hackathons", label: "03 极客造物", count: editionCount },
-  { id: "ai-contests", label: "04 算法美学", count: aiContestCards.length },
-  { id: "sources", label: "05 信源图谱", count: inspirationSources.length },
+const getWingTabs = (stats: SearchTelemetryStats): { id: WingId; label: string; count: number }[] => [
+  { id: "all", label: "全部展区", count: stats.total },
+  { id: "daily-curations", label: "01 每日漫游", count: stats.dailyCount },
+  { id: "featured", label: "02 常设画廊", count: stats.featuredCount },
+  { id: "hackathons", label: "03 极客造物", count: stats.hackathonCount },
+  { id: "ai-contests", label: "04 算法美学", count: stats.aiCount },
+  { id: "sources", label: "05 信源图谱", count: stats.sourceCount },
 ];
 
 interface QuickViewToolbarProps {
   activeWing: WingId;
-  editionCount: number;
+  stats: SearchTelemetryStats;
   onSelectWing: (wing: WingId) => void;
   favoritesOnly: boolean;
   onToggleFavoritesOnly: () => void;
@@ -39,7 +25,7 @@ interface QuickViewToolbarProps {
 
 export default function QuickViewToolbar({
   activeWing,
-  editionCount,
+  stats,
   onSelectWing,
   favoritesOnly,
   onToggleFavoritesOnly,
@@ -58,7 +44,7 @@ export default function QuickViewToolbar({
           <span className="text-[11px] font-mono-meta text-muted mr-1.5 shrink-0 hidden sm:inline">
             展区聚焦：
           </span>
-          {getWingTabs(editionCount).map((tab) => {
+          {getWingTabs(stats).map((tab) => {
             const active = activeWing === tab.id;
             return (
               <button

@@ -1,5 +1,6 @@
 "use client";
 
+import { hasTag } from "@/lib/search-query";
 import Link from "next/link";
 import { productSources, sourcePath } from "@/lib/source-products";
 import { useMemo, useState } from "react";
@@ -7,7 +8,6 @@ import {
   coreSources,
   inspirationSources,
   sourceSections,
-  SourceSectionId,
   dietMeta,
 } from "@/lib/sources";
 import { filterSources, SourceFilter } from "@/lib/filters";
@@ -18,23 +18,11 @@ import {
   TagChipButton,
 } from "./CuratorialPrimitives";
 
-const sectionSourceCounts: Record<SourceSectionId, number> = (() => {
-  const counts = {} as Record<SourceSectionId, number>;
-  sourceSections.forEach((sec) => {
-    counts[sec.id] = 0;
-  });
-  inspirationSources.forEach((source) => {
-    source.sections.forEach((secId) => {
-      counts[secId] = (counts[secId] ?? 0) + 1;
-    });
-  });
-  return counts;
-})();
-
 interface SourceAtlasSectionProps {
   selectedSection: SourceFilter;
   onSelectSection: (section: SourceFilter) => void;
   searchQuery?: string;
+  selectedTags: readonly string[];
   onSelectTag?: (tag: string) => void;
   likedIds?: string[];
   onToggleLike?: (id: string) => void;
@@ -49,6 +37,7 @@ export default function SourceAtlasSection({
   selectedSection,
   onSelectSection,
   searchQuery = "",
+  selectedTags,
   onSelectTag,
   likedIds = [],
   onToggleLike,
@@ -58,13 +47,20 @@ export default function SourceAtlasSection({
 }: SourceAtlasSectionProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const filteredSources = useMemo(
-    () => filterSources(searchQuery, selectedSection, favoritesOnly, likedIds),
-    [searchQuery, selectedSection, favoritesOnly, likedIds]
+  const allMatches = useMemo(
+    () => filterSources(searchQuery, "all", favoritesOnly, likedIds, selectedTags),
+    [searchQuery, favoritesOnly, likedIds, selectedTags]
   );
+
+  const sourcesFor = (section: SourceFilter) =>
+    section === "all" ? allMatches : allMatches.filter(source =>
+      section === "core" ? source.core : source.sections.includes(section)
+    );
+  const filteredSources = sourcesFor(selectedSection);
 
   const canCollapse =
     !forceExpanded &&
+    !selectedTags.length &&
     selectedSection === "all" &&
     !searchQuery.trim() &&
     !favoritesOnly &&
@@ -108,7 +104,7 @@ export default function SourceAtlasSection({
               </span>
             </h2>
             <p className="text-sm text-secondary max-w-[760px] leading-relaxed">
-              严格贯彻「真实产品 70% · 视觉案例 20% · 跨界实验 10%」审美配比，涵盖上线 App 流程、SaaS 复杂后台、官方设计系统与高质量设计资产的完整巡航罗盘。
+              巡航目标为真实产品 70%、视觉案例 20%、跨界实验 10%。从 App 流程到 SaaS 后台，按需查阅的工具与设计规范不计入配比。
             </p>
           </div>
 
@@ -146,7 +142,7 @@ export default function SourceAtlasSection({
           >
             <span>全部信源</span>
             <span className="text-[10px] font-mono-meta opacity-70">
-              [{inspirationSources.length}]
+              [{allMatches.length}]
             </span>
           </button>
 
@@ -162,13 +158,13 @@ export default function SourceAtlasSection({
           >
             <span>★ 核心 {coreSources.length} 站</span>
             <span className="text-[10px] font-mono-meta opacity-80">
-              [{coreSources.length}]
+              [{sourcesFor("core").length}]
             </span>
           </button>
 
           {sourceSections.map((sec) => {
             const active = selectedSection === sec.id;
-            const count = sectionSourceCounts[sec.id] ?? 0;
+            const count = sourcesFor(sec.id).length;
 
             return (
               <button
@@ -218,7 +214,7 @@ export default function SourceAtlasSection({
           <EmptySectionState
             favoritesOnly={favoritesOnly}
             favoritesText="灵感信源图谱中暂无已收藏站点，点击站点卡片右上角的「♡ 收藏」即可加入。"
-            emptyText={`暂无匹配“${searchQuery}”的灵感信源，请尝试切换上方类别或重置搜索词。`}
+            emptyText="暂无匹配的灵感信源，请尝试切换上方类别或重置检索。"
           />
         ) : (
           <>
@@ -303,6 +299,7 @@ export default function SourceAtlasSection({
                           <TagChipButton
                             key={f}
                             tag={f}
+                            selected={hasTag(selectedTags, f)}
                             onSelectTag={onSelectTag}
                             variant="light"
                           />

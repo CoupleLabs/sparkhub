@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const brainstormingStudies = [
+export const order = 180;
+export const curations = [
   defineSourceProduct({
     id: "figjam-voting",
     issueNo: "CURATION · 76",

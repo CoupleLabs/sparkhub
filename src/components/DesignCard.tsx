@@ -1,5 +1,6 @@
 "use client";
 
+import { hasTag } from "@/lib/search-query";
 import { DesignCard as DesignCardType } from "@/lib/data";
 
 const tagColors: Record<string, string> = {
@@ -15,7 +16,7 @@ interface DesignCardProps {
   onToggleLike?: (id: string) => void;
   onSelectCard?: (card: DesignCardType) => void;
   onSelectTag?: (tag: string) => void;
-  activeSearchQuery?: string;
+  selectedTags: readonly string[];
   compact?: boolean;
 }
 
@@ -25,11 +26,10 @@ export default function DesignCard({
   onToggleLike,
   onSelectCard,
   onSelectTag,
-  activeSearchQuery = "",
+  selectedTags,
   compact = false,
 }: DesignCardProps) {
   const isWide = !compact && card.featuredSpan === "wide";
-  const normalizedSearch = activeSearchQuery.trim().toLowerCase();
 
   return (
     <article
@@ -116,10 +116,11 @@ export default function DesignCard({
           {/* Tags */}
           <div className="relative z-10 flex flex-wrap gap-1.5">
             {card.tags.map((tag) => {
-              const isSelected = normalizedSearch === tag.label.toLowerCase();
+              const isSelected = hasTag(selectedTags, tag.label);
               return (
                 <button
                   key={tag.label}
+                  aria-pressed={isSelected}
                   type="button"
                   onClick={() => {
                     if (!onSelectTag) return;

@@ -1,8 +1,10 @@
 import type { DailyCurationItem } from "../../lib/data";
 
-export const callableLipsyncCurations = [
+export const order = 270;
+export const curations = [
   {
     id: "callable-lipsync",
+    detail: "article",
     issueNo: "CURATION · 90",
     category: "product",
     categoryLabel: "创作工具 · 语音角色",

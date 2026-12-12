@@ -1,6 +1,7 @@
 import type { DailyCurationItem } from "../../lib/data";
 
-export const creativeWorkflowCurations = [
+export const order = 30;
+export const curations = [
   {
     id: "aie-code-2026-artcraft-workbenches",
     issueNo: "CURATION · 24",

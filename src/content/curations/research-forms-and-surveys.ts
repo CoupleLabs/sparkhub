@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const formStudies = [
+export const order = 110;
+export const curations = [
   defineSourceProduct({
     id: "tally-forms",
     issueNo: "CURATION · 54",

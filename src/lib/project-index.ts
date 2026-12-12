@@ -1,3 +1,5 @@
+import { matchesKeywords } from "./search-query";
+
 export interface ProjectPreview {
   path: string;
   alt: string;
@@ -45,15 +47,21 @@ export interface SearchableProject {
 export const editionPath = (id: string) => `/hackathons/${id}`;
 export const editionFeedPath = (id: string) => `${editionPath(id)}/feed`;
 export const projectPath = (id: string, slug: string) => `${editionPath(id)}/projects/${slug}`;
+
+type EditionTags = string | readonly string[];
+function selectedTags(tags: EditionTags) {
+  return [...new Set((typeof tags === "string" ? [tags] : tags).filter(Boolean))];
+}
+
 export function filterProjectSummaries<T extends Omit<ProjectRecord, "takeaway" | "sourceUrl">>(
-  projects: readonly T[], query: string, tag: string, winnersOnly: boolean,
+  projects: readonly T[], query: string, tags: EditionTags, winnersOnly: boolean,
 ) {
-  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  return projects.filter(project => {
-    const searchable = [project.name, project.summary, ...project.tags, project.award?.label].join(" ").toLowerCase();
-    return (!tag || project.tags.includes(tag)) && (!winnersOnly || !!project.award) &&
-      words.every(word => searchable.includes(word));
-  });
+  const selected = selectedTags(tags);
+  return projects.filter(project =>
+    (!winnersOnly || !!project.award) &&
+    selected.every(tag => project.tags.includes(tag)) &&
+    matchesKeywords(query, [project.name, project.summary, ...project.tags, project.award?.label ?? ""])
+  );
 }
 export function relatedProjects(editions: ProjectEdition[], editionId: string, project: ProjectRecord) {
   return editions.flatMap(edition => edition.projects.flatMap(candidate => {
@@ -62,10 +70,12 @@ export function relatedProjects(editions: ProjectEdition[], editionId: string, p
     return shared.length ? [{ editionId: edition.id, project: candidate, shared }] : [];
   })).sort((a, b) => b.shared.length - a.shared.length).slice(0, 4);
 }
-export function editionFilterQuery(query: string, tag: string, winnersOnly: boolean) {
+export function editionFilterQuery(query: string, tags: EditionTags, winnersOnly: boolean) {
   const params = new URLSearchParams();
   if (query) params.set("q", query.slice(0, 100));
-  if (tag) params.set("tag", tag.slice(0, 40));
+  for (const tag of selectedTags(tags)) {
+    if (tag.length <= 40 && tag.trim() === tag) params.append("tag", tag);
+  }
   if (winnersOnly) params.set("award", "1");
   return params.toString();
 }
@@ -90,6 +100,5 @@ export function homeCompetitionEditions(editions: ProjectEditionSummary[], year:
 }
 
 export function matchEditionTitle<T extends Pick<ProjectEditionSummary, "name">>(editions: readonly T[], query: string) {
-  const search = query.trim().toLowerCase();
-  return editions.filter(entry => entry.name.toLowerCase().includes(search));
+  return editions.filter(entry => matchesKeywords(query, [entry.name]));
 }

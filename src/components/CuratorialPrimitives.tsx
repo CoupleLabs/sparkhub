@@ -78,7 +78,7 @@ interface TagChipButtonProps {
 export function TagChipButton({
   tag,
   onSelectTag,
-  selected = false,
+  selected,
   variant = "card",
 }: TagChipButtonProps) {
   const handleClick = () => {
@@ -89,8 +89,9 @@ export function TagChipButton({
     return (
       <button
         type="button"
+        aria-pressed={selected}
         onClick={handleClick}
-        className="text-[10px] font-mono-meta px-2 py-0.5 rounded bg-white/10 text-white/75 hover:bg-white hover:text-darkroom transition-colors cursor-pointer"
+        className="text-[10px] font-mono-meta px-2 py-0.5 rounded bg-white/10 text-white/75 aria-pressed:bg-white aria-pressed:text-darkroom hover:bg-white hover:text-darkroom transition-colors cursor-pointer"
       >
         #{tag}
       </button>
@@ -101,6 +102,7 @@ export function TagChipButton({
     return (
       <button
         type="button"
+        aria-pressed={selected}
         onClick={handleClick}
         className="text-[10px] font-mono-meta px-2 py-0.5 rounded bg-surface text-muted hover:bg-dark hover:text-surface transition-colors cursor-pointer border border-border/60"
       >
@@ -113,8 +115,9 @@ export function TagChipButton({
     return (
       <button
         type="button"
+        aria-pressed={selected}
         onClick={handleClick}
-        className="text-[10px] font-mono-meta px-2 py-0.5 rounded bg-bg-light text-secondary hover:bg-dark hover:text-surface transition-colors cursor-pointer"
+        className="text-[10px] font-mono-meta px-2 py-0.5 rounded bg-bg-light text-secondary aria-pressed:bg-dark aria-pressed:text-surface hover:bg-dark hover:text-surface transition-colors cursor-pointer"
       >
         #{tag}
       </button>
@@ -125,6 +128,7 @@ export function TagChipButton({
     return (
       <button
         type="button"
+        aria-pressed={selected}
         onClick={handleClick}
         className="text-xs font-mono-meta px-2.5 py-1 rounded-full bg-bg-card text-secondary hover:bg-dark hover:text-surface transition-colors cursor-pointer border border-border"
       >
@@ -136,6 +140,7 @@ export function TagChipButton({
   return (
     <button
       type="button"
+      aria-pressed={selected}
       onClick={handleClick}
       className={`text-[11px] font-mono-meta px-2 py-0.5 rounded transition-colors cursor-pointer ${
         selected

@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const imageDeliveryCurations = [
+export const order = 200;
+export const curations = [
   defineSourceProduct({
     id: "offlaneai-bg-refine", issueNo: "CURATION · 83", name: "OfflaneAI",
     sourceId: "show-hn", topicId: "image-workflows", accent: "green",

@@ -125,7 +125,9 @@ test("featured navigation, modal bookmarks, backdrop and tag search still work",
   await (await revealDailyOpener(page)).click();
   await dialog.getByRole("button", { name: "#Awwwards", exact: true }).click();
   await expect(dialog).toHaveCount(0);
-  await expect(page.getByRole("textbox", { name: "全馆检索", exact: true })).toHaveValue("Awwwards");
+  await expect(page.getByRole("textbox", { name: "全馆检索", exact: true })).toHaveValue("");
+  await expect(page.getByRole("button", { name: "移除标签 Awwwards" })).toBeVisible();
+  await expect(page).toHaveURL(/\?tag=Awwwards/);
 });
 
 for (const viewport of [{ width: 390, height: 667 }, { width: 320, height: 568 }]) {

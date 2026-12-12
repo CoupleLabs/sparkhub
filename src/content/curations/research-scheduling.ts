@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const schedulingStudies = [
+export const order = 150;
+export const curations = [
   defineSourceProduct({
     id: "google-calendar-bookings",
     issueNo: "CURATION · 67",

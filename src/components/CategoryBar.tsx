@@ -8,6 +8,7 @@ interface CategoryBarProps {
   activeCategory?: string;
   onSelectCategory?: (id: string) => void;
   searchQuery?: string;
+  selectedTags: readonly string[];
   favoritesOnly?: boolean;
   likedIds?: string[];
 }
@@ -16,6 +17,7 @@ export default function CategoryBar({
   activeCategory = "all",
   onSelectCategory,
   searchQuery = "",
+  selectedTags,
   favoritesOnly = false,
   likedIds = [],
 }: CategoryBarProps) {
@@ -24,14 +26,15 @@ export default function CategoryBar({
       searchQuery,
       "all",
       favoritesOnly,
-      likedIds
+      likedIds,
+      selectedTags
     );
     const counts: Record<string, number> = { all: matchingAll.length };
     matchingAll.forEach((card) => {
       counts[card.categoryId] = (counts[card.categoryId] ?? 0) + 1;
     });
     return counts;
-  }, [searchQuery, favoritesOnly, likedIds]);
+  }, [searchQuery, favoritesOnly, likedIds, selectedTags]);
 
   return (
     <section

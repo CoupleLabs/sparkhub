@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const brainstormingCurations = [
+export const order = 40;
+export const curations = [
   defineSourceProduct({
     id: "spike-notes", issueNo: "CURATION · 41", name: "Spike Notes",
     sourceId: "product-hunt-daily", topicId: "brainstorming", accent: "accent",
