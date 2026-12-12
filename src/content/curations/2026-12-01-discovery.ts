@@ -4,7 +4,13 @@ export const order = 50;
 export const curations = [
   defineSourceProduct({
     id: "bg-be-gone",
-    galleryUrl: "https://github.com/cristeigabriela/bg-be-gone/blob/HEAD/media/single.png",
+    screenshot: {
+      file: "bg-be-gone",
+      alt: "bg-be-gone 单图界面，左侧设置透明背景，右侧并排比较原图与抠图结果",
+      credit: "bg-be-gone contributors · MIT",
+      url: "https://github.com/cristeigabriela/bg-be-gone/blob/a3dbbe9a01fa6b4c095dedc0d48c2c4becf0bb91/media/single.png",
+      licenseUrl: "https://github.com/cristeigabriela/bg-be-gone/blob/a3dbbe9a01fa6b4c095dedc0d48c2c4becf0bb91/LICENSE",
+    },
     topicId: "image-workflows",
     strength: "自动分割后保留可编辑蒙版，适合一批素材中的边缘返修。",
     tradeoff: "遇到细发丝或透明边缘，仍需为人工修整留出时间。",

@@ -2,6 +2,7 @@
 
 import { hasTag } from "@/lib/search-query";
 import { DesignCard as DesignCardType } from "@/lib/data";
+import type { ViewDensityMode } from "@/lib/filters";
 
 const tagColors: Record<string, string> = {
   accent: "bg-accent-light text-accent border-accent/25 hover:bg-accent hover:text-white",
@@ -17,7 +18,7 @@ interface DesignCardProps {
   onSelectCard?: (card: DesignCardType) => void;
   onSelectTag?: (tag: string) => void;
   selectedTags: readonly string[];
-  compact?: boolean;
+  viewMode?: ViewDensityMode;
 }
 
 export default function DesignCard({
@@ -27,9 +28,11 @@ export default function DesignCard({
   onSelectCard,
   onSelectTag,
   selectedTags,
-  compact = false,
+  viewMode = "comfort",
 }: DesignCardProps) {
-  const isWide = !compact && card.featuredSpan === "wide";
+  const compact = viewMode === "compact";
+  const gallery = viewMode === "gallery";
+  const isWide = viewMode === "comfort" && card.featuredSpan === "wide";
 
   return (
     <article
@@ -38,7 +41,7 @@ export default function DesignCard({
       }`}
     >
       {/* Top Archival Placard Header */}
-      <div className="flex items-center justify-between px-5 py-2.5 border-b border-border bg-bg-light/75 text-[10px] font-mono-meta text-muted">
+      {!gallery && <div className="flex items-center justify-between px-5 py-2.5 border-b border-border bg-bg-light/75 text-[10px] font-mono-meta text-muted">
         <div className="flex items-center gap-2">
           <span className="text-accent font-semibold">◆</span>
           <span className="text-dark font-medium">{card.catalogNo}</span>
@@ -51,12 +54,12 @@ export default function DesignCard({
         <span>
           {card.medium}{card.year && ` · ${card.year}`}
         </span>
-      </div>
+      </div>}
 
       {/* Artistic Generative Canvas */}
       <div
         className={`relative w-full ${
-          compact
+          gallery ? "aspect-[4/3] [&_svg]:w-3/4 [&_svg]:h-auto" : compact
             ? "h-[150px]"
             : isWide
               ? "h-[260px] sm:h-[280px]"
@@ -65,8 +68,8 @@ export default function DesignCard({
       >
         {/* Inner gallery mat border & corner crosshairs */}
         <div className="absolute inset-3.5 border border-white/20 rounded-xl pointer-events-none" />
-        <span className="absolute top-4 left-4 text-[9px] font-mono-meta text-white/45 pointer-events-none">
-          FIG. {card.id.padStart(2, "0")}
+        <span className={`absolute top-4 left-4 font-mono-meta pointer-events-none ${gallery ? "rounded bg-black/50 px-2 py-1 text-xs text-white" : "text-[9px] text-white/45"}`}>
+          {gallery ? "馆藏图案" : "FIG. " + card.id.padStart(2, "0")}
         </span>
         <span className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity text-[10px] font-mono-meta uppercase px-2.5 py-1 rounded-full bg-black/55 text-white border border-white/20 backdrop-blur-md">
           查看详情 ↗
@@ -83,7 +86,7 @@ export default function DesignCard({
       {/* Editorial Plaque Content */}
       <div
         className={`flex flex-col gap-3 ${
-          compact ? "p-4" : "p-6"
+          compact || gallery ? "p-4" : "p-6"
         } flex-1 justify-between`}
       >
         <div className="space-y-2">
@@ -103,16 +106,16 @@ export default function DesignCard({
               </button>
             </h3>
           </div>
-          <p
+          {!gallery && <p
             className={`text-xs sm:text-[13px] text-secondary leading-[1.7] ${
               compact ? "line-clamp-2" : ""
             }`}
           >
             {card.subtitle}
-          </p>
+          </p>}
         </div>
 
-        <div className="pt-3.5 mt-2 border-t border-border/80 flex items-center justify-between gap-2">
+        <div className={`flex items-center justify-between gap-2 ${gallery ? "flex-wrap [&_button]:min-h-7" : "pt-3.5 mt-2 border-t border-border/80"}`}>
           {/* Tags */}
           <div className="relative z-10 flex flex-wrap gap-1.5">
             {card.tags.map((tag) => {
@@ -159,7 +162,7 @@ export default function DesignCard({
                 {liked ? `${card.likes}+` : card.likes}
               </span>
             </button>
-            {!compact && (
+            {viewMode === "comfort" && (
               <span className="inline-flex items-center gap-1 text-xs font-mono-meta text-muted">
                 <EyeIcon />
                 {card.views}

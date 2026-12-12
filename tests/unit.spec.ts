@@ -1,4 +1,5 @@
 import { publishedCurations } from "@/lib/curation-details";
+import { backupJson, editEntry, newEntry, readEntries } from "@/lib/folio-state";
 import { findProductTopic, productTopics } from "@/lib/product-topics";
 import { matchesKeywords } from "@/lib/search-query";
 import { homeCompetitionEditions } from "@/lib/project-index";
@@ -52,6 +53,33 @@ import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 
 test.describe("Catalog & Folio unit tests", () => {
+  test("personal backups round-trip independent folders, unknown legacy dates and recent order", () => {
+    const id = "givemotion-render-parts";
+    const legacy = readEntries('["mobbin","mobbin"]', VALID_FOLIO_IDS);
+    expect(legacy[0].savedAt).toBeNull();
+    const original = [...legacy, newEntry(id, "2026-12-12T00:00:00.000Z")];
+    const updated = editEntry(original, id, { folders: ["动效", "提案", "动效"], tags: ["取材"], note: "拆解镜头切换" });
+    const restored = readEntries(backupJson(updated), VALID_FOLIO_IDS, true);
+    expect(restored.map(entry => entry.id)).toEqual([id, "mobbin"]);
+    expect(restored[0].folders).toEqual(["动效", "提案"]);
+    const next = editEntry(restored, id, { folders: ["提案"] });
+    expect(next[0]).toMatchObject({ folders: ["提案"], tags: ["取材"], note: "拆解镜头切换" });
+    expect(original[1].note).toBe("");
+    const md = buildFolioMarkdown(getFolioItems([id]), "2026-12-12", undefined, next);
+    expect(md).toContain("**策展手记**");
+    expect(md).toContain("**个人备注**：拆解镜头切换");
+    expect(md).toContain("**所属画夹**：提案");
+  });
+
+  test("backup validation rejects malformed metadata, stale IDs and ambiguous duplicates", () => {
+    const entry = newEntry("mobbin", null);
+    for (const input of ["bad json", '{"version":2,"entries":[]}', '["missing"]',
+      backupJson([entry, entry]), backupJson([{ ...entry, savedAt: "yesterday" }]),
+      backupJson([{ ...entry, note: "x".repeat(2001) }]), backupJson([{ ...entry, tags: [""] }])]) {
+      expect(() => readEntries(input, VALID_FOLIO_IDS, true)).toThrow();
+    }
+  });
+
   test("validateCuratorialCatalog passes all schema, gradient, URL, and referential integrity checks", () => {
     expect(VALID_CURATORIAL_GRADIENTS.size).toBe(CURATORIAL_GRADIENTS.length);
     expect(validateCuratorialCatalog()).toEqual([]);

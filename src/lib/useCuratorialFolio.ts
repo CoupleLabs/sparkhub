@@ -1,7 +1,8 @@
 "use client";
 
-import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
 import { bookmarkId } from "./curation-targets";
+import { backupJson, editEntry, newEntry, readEntries, type FolioEntry, type FolioPatch } from "./folio-state";
 
 const STORAGE_KEY = "sparkhub:curatorial-folio";
 const CHANGE_EVENT = "sparkhub:folio-change";
@@ -24,20 +25,27 @@ function getServerSnapshot() {
   return "[]";
 }
 
-export function parseFolioIds(snapshot: string, validIds: ReadonlySet<string>): string[] {
+function readStored(snapshot: string, validIds: ReadonlySet<string>) {
   try {
-    const parsed: unknown = JSON.parse(snapshot);
-    if (!Array.isArray(parsed)) return [];
-    const ids = new Set<string>();
-    for (const value of parsed) {
-      if (typeof value !== "string" || !validIds.has(value)) continue;
-      const canonical = bookmarkId(value);
-      ids.add(validIds.has(canonical) ? canonical : value);
-    }
-    return [...ids];
+    return readEntries(snapshot, validIds);
   } catch {
     return [];
   }
+}
+
+export function parseFolioIds(snapshot: string, validIds: ReadonlySet<string>): string[] {
+  return readStored(snapshot, validIds).map(entry => entry.id);
+}
+
+// Many cards subscribe to the same store. Parse a changed snapshot only once per provider.
+const cached = new WeakMap<ReadonlySet<string>, { snapshot: string; entries: FolioEntry[]; likedIds: string[] }>();
+function currentFolio(snapshot: string, validIds: ReadonlySet<string>) {
+  const previous = cached.get(validIds);
+  if (previous?.snapshot === snapshot) return previous;
+  const entries = readStored(snapshot, validIds);
+  const next = { snapshot, entries, likedIds: entries.map(item => item.id) };
+  cached.set(validIds, next);
+  return next;
 }
 
 function subscribe(onChange: () => void) {
@@ -52,15 +60,21 @@ function subscribe(onChange: () => void) {
   };
 }
 
-function save(ids: string[]) {
-  memorySnapshot = JSON.stringify(ids);
-  try {
-    if (ids.length) window.localStorage.setItem(STORAGE_KEY, memorySnapshot);
-    else window.localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    // Keep the current session usable when browser storage is unavailable.
-    memoryOnly = true;
+function save(entries: FolioEntry[], importing = false) {
+  // Keep untouched legacy entries in their original format until they acquire metadata.
+  const snapshot = entries.every(e => !e.savedAt && !e.note && !e.tags.length && !e.folders.length)
+    ? JSON.stringify(entries.map(item => item.id)) : backupJson(entries);
+  if (!memoryOnly || importing) {
+    try {
+      if (entries.length) window.localStorage.setItem(STORAGE_KEY, snapshot);
+      else window.localStorage.removeItem(STORAGE_KEY);
+      memoryOnly = false;
+    } catch {
+      if (importing) throw new Error("浏览器无法写入备份，原有收藏未更改");
+      memoryOnly = true;
+    }
   }
+  memorySnapshot = snapshot;
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
@@ -69,18 +83,33 @@ export function useCuratorialFolio() {
   // browser snapshot after hydration, without replacing the server-rendered tree.
   const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const validIds = useContext(BookmarkIdsContext);
-  const likedIds = useMemo(() => parseFolioIds(snapshot, validIds), [snapshot, validIds]);
+  const { likedIds, entries } = currentFolio(snapshot, validIds);
+  const latest = () => currentFolio(getSnapshot(), validIds).entries;
 
   return {
     likedIds,
+    entries,
+    memoryOnly,
+    updateEntry(id: string, patch: FolioPatch) {
+      save(editEntry(latest(), bookmarkId(id), patch));
+    },
+    exportBackup() {
+      return backupJson(latest());
+    },
+    importBackup(json: string) {
+      save(readEntries(json, validIds, true), true);
+    },
     toggleLike(value: string) {
       const id = bookmarkId(value);
       if (!validIds.has(id)) return;
-      const current = parseFolioIds(getSnapshot(), validIds);
+      const current = latest();
+      const entry = current.find(entry => entry.id === id);
+      if (entry && (entry.note || entry.folders.length || entry.tags.length) &&
+          !window.confirm("取消收藏将同时删除这件作品的个人备注、标签和全部收藏夹归属。确定继续吗？")) return;
       save(
-        current.includes(id)
-          ? current.filter((value) => value !== id)
-          : [...current, id]
+        entry
+          ? current.filter(entry => entry.id !== id)
+          : [newEntry(id, new Date().toISOString()), ...current]
       );
     },
     clearLikes() {

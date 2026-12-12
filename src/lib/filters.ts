@@ -35,7 +35,7 @@ export type WingId =
   | "ai-contests"
   | "sources";
 
-export type ViewDensityMode = "comfort" | "compact";
+export type ViewDensityMode = "comfort" | "compact" | "gallery";
 
 export interface ExhibitionFilterState {
   searchQuery: string;
@@ -91,7 +91,7 @@ export function parseFilterSearchParams(
     selectedTags: uniqueTags(params.getAll("tag")),
     activeWing: wingParam && VALID_WINGS.has(wingParam) ? wingParam : "all",
     favoritesOnly: favParam === "1" || favParam === "true",
-    viewMode: viewParam === "compact" ? "compact" : "comfort",
+    viewMode: viewParam === "compact" || viewParam === "gallery" ? viewParam : "comfort",
     dailyCategory:
       dailyParam && VALID_DAILY_CATEGORIES.has(dailyParam)
         ? dailyParam
@@ -117,7 +117,7 @@ export function serializeFilterSearchParams(
   for (const tag of uniqueTags(state.selectedTags)) params.append("tag", tag);
   if (state.activeWing !== "all") params.set("wing", state.activeWing);
   if (state.favoritesOnly) params.set("fav", "1");
-  if (state.viewMode === "compact") params.set("view", "compact");
+  if (state.viewMode !== "comfort") params.set("view", state.viewMode);
   if (state.dailyCategory !== "all") params.set("daily", state.dailyCategory);
   if (state.activeCategory !== "all") params.set("cat", state.activeCategory);
   if (state.hackathonPlatform !== "all") {

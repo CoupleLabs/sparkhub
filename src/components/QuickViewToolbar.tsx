@@ -3,6 +3,12 @@
 import type { ViewDensityMode, WingId } from "@/lib/filters";
 import type { SearchTelemetryStats } from "@/lib/useExhibitionFilters";
 
+const views = [
+  { id: "comfort", label: "舒适视图" },
+  { id: "compact", label: "紧凑列表" },
+  { id: "gallery", label: "画廊视图" },
+] as const;
+
 const getWingTabs = (stats: SearchTelemetryStats): { id: WingId; label: string; count: number }[] => [
   { id: "all", label: "全部展区", count: stats.total },
   { id: "daily-curations", label: "01 每日漫游", count: stats.dailyCount },
@@ -72,12 +78,12 @@ export default function QuickViewToolbar({
         </div>
 
         {/* Right Controls: Favorites-Only Filter + View Density Toggle */}
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
           <button
             type="button"
             aria-pressed={favoritesOnly}
             onClick={onToggleFavoritesOnly}
-            className={`inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-1 h-9 px-2 sm:px-3.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${
               favoritesOnly
                 ? "bg-accent text-white border-accent shadow-xs font-semibold"
                 : "bg-bg-light text-secondary border-border hover:border-accent hover:text-accent"
@@ -100,30 +106,21 @@ export default function QuickViewToolbar({
             aria-label="视图密度切换"
             className="inline-flex items-center p-0.5 rounded-full bg-bg-card border border-border"
           >
-            <button
-              type="button"
-              aria-pressed={viewMode === "comfort"}
-              onClick={() => onChangeViewMode("comfort")}
-              className={`h-7 px-3 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                viewMode === "comfort"
-                  ? "bg-surface text-dark shadow-2xs"
-                  : "text-muted hover:text-dark"
-              }`}
-            >
-              舒适视图
-            </button>
-            <button
-              type="button"
-              aria-pressed={viewMode === "compact"}
-              onClick={() => onChangeViewMode("compact")}
-              className={`h-7 px-3 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                viewMode === "compact"
-                  ? "bg-surface text-dark shadow-2xs"
-                  : "text-muted hover:text-dark"
-              }`}
-            >
-              紧凑列表
-            </button>
+            {views.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={viewMode === id}
+                onClick={() => onChangeViewMode(id)}
+                className={`h-8 px-1.5 sm:px-3 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                  viewMode === id
+                    ? "bg-surface text-dark shadow-2xs"
+                    : "text-secondary hover:text-dark"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
         </div>
       </div>

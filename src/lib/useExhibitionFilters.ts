@@ -94,7 +94,8 @@ export function useExhibitionFilters(likedIds: string[], editions: ReturnType<ty
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const searching = Boolean(deferredSearchQuery.trim() || selectedTags.length);
   const searchingProjects = searching || favoritesOnly;
-  const directory = useProjectDirectory(searchingProjects);
+  const browsingProjects = viewMode === "gallery" && (activeWing === "all" || activeWing === "hackathons");
+  const directory = useProjectDirectory(searchingProjects || browsingProjects);
   const matchingEditions = useMemo(() => {
     // Edition headings have no project tags or bookmarks.
     if (favoritesOnly || selectedTags.length) return [];
@@ -103,13 +104,13 @@ export function useExhibitionFilters(likedIds: string[], editions: ReturnType<ty
       : editions.featured;
   }, [editions, searching, deferredSearchQuery, selectedTags, favoritesOnly]);
   const matchingProjects = useMemo(() => {
-    if (!searchingProjects) return [];
+    if (!searchingProjects) return browsingProjects ? directory.projects ?? [] : [];
     return (directory.projects ?? []).filter(project =>
       (!favoritesOnly || likedIds.includes(project.path)) &&
       matchesTags(selectedTags, project.tags) &&
       matchesKeywords(deferredSearchQuery, [project.name, ...project.tags, project.summary])
     );
-  }, [searchingProjects, deferredSearchQuery, selectedTags, favoritesOnly, likedIds, directory.projects]);
+  }, [searchingProjects, browsingProjects, deferredSearchQuery, selectedTags, favoritesOnly, likedIds, directory.projects]);
 
   const searchStats = useMemo<SearchTelemetryStats>(() => {
     const filters = [favoritesOnly, likedIds, selectedTags] as const;

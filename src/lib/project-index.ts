@@ -37,6 +37,8 @@ export type ProjectEditionSummary = Pick<ProjectEdition, "id" | "name" | "date" 
 
 export interface SearchableProject {
   sourceUrl: string;
+  demoUrl?: string;
+  preview?: ProjectPreview;
   path: string;
   editionName: string;
   name: string;

@@ -9,8 +9,10 @@ import {
   inspirationSources,
   sourceSections,
   dietMeta,
+  cadenceMeta,
 } from "@/lib/sources";
-import { filterSources, SourceFilter } from "@/lib/filters";
+import { filterSources, SourceFilter, type ViewDensityMode } from "@/lib/filters";
+import GalleryCard from "./GalleryCard";
 import {
   BookmarkPillButton,
   EmptySectionState,
@@ -26,12 +28,13 @@ interface SourceAtlasSectionProps {
   onSelectTag?: (tag: string) => void;
   likedIds?: string[];
   onToggleLike?: (id: string) => void;
-  viewMode?: "comfort" | "compact";
+  viewMode?: ViewDensityMode;
   favoritesOnly?: boolean;
   forceExpanded?: boolean;
 }
 
 const INITIAL_VISIBLE_COUNT = 12;
+const dietAccent = { product: "accent", visual: "purple", frontier: "green", toolkit: "yellow" } as const;
 
 export default function SourceAtlasSection({
   selectedSection,
@@ -87,7 +90,7 @@ export default function SourceAtlasSection({
         {/* Section Masthead Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-border">
           <div className="space-y-2.5">
-            <div className="flex items-center gap-3 text-[11px] font-mono-meta uppercase text-muted">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono-meta uppercase text-muted">
               <span className="px-2 py-0.5 rounded bg-surface border border-border text-dark font-semibold">
                 WING V · 展馆五
               </span>
@@ -112,7 +115,7 @@ export default function SourceAtlasSection({
             <span className="text-xs font-mono-meta text-muted">
               RADAR RATIO · 巡航配比
             </span>
-            <div className="inline-flex items-center gap-2 p-1.5 rounded-full bg-surface border border-border text-[11px] font-mono-meta text-secondary">
+            <div className="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-full bg-surface border border-border text-[11px] font-mono-meta text-secondary">
               <span className="px-2 py-0.5 rounded-full bg-accent-light text-accent font-semibold">
                 70% 产品落地
               </span>
@@ -220,12 +223,34 @@ export default function SourceAtlasSection({
           <>
             <div
               className={`grid grid-cols-1 md:grid-cols-2 ${
-                isCompact ? "lg:grid-cols-4 gap-4" : "lg:grid-cols-3 gap-5"
+                viewMode === "gallery" ? "xl:grid-cols-4 gap-4" : isCompact ? "lg:grid-cols-4 gap-4" : "lg:grid-cols-3 gap-5"
               }`}
             >
               {visibleSources.map((source) => {
                 const isLiked = likedIds.includes(source.id);
                 const diet = dietMeta[source.diet];
+                const hasProducts = productSources.some(item => item.id === source.id);
+
+                if (viewMode === "gallery") {
+                  return (
+                    <GalleryCard
+                      key={source.id}
+                      accent={dietAccent[source.diet]}
+                      meta={`${source.core ? "★ 核心站 · " : ""}${diet.label} · ${cadenceMeta[source.cadence].label}`}
+                      title={hasProducts
+                        ? <Link href={sourcePath(source.id)}>{source.name}</Link>
+                        : <a href={source.url} target="_blank" rel="noreferrer">{source.name}</a>}
+                      summary={source.summary}
+                      bookmark={<BookmarkPillButton liked={isLiked} title={source.name} onToggle={() => onToggleLike?.(source.id)} variant="detail" />}
+                      tags={source.focus}
+                      selectedTags={selectedTags}
+                      onSelectTag={onSelectTag}
+                    >
+                      {hasProducts && <a href={source.url} target="_blank" rel="noreferrer">访问信源原站 ↗</a>}
+                      {source.caveat && <span className="text-xs leading-5 text-secondary">{source.caveat}</span>}
+                    </GalleryCard>
+                  );
+                }
 
                 return (
                   <div
@@ -240,7 +265,7 @@ export default function SourceAtlasSection({
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
                             <h4 className="font-editorial text-lg font-bold text-dark group-hover:text-accent transition-colors">
-                              {productSources.some(item => item.id === source.id) ? (
+                              {hasProducts ? (
                                 <Link href={sourcePath(source.id)} className="hover:underline">{source.name} <span aria-hidden="true">→</span></Link>
                               ) : source.name}
                             </h4>

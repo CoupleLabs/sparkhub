@@ -5,7 +5,9 @@ import { curationDetailPath } from "@/lib/curation-details";
 import { bookmarkId, linkedCurationPath } from "@/lib/curation-targets";
 import { sourceProductDetailPath } from "@/lib/source-products";
 import { useMemo, useState } from "react";
-import { filterDailyCurations } from "@/lib/filters";
+import { filterDailyCurations, type ViewDensityMode } from "@/lib/filters";
+import GalleryCard, { GalleryPreview } from "./GalleryCard";
+import ProductScreenshot, { screenPath } from "./ProductScreenshot";
 import {
   CurationCategory,
   DailyCurationItem,
@@ -75,12 +77,17 @@ interface DailyCurationsSectionProps {
   likedIds?: string[];
   onToggleLike?: (id: string) => void;
   onInspectDossier?: (item: DailyCurationItem) => void;
-  viewMode?: "comfort" | "compact";
+  viewMode?: ViewDensityMode;
   favoritesOnly?: boolean;
   forceExpanded?: boolean;
 }
 
 const INITIAL_VISIBLE_COUNT = 6;
+
+function mediaPriority(item: DailyCurationItem) {
+  if (!("sourceId" in item)) return 0;
+  return item.screenshot ? 2 : item.galleryUrl ? 1 : 0;
+}
 
 export default function DailyCurationsSection({
   curationQuery = "",
@@ -107,6 +114,10 @@ export default function DailyCurationsSection({
   const itemsFor = (tab: CurationCategory) =>
     tab === "all" ? allMatches : allMatches.filter(item => item.category === tab);
   const filteredItems = itemsFor(selectedTab);
+  const isGallery = viewMode === "gallery";
+  const orderedItems = isGallery
+    ? [...filteredItems].sort((a, b) => mediaPriority(b) - mediaPriority(a))
+    : filteredItems;
   const searching = Boolean(searchQuery.trim() || selectedTags.length);
 
   const canCollapse =
@@ -118,8 +129,8 @@ export default function DailyCurationsSection({
 
   const visibleItems =
     canCollapse && !isExpanded
-      ? filteredItems.slice(0, INITIAL_VISIBLE_COUNT)
-      : filteredItems;
+      ? orderedItems.slice(0, INITIAL_VISIBLE_COUNT)
+      : orderedItems;
 
   const isCompact = viewMode === "compact";
   const projectParams = new URLSearchParams(curationQuery);
@@ -149,6 +160,7 @@ export default function DailyCurationsSection({
             </h2>
             <p className="text-sm text-secondary max-w-[720px] leading-relaxed">
               持续收录值得拆解的设计站点、交互案例和黑客松作品。活动在日期可核实时标明举办日；常青站点不标日期。
+              {isGallery && "画廊优先展示有截图或官方图解的条目。"}
             </p>
           </div>
 
@@ -194,7 +206,9 @@ export default function DailyCurationsSection({
           <>
             <div
               className={`grid grid-cols-1 ${
-                isCompact
+                isGallery
+                  ? "sm:grid-cols-2 xl:grid-cols-3 gap-5"
+                  : isCompact
                   ? "md:grid-cols-2 lg:grid-cols-3 gap-4"
                   : "md:grid-cols-2 gap-6"
               } pt-8`}
@@ -207,6 +221,36 @@ export default function DailyCurationsSection({
                 const archivePath = curationPath ? curationPath + (curationQuery ? "?" + curationQuery : "")
                   : linkedPath && bookmarkId(item.id) !== item.id ? linkedPath + "?" + projectParams
                   : linkedPath ?? sourceProductDetailPath(item.id);
+
+                if (isGallery) {
+                  const product = "sourceId" in item ? item : undefined;
+                  const shot = product?.screenshot;
+                  return (
+                    <GalleryCard
+                      key={item.id}
+                      preview={shot && (
+                        <GalleryPreview src={screenPath(shot.file)} title={product.name}
+                          credit={shot.credit} source={shot.url} licenseUrl={shot.licenseUrl}>
+                          <ProductScreenshot shot={shot} />
+                        </GalleryPreview>
+                      )}
+                      accent={item.accent}
+                      meta={item.categoryLabel + (item.eventDate ? " · " + item.eventDate : "")}
+                      title={archivePath
+                        ? <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${archivePath}`}>{item.title}</a>
+                        : <button type="button" onClick={() => onInspectDossier?.(item)}>{item.title}</button>}
+                      summary={item.summary}
+                      bookmark={<BookmarkPillButton liked={isLiked} title={item.title} onToggle={() => onToggleLike?.(item.id)} variant="detail" />}
+                      tags={item.tags}
+                      selectedTags={selectedTags}
+                      onSelectTag={onSelectTag}
+                    >
+                      {product?.galleryUrl && <a href={product.galleryUrl} target="_blank" rel="noreferrer">官方图解 ↗</a>}
+                      <a href={item.href} target="_blank" rel="noreferrer">{product?.actionLabel ?? item.sourceName} ↗</a>
+                      {searching && product?.reading && <a href={product.reading.url} target="_blank" rel="noreferrer">读原文 · {product.reading.title} ↗</a>}
+                    </GalleryCard>
+                  );
+                }
 
                 return (
                   <article

@@ -212,6 +212,7 @@ export default function ExhibitionClient({
 
         {(activeWing === "all" || activeWing === "hackathons") && (
           <HackathonSection
+            viewMode={viewMode}
             projectQuery={projectQuery}
             projects={matchingProjects} directory={directory} editions={matchingEditions}
             recent={editions.showingRecent} year={competitionYear}

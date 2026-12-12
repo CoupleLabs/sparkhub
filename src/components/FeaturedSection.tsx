@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { DesignCard as DesignCardType } from "@/lib/data";
-import { filterFeaturedCards } from "@/lib/filters";
+import { filterFeaturedCards, type ViewDensityMode } from "@/lib/filters";
 import DesignCard from "./DesignCard";
 import FeaturedArtworkModal from "./FeaturedArtworkModal";
 import { EmptySectionState, SectionExpandToggle } from "./CuratorialPrimitives";
@@ -14,7 +14,7 @@ interface FeaturedSectionProps {
   onSelectTag?: (tag: string) => void;
   likedIds?: string[];
   onToggleLike?: (id: string) => void;
-  viewMode?: "comfort" | "compact";
+  viewMode?: ViewDensityMode;
   favoritesOnly?: boolean;
   forceExpanded?: boolean;
 }
@@ -56,8 +56,6 @@ export default function FeaturedSection({
       ? filteredCards.slice(0, INITIAL_VISIBLE_COUNT)
       : filteredCards;
 
-  const isCompact = viewMode === "compact";
-
   return (
     <section
       id="featured"
@@ -67,7 +65,7 @@ export default function FeaturedSection({
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-8 border-b border-border">
           <div className="space-y-2.5">
-            <div className="flex items-center gap-3 text-[11px] font-mono-meta uppercase text-muted">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono-meta uppercase text-muted">
               <span className="px-2 py-0.5 rounded bg-bg-card border border-border text-dark font-semibold">
                 WING II · 展馆二
               </span>
@@ -101,7 +99,8 @@ export default function FeaturedSection({
           <>
             <div
               className={`grid grid-cols-1 md:grid-cols-2 ${
-                isCompact ? "lg:grid-cols-4 gap-4" : "lg:grid-cols-3 gap-7"
+                viewMode === "gallery" ? "xl:grid-cols-3 gap-5" :
+                  viewMode === "compact" ? "lg:grid-cols-4 gap-4" : "lg:grid-cols-3 gap-7"
               }`}
             >
               {visibleCards.map((card) => (
@@ -113,7 +112,7 @@ export default function FeaturedSection({
                   onSelectCard={(item) => setSelectedCard(item)}
                   onSelectTag={onSelectTag}
                   selectedTags={selectedTags}
-                  compact={isCompact}
+                  viewMode={viewMode}
                 />
               ))}
             </div>
