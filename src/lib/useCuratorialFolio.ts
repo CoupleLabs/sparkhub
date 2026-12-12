@@ -36,6 +36,7 @@ export const VALID_FOLIO_IDS: ReadonlySet<string> = new Set([
   "neurips-2026-videomama-plusplus",
   "elevencreative-flows-studio",
   "nodetool-storyboard-takes",
+  "qwen-svg-editable-motion",
   "color-schemer-semantic-tokens",
   "callable-lipsync",
   "excalideo-ai-edit-history",

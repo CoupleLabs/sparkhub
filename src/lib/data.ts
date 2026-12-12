@@ -1,3 +1,4 @@
+import { qwenSvgCurations } from "../content/curations/qwen-svg";
 import { nodetoolCurations } from "../content/curations/nodetool";
 import { colorSchemerCurations } from "../content/curations/color-schemer";
 import { callableLipsyncCurations } from "../content/curations/callable-lipsync";
@@ -434,6 +435,7 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...qwenSvgCurations,
   ...nodetoolCurations,
   ...colorSchemerCurations,
   ...callableLipsyncCurations,
