@@ -8,7 +8,8 @@ export const { projectEditions } = await load.import("../../src/lib/project-cata
 export const { projectPath } = await load.import("../../src/lib/project-index.ts");
 export const { validateCuratorialCatalog } = await load.import("../../src/lib/catalog-schema.ts");
 export const { curationBatches } = await load.import("../../build/curations.ts");
-const { allHackathonProducts } = await load.import("../../src/lib/hackathons.ts");
+export const { allHackathonProducts, hackathonEditions } = await load.import("../../src/lib/hackathons.ts");
+export const { aiContestCards, featuredCards } = await load.import("../../src/lib/data.ts");
 
 export const catalog = [
   ...dailyCurations.map(item => ({

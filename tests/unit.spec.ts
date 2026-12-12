@@ -1,8 +1,10 @@
-import { publishedCurations } from "@/lib/curation-details";
+import { createJiti } from "jiti";
+import { curationDetailPath, publishedCurations } from "@/lib/curation-details";
+import { bookmarkId } from "@/lib/curation-targets";
 import { backupJson, editEntry, newEntry, readEntries } from "@/lib/folio-state";
 import { findProductTopic, productTopics } from "@/lib/product-topics";
 import { matchesKeywords } from "@/lib/search-query";
-import { homeCompetitionEditions } from "@/lib/project-index";
+import { homeCompetitionEditions, projectPath } from "@/lib/project-index";
 import { projectEditions, projectEditionSummaries, searchableProjects } from "@/lib/project-catalog";
 import { editionFilterQuery, filterProjectSummaries, relatedProjects, splitCompetitionEditions } from "@/lib/project-index";
 import { test, expect } from "@playwright/test";
@@ -48,9 +50,60 @@ import {
   buildWebsiteJsonLd,
   SITE_URL,
 } from "@/lib/seo";
-import { sourceProducts, productSources } from "@/lib/source-products";
+import { sourceProducts, productSources, sourceProductPath } from "@/lib/source-products";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
+
+test.describe("related works", () => {
+  // Use Next's server-side marker outside its bundler, without changing client resolution.
+  const load = createJiti(__filename, { alias: { "server-only": require.resolve("next/dist/compiled/server-only/empty.js") } });
+  const { relatedWorks }: typeof import("@/lib/related-works") = load("../src/lib/related-works");
+  const figma = (slug: string) => projectPath("figma-make-a-thon-mar-2026", slug);
+  const ids = (id: string) => relatedWorks(id).recommendations.map(item => item.id);
+
+  test("the seven projects without shared tags have reviewed matches or an intentional gap", () => {
+    const archive = projectPath("ai-creativity-awards-2026", "hallucinations-of-the-unseen");
+    const tekton = projectPath("claude-opus-48-build-day-2026", "tekton");
+    const moon = projectPath("apple-design-awards-2026", "moonlitt");
+    expect(ids(archive)).toContain(tekton);
+    expect(ids(tekton)).toContain(archive);
+    expect(relatedWorks(tekton).recommendations[0].reason).toContain("来源追溯 / 来源可追溯");
+    expect(relatedWorks(moon)).toMatchObject({ recommendations: [], sharedProjects: [] });
+    expect(ids(figma("common-thread"))).toEqual(["excalidraw", "figjam-voting", "kinopio"]);
+    expect(ids(figma("duet-booth"))).toEqual(["siggraph-asia-2026-canvascomposer"]);
+    expect(ids(figma("tokyo"))).toEqual([projectPath("ai-film-frontiers-2026", "but")]);
+    expect(ids(figma("reframe-it"))).toEqual(["ultramock"]);
+  });
+
+  test("editorial choices precede topics, then specific techniques", () => {
+    expect(ids("excalidraw").slice(0, 2)).toEqual([figma("common-thread"), "figjam-voting"]);
+    expect(ids("ultramock")[0]).toBe(figma("reframe-it"));
+    expect(ids("penpot-inspect")).toEqual(["zeplin-version-diff", "figma-dev-mode", "color-schemer-semantic-tokens"]);
+    expect(relatedWorks("penpot-inspect").recommendations[2].reason).toBe("共同手法 · 设计交付");
+  });
+
+  test("all routes retain originals and shared-tag destinations with one link per bookmark", () => {
+    const veil = projectPath("vexohacks-2026", "veil");
+    expect(relatedWorks("veil-vexohacks-prototype")).toEqual(relatedWorks(veil));
+    expect(ids(veil)[0]).toBe(projectPath("genai-zurich-2026", "gocalma-redact"));
+    const originals = new Map<string, string>();
+    for (const item of sourceProducts) originals.set(sourceProductPath(item), item.href);
+    for (const item of publishedCurations) originals.set(curationDetailPath(item.id)!, item.href);
+    for (const item of searchableProjects) originals.set(item.path, item.sourceUrl);
+    for (const id of [...sourceProducts.map(item => item.id), ...publishedCurations.map(item => item.id), ...searchableProjects.map(item => item.path)]) {
+      const { recommendations, sharedProjects } = relatedWorks(id);
+      const all = [...recommendations, ...sharedProjects];
+      const keys = all.map(item => bookmarkId(item.id));
+      expect(new Set([bookmarkId(id), ...keys]).size, id).toBe(keys.length + 1);
+      expect(all.every(item => item.reason && originals.get(item.path) === item.source), id).toBe(true);
+    }
+    for (const edition of projectEditions) for (const project of edition.projects) {
+      const { recommendations, sharedProjects } = relatedWorks(projectPath(edition.id, project.slug));
+      const legacy = relatedProjects(projectEditions, edition.id, project).map(item => projectPath(item.editionId, item.project.slug));
+      expect(sharedProjects.map(item => item.path)).toEqual(legacy.filter(path => !recommendations.some(item => item.path === path)));
+    }
+  });
+});
 
 test.describe("Catalog & Folio unit tests", () => {
   test("personal backups round-trip independent folders, unknown legacy dates and recent order", () => {

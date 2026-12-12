@@ -60,6 +60,8 @@ SparkHub 是一座专注于数字界面美学、先锋创客实验与生成式�
    - 常设馆藏灯箱支持左右方向键切换，小屏下正文可滚动，顶部导航和关闭按钮始终可见。
 8. **灵感漫步 (Serendipity Roulette)**
    - 顶部导航栏从每日漫游与 AI 特展随机抽选，不会把已归档的赛事重新带回首页推荐。
+9. **跨展区延伸阅读**
+   - 漫游、产品与赛事作品详情按编辑关联、专题、具体手法和相近标签提供对照，附比较理由及原始材料。关联不足时留空，详见[七件作品的复核记录](docs/related-works.md)。
 
 ---
 
@@ -124,6 +126,8 @@ npm run test:e2e
 ## 内容维护与扩容
 
 先用[信源巡查与候选审核](docs/editor-inbox.md)收集待核实线索。编辑工作文件保存在本地 `.sparkhub/`，静态构建只读取正式馆藏。
+
+用 `npm run --silent evidence -- queue` 查看待复查来源，按[证据维护指南](docs/evidence-review.md)区分网络响应和人工核验、保存获准使用的材料并校验副本。命令不会自动更改或下架馆藏。
 
 新增普通漫游详情只需在 `src/content/curations/` 中添加一份内容文件，声明批次顺序 `order`、条目 `id` 和 `detail: "article"`。开发和构建脚本自动注册批次，收藏 ID 从馆藏派生。开发服务已启动时，新增或删除文件后运行 `npm run curations`。详见[漫游收录流程](docs/curation-registration.md)、[馆藏维护与架构评估](docs/catalog-maintenance.md)和[黑客松作品导入规范](docs/hackathon-project-index.md)。
 

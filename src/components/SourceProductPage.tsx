@@ -1,3 +1,6 @@
+import RelatedWorks from "./RelatedWorks";
+import { relatedWorks } from "@/lib/related-works";
+import { bookmarkId } from "@/lib/curation-targets";
 import ProjectSpread from "./ProjectSpread";
 import styles from "./gallery.module.css";
 import ProductReading from "./ProductReading";
@@ -12,11 +15,9 @@ import SourceNavigation from "./SourceNavigation";
 
 export default function SourceProductPage({ product, source }: { product: SourceProduct; source: InspirationSource }) {
   const topic = productTopics.find(item => item.id === product.topicId)!;
-  const related = sourceProducts.filter(item => item.id !== product.id)
-    .map(item => ({ item, shared: product.tags.filter(tag => item.tags.includes(tag)) }))
-    .filter(({ item, shared }) => item.topicId === product.topicId || shared.length > 0)
-    .sort((a, b) => b.shared.length - a.shared.length).slice(0, 4);
-  const siblings = sourceProducts.filter(item => item.sourceId === source.id && item.id !== product.id && !related.some(entry => entry.item.id === item.id));
+  const related = relatedWorks(product.id);
+  const shown = new Set([bookmarkId(product.id), ...related.recommendations.map(item => item.id)]);
+  const siblings = sourceProducts.filter(item => item.sourceId === source.id && !shown.has(bookmarkId(item.id)));
   const shot = product.screenshot;
   const plate = shot ? (
     <figure>
@@ -64,12 +65,9 @@ export default function SourceProductPage({ product, source }: { product: Source
           <ProductReading product={product} />
         </section>}
       </article>
+      <RelatedWorks {...related} />
       <section className="mt-6 rounded-2xl bg-darkroom p-6 text-darkroom-fg">
         <Link href={topicPath(topic.id)} className="font-editorial text-2xl hover:underline">{topic.title} · 同类产品对比 →</Link>
-        <ul className="mt-4 space-y-3 text-sm">{related.map(({ item, shared }) => <li key={item.id}>
-          <Link href={sourceProductPath(item)} className="hover:underline"><strong>{item.name}</strong> · {item.tagline}</Link>
-          <span className="mt-1 block text-xs text-white/65">{shared.length ? "共同标签 · " + shared.join(" / ") : "同一专题 · " + topic.title}</span>
-        </li>)}</ul>
       </section>
       {siblings.length > 0 && <section className="mt-8 border-t border-border pt-5">
         <h2 className="text-sm font-medium text-secondary">来自{source.name}的其他产品</h2>

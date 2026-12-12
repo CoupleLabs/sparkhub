@@ -1,3 +1,5 @@
+import { relatedWorks } from "@/lib/related-works";
+import RelatedWorks from "@/components/RelatedWorks";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SourceNavigation from "@/components/SourceNavigation";
@@ -64,6 +66,7 @@ export default async function CurationDetailPage({ params }: Props) {
           </ul>
         </section>
       </article>
+      <RelatedWorks {...relatedWorks(item.id)} />
     </main>
   );
 }
