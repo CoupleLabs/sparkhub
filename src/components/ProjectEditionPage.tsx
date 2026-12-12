@@ -5,6 +5,32 @@ import ThemeToggleButton from "./ThemeToggleButton";
 import type { ProjectEdition } from "@/lib/project-index";
 
 export default function ProjectEditionPage({ edition }: { edition: ProjectEdition }) {
+  if (edition.kind === "open-call" && edition.call) {
+    return <main className="mx-auto min-h-screen max-w-[1100px] space-y-8 px-5 py-8 text-dark sm:px-12 sm:py-12">
+      <nav aria-label="赛事导航" className="flex items-center justify-between gap-3 text-sm">
+        <Link className="underline underline-offset-4" href={Number(edition.date.slice(0, 4)) < new Date().getUTCFullYear() ? "/hackathons/archive" : "/#hackathons"}>← 返回赛事展厅</Link>
+        <ThemeToggleButton />
+      </nav>
+      <header className="space-y-3 border-b border-border pb-6">
+        <p className="text-sm text-secondary">赛事征集 · 开放 <time dateTime={edition.date}>{edition.date}</time> · {edition.location}</p>
+        <h1 className="font-editorial text-3xl font-bold sm:text-5xl">{edition.name}</h1>
+        <p className="font-semibold">截止：<time dateTime={edition.call.deadline}>{edition.call.deadlineLabel}</time></p>
+        <p className="max-w-prose leading-7 text-secondary">{edition.provenance}</p>
+        <div className="flex flex-wrap gap-4 text-sm underline underline-offset-4">
+          <a href={edition.officialUrl}>中文征集规则 ↗</a>
+          <a href={edition.galleryUrl}>{edition.galleryLabel} ↗</a>
+        </div>
+      </header>
+      <div className="grid gap-4 sm:grid-cols-2">{edition.call.tracks.map(track =>
+        <section key={track.title} className="space-y-3 rounded-2xl border border-border bg-surface p-5">
+          <h2 className="font-editorial text-2xl font-bold">{track.title}</h2>
+          <p className="leading-7 text-secondary">{track.summary}</p>
+          <p className="leading-7 text-secondary">{track.note}</p>
+          <a className="inline-block font-semibold text-accent underline underline-offset-4" href={track.url}>{track.label} ↗</a>
+        </section>
+      )}</div>
+    </main>;
+  }
   const summaries = edition.projects.map(({ slug, name, summary, tags, preview, youtubeDemoId, demoUrl, award }) => ({ slug, name, summary, tags, preview, youtubeDemoId, demoUrl, award: award ? { label: award.label, overallRank: award.overallRank } : undefined }));
   return (
     <main className="mx-auto min-h-screen max-w-[1100px] space-y-9 px-5 py-8 text-dark sm:px-12 sm:py-12">

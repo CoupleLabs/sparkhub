@@ -22,7 +22,12 @@ export interface ProjectEdition {
   date: string;
   endDate?: string;
   dateBasis?: "results";
-  kind?: "design-award";
+  kind?: "design-award" | "open-call";
+  call?: {
+    deadline: string;
+    deadlineLabel: string;
+    tracks: { title: string; summary: string; note: string; label: string; url: string }[];
+  };
   location: string;
   officialUrl: string;
   galleryUrl: string;
@@ -44,6 +49,8 @@ export interface SearchableProject {
 
 export const editionPath = (id: string) => `/hackathons/${id}`;
 export const editionFeedPath = (id: string) => `${editionPath(id)}/feed`;
+export const editionCatalogPath = (id: string, kind?: ProjectEdition["kind"]) =>
+  kind === "open-call" ? editionPath(id) : editionFeedPath(id);
 export const projectPath = (id: string, slug: string) => `${editionPath(id)}/projects/${slug}`;
 export function filterProjectSummaries<T extends Omit<ProjectRecord, "takeaway" | "sourceUrl">>(
   projects: readonly T[], query: string, tag: string, winnersOnly: boolean,

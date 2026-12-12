@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { url: buildCanonicalUrl(editionPath(edition.id)) },
       ...edition.projects.map(project => ({ url: buildCanonicalUrl(projectPath(edition.id, project.slug)) })),
     ]),
-    ...[...projectEditions, ...hackathonEditions].map(edition => ({ url: buildCanonicalUrl(editionFeedPath(edition.id)) })),
+    ...[...projectEditions.filter(edition => edition.kind !== "open-call"), ...hackathonEditions].map(edition => ({ url: buildCanonicalUrl(editionFeedPath(edition.id)) })),
     ...productTopics.map(topic => ({ url: buildCanonicalUrl(topicPath(topic.id)) })),
     ...productSources.map(source => ({ url: buildCanonicalUrl(sourcePath(source.id)) })),
     ...publishedCurations.map(item => ({ url: buildCanonicalUrl(curationDetailPath(item.id)) })),

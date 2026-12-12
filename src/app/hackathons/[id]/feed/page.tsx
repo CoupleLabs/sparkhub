@@ -10,7 +10,7 @@ import { buildCanonicalUrl } from "@/lib/seo";
 
 type Props = { params: Promise<{ id: string }> };
 export function generateStaticParams() {
-  return [...projectEditions, ...hackathonEditions].map(({ id }) => ({ id }));
+  return [...projectEditions.filter(edition => edition.kind !== "open-call"), ...hackathonEditions].map(({ id }) => ({ id }));
 }
 export async function generateMetadata({ params }: Props) {
   const { id } = await params;
