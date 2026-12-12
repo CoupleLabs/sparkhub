@@ -1,3 +1,4 @@
+import { giveMotionCurations } from "../content/curations/givemotion";
 import { qwenSvgCurations } from "../content/curations/qwen-svg";
 import { nodetoolCurations } from "../content/curations/nodetool";
 import { colorSchemerCurations } from "../content/curations/color-schemer";
@@ -435,6 +436,7 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...giveMotionCurations,
   ...qwenSvgCurations,
   ...nodetoolCurations,
   ...colorSchemerCurations,

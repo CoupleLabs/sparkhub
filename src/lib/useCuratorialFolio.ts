@@ -37,6 +37,7 @@ export const VALID_FOLIO_IDS: ReadonlySet<string> = new Set([
   "elevencreative-flows-studio",
   "nodetool-storyboard-takes",
   "qwen-svg-editable-motion",
+  "givemotion-render-parts",
   "color-schemer-semantic-tokens",
   "callable-lipsync",
   "excalideo-ai-edit-history",
