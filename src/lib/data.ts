@@ -1,3 +1,4 @@
+import { crispySquishCurations } from "../content/curations/crispy-squish";
 import { giveMotionCurations } from "../content/curations/givemotion";
 import { qwenSvgCurations } from "../content/curations/qwen-svg";
 import { nodetoolCurations } from "../content/curations/nodetool";
@@ -436,6 +437,7 @@ export const featuredCards: DesignCard[] = [
 ];
 
 export const dailyCurations: DailyCurationItem[] = [
+  ...crispySquishCurations,
   ...giveMotionCurations,
   ...qwenSvgCurations,
   ...nodetoolCurations,
