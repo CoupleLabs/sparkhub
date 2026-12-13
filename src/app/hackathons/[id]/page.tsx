@@ -30,7 +30,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const indexed = getProjectEdition(id);
-  if (indexed) return { title: `${indexed.name} · 作品索引 | SparkHub`, description: indexed.provenance, alternates: { canonical: buildCanonicalUrl(`/hackathons/${id}`) } };
+  if (indexed) return { title: `${indexed.name} · ${indexed.kind === "open-call" ? "赛事征集" : "作品索引"} | SparkHub`, description: indexed.provenance, alternates: { canonical: buildCanonicalUrl(`/hackathons/${id}`) } };
   const hackathon = getHackathonById(id);
 
   if (!hackathon) {

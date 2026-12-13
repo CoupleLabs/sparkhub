@@ -4,7 +4,7 @@ import ProductBookmarkButton from "./ProductBookmarkButton";
 import ProjectGallery from "./ProjectGallery";
 import type { ViewDensityMode } from "@/lib/filters";
 import Link from "next/link";
-import { editionFeedPath, type SearchableProject, type ProjectEditionSummary } from "@/lib/project-index";
+import { editionCatalogPath, type SearchableProject, type ProjectEditionSummary } from "@/lib/project-index";
 
 export default function HackathonSection({
   projects, directory, editions, recent,
@@ -47,9 +47,9 @@ export default function HackathonSection({
       </p>}
       {isGallery && editions.length > 0 && <h3 className="font-editorial text-xl font-bold">{filtering ? "匹配的赛事" : title}</h3>}
       {editions.length > 0 ? <ul className="grid gap-3 sm:grid-cols-2">{editions.map(({ id, name, date, endDate, dateBasis, kind, projectCount }) => <li key={id}>
-        <Link href={editionFeedPath(id)} className="block rounded-xl border border-border bg-surface p-5 hover:border-accent">
+        <Link href={editionCatalogPath(id, kind)} className="block rounded-xl border border-border bg-surface p-5 hover:border-accent">
           <strong className="font-editorial text-xl">{name} <span aria-hidden="true">→</span></strong>
-          <span className="mt-1 block text-sm text-secondary">{kind === "design-award" ? "设计大赛" : "黑客松"} · {dateBasis === "results" ? "结果公布 " : ""}<time dateTime={date}>{date}</time>{endDate && <> 至 <time dateTime={endDate}>{endDate}</time></>} · {projectCount} 件精选作品</span>
+          <span className="mt-1 block text-sm text-secondary">{kind === "open-call" ? "赛事征集" : kind === "design-award" ? "设计大赛" : "黑客松"} · {kind === "open-call" ? "开放 " : ""}{dateBasis === "results" ? "结果公布 " : ""}<time dateTime={date}>{date}</time>{endDate && <> 至 <time dateTime={endDate}>{endDate}</time></>}{kind !== "open-call" && <> · {projectCount} 件精选作品</>}</span>
         </Link>
       </li>)}</ul> : null}
       {!isGallery && projects.length > 0 && <div>

@@ -396,7 +396,7 @@ test.describe("SEO, Sitemap, Robots & JSON-LD unit tests", () => {
   test("sitemap() and robots() include all static routes and canonical sitemap reference", () => {
     const entries = sitemap();
     expect(entries).toHaveLength(
-      3 + publishedCurations.length + projectEditions.length + hackathonEditions.length + productTopics.length + productSources.length + sourceProducts.length + hackathonEditions.length + allHackathonProducts.length + projectEditions.reduce((sum, item) => sum + 1 + item.projects.length, 0)
+      3 + publishedCurations.length + projectEditions.length + hackathonEditions.length + productTopics.length + productSources.length + sourceProducts.length + hackathonEditions.length + allHackathonProducts.length + projectEditions.reduce((sum, item) => sum + (item.kind === "open-call" ? 0 : 1) + item.projects.length, 0)
     );
     expect(entries[0].url).toBe(`${SITE_URL}/`);
     expect(entries.filter(item => item.url === `${SITE_URL}/curations/siggraph-asia-2026-canvascomposer`)).toHaveLength(1);
@@ -609,4 +609,16 @@ test("Tipstat lists only the published overall top three, not the ten live demos
   expect(edition.projects.map(p => p.award?.overallRank)).toEqual([1, 2, 3]);
   expect(edition.projects.every(p => p.sourceUrl === edition.galleryUrl && !p.demoUrl && !p.preview)).toBe(true);
   expect(filterProjectSummaries(edition.projects, "SQLite", "", true).map(p => p.slug)).toEqual(["avinash-pr"]);
+});
+
+test("competition call has no fabricated feed, entry or rank", () => {
+  const id = "eucnff-ai-cinema-2026";
+  const edition = projectEditions.find(item => item.id === id);
+  expect(edition?.kind).toBe("open-call");
+  expect(edition?.projects).toEqual([]);
+  expect(edition?.call?.tracks).toHaveLength(2);
+  expect(new Date(edition!.call!.deadline).toISOString()).toBe("2027-03-15T22:59:00.000Z");
+  const urls = sitemap().map(entry => entry.url);
+  expect(urls).toContain(`${SITE_URL}/hackathons/${id}`);
+  expect(urls).not.toContain(`${SITE_URL}/hackathons/${id}/feed`);
 });

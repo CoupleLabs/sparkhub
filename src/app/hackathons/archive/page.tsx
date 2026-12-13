@@ -2,7 +2,7 @@ import Link from "next/link";
 import ThemeToggleButton from "@/components/ThemeToggleButton";
 import { hackathonEditions } from "@/lib/hackathons";
 import { projectEditionSummaries } from "@/lib/project-catalog";
-import { editionFeedPath, splitCompetitionEditions } from "@/lib/project-index";
+import { editionCatalogPath, splitCompetitionEditions } from "@/lib/project-index";
 import { buildCanonicalUrl } from "@/lib/seo";
 
 export const metadata = {
@@ -15,7 +15,7 @@ export default function CompetitionArchivePage() {
   const year = new Date().getUTCFullYear();
   const editions = [
     ...projectEditionSummaries.map(entry => ({ ...entry, dateDisplay: entry.endDate ? `${entry.date} 至 ${entry.endDate}` : entry.date })),
-    ...hackathonEditions.map(entry => ({ id: entry.id, name: entry.name, date: entry.startDate, endDate: entry.endDate, dateDisplay: entry.dateDisplay, projectCount: entry.products.length, dateBasis: undefined })),
+    ...hackathonEditions.map(entry => ({ id: entry.id, name: entry.name, date: entry.startDate, endDate: entry.endDate, dateDisplay: entry.dateDisplay, projectCount: entry.products.length, dateBasis: undefined, kind: undefined })),
   ];
   const groups = Map.groupBy(splitCompetitionEditions(editions, year).archived, entry => (entry.endDate ?? entry.date).slice(0, 4));
   return <main className="mx-auto min-h-screen max-w-[1000px] space-y-8 px-5 py-8 text-dark sm:px-12">
@@ -29,8 +29,8 @@ export default function CompetitionArchivePage() {
     {[...groups.entries()].map(([eventYear, items]) => <section key={eventYear} className="space-y-4">
       <h2 className="font-editorial text-2xl font-bold">{eventYear} 年</h2>
       <ul className="grid gap-3 sm:grid-cols-2">{items.map(item => <li key={item.id}>
-        <Link href={editionFeedPath(item.id)} className="block rounded-xl border border-border bg-surface p-4 hover:border-accent">
-          <strong>{item.name}</strong><span className="block text-sm text-secondary">{item.dateBasis === "results" ? "结果公布 " : ""}{item.dateDisplay} · {item.projectCount} 件馆藏</span>
+        <Link href={editionCatalogPath(item.id, item.kind)} className="block rounded-xl border border-border bg-surface p-4 hover:border-accent">
+          <strong>{item.name}</strong><span className="block text-sm text-secondary">{item.kind === "open-call" ? "征集开放 " : ""}{item.dateBasis === "results" ? "结果公布 " : ""}{item.dateDisplay}{item.kind !== "open-call" && <> · {item.projectCount} 件馆藏</>}</span>
         </Link>
       </li>)}</ul>
     </section>)}

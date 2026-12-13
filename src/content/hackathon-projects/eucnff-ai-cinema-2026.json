@@ -1,0 +1,32 @@
+{
+  "id": "eucnff-ai-cinema-2026",
+  "name": "中国—欧盟电影节：AI 影像与未来叙事",
+  "date": "2026-12-08",
+  "kind": "open-call",
+  "location": "全球线上申报",
+  "officialUrl": "https://www.eucnff.com/ai-cinema/call-for-entries/",
+  "galleryUrl": "https://www.eucnff.com/ai-cinema/call-for-entries-en/",
+  "galleryLabel": "英文征集规则",
+  "provenance": "两个方向都免费、面向全球。成片看故事与 AI 如何参与创作；产业创新看工具或流程是否有可核实的应用成果。这里是征集信息，不是获奖榜。",
+  "projects": [],
+  "call": {
+    "deadline": "2027-03-16T06:59:00+08:00",
+    "deadlineLabel": "2027 年 3 月 16 日 06:59（北京时间）",
+    "tracks": [
+      {
+        "title": "成片竞赛",
+        "summary": "接受 2024 年 1 月 1 日起完成的作品，包括已发行或展映的成片。AI 须实质参与创作，但不设最低生成比例。电影节设 18 个获奖名额，每个 €1,000。非英语对白须提供内嵌英文字幕。",
+        "note": "提交成片即授予主办方为期三年的指定非商业展映许可，包括有明确起止时间的完整影片线上展映。评审链接可加密码，但不影响这项许可；商业发行和 AI 训练另需授权。",
+        "label": "成片报名入口",
+        "url": "https://www.eucnff.com/ai-cinema/apply/"
+      },
+      {
+        "title": "产业创新奖",
+        "summary": "技术或创作者工具可单独申报。须提供自 2024 年起取得的实质进展或可验证的应用成果；不设现金奖金。",
+        "note": "策展建议：展示一个确实用过的工作流，例如替换中间一镜时如何保留已确认的配音和其他镜头，再给出可核对的前后对照。仅有产品介绍或模拟样例不足以说明实际应用。",
+        "label": "产业创新申报入口",
+        "url": "https://www.eucnff.com/ai-cinema/industry/"
+      }
+    ]
+  }
+}

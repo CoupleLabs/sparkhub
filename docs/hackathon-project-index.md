@@ -48,3 +48,7 @@ TUM 的结果文章同时给出多个项目的独立简介和奖项。主办方�
 [主办方展廊](https://paris.aitinkerers.org/hackathons/h_14jiVuBIOdE/showcase)将 Thibault Hervier 的作品列为 Finalist，标题写作「Pictonagent feat. Reachy Mini」；正文和作者仓库使用「Pictionagent」，馆藏沿用作者拼写。它没有总评名次，也不计入已核实获奖筛选。展廊列出的两项赛道奖不变；云端直接请求参赛详情遇到 403，不视为失效，条目的主要来源使用可访问的作者代码。
 
 [绘图命令](https://github.com/funwithagents/pictionagent/blob/541ef30cd80efbfdcee228dab71d22c76e587f03/src/pictionagent/commands.py#L225-L265)在等待绘图结果之前记录回合状态；[作者测试](https://github.com/funwithagents/pictionagent/blob/541ef30cd80efbfdcee228dab71d22c76e587f03/tests/test_commands.py#L411-L444)覆盖结束回合和迟到结果不进入下一局。这里只审读代码和测试，没有运行作者硬件、游戏或验证视频播放。演示仅外链，不转载截图。
+
+### 尚在征集的比赛
+
+有主办方规则、开放与截止时间但没有赛果时，使用 `kind: "open-call"`。索引卡片直接打开详情，不生成空作品 Feed，也不计入馆藏作品数。`date` 是征集开放日；带时区的截止时刻和各报名方向放在 `call` 下。中国—欧盟电影节条目以 [中英文官方公告](https://www.eucnff.com/ai-cinema/call-for-entries/) 为据；电影报名链接和产业创新申报链接分开，提交前的展映授权紧邻电影入口。
