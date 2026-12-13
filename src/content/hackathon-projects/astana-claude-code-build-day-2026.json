@@ -1,0 +1,61 @@
+{
+  "id": "astana-claude-code-build-day-2026",
+  "name": "Claude Code Build Day · 阿斯塔纳 2026",
+  "date": "2026-12-02",
+  "location": "哈萨克斯坦阿斯塔纳 · alem.ai 国际人工智能中心",
+  "officialUrl": "https://edu.astanahub.com/hackathons/f22914bc-8384-4b42-9407-e8fde5c9e261",
+  "galleryUrl": "https://astanahub.com/en/article/astana-hub-obiavil-pobeditelei-pervogo-v-tsentralnoi-evrazii-khakatona-s-uchastiem-anthropic",
+  "galleryLabel": "查看主办方赛果及作品简介",
+  "provenance": "12 月 2 日是活动日；Astana Hub 赛果文章日期为 12 月 10 日。三条是从三赛道的九个获奖席位中精选，不是总榜前三。LedgerProof 同时获得总奖和 Everyday 第一，只收录一次。作品信息来自主办方，未核实独立作者演示、可试玩版本或截图授权。",
+  "projects": [
+    {
+      "slug": "ledgerproof",
+      "name": "LedgerProof",
+      "sourceUrl": "https://astanahub.com/en/article/astana-hub-obiavil-pobeditelei-pervogo-v-tsentralnoi-evrazii-khakatona-s-uchastiem-anthropic",
+      "summary": "CLICKI 团队为个体经营者做的对账原型：用银行流水、单据和邮件找对应关系、标出差异并核对余额。",
+      "takeaway": "借鉴时先做「无法匹配」的工作台：同一行并排放交易、候选单据和差异原因。没有证据就标未核对，改配对前让使用者确认。这是策展建议，并非已验证的原型交互。",
+      "tags": [
+        "Claude Code",
+        "对账",
+        "人工复核"
+      ],
+      "award": {
+        "label": "Best Overall Result；Everyday 赛道第 1",
+        "overallRank": 1,
+        "url": "https://astanahub.com/en/article/astana-hub-obiavil-pobeditelei-pervogo-v-tsentralnoi-evrazii-khakatona-s-uchastiem-anthropic"
+      }
+    },
+    {
+      "slug": "thaw",
+      "name": "Thaw",
+      "sourceUrl": "https://astanahub.com/en/article/astana-hub-obiavil-pobeditelei-pervogo-v-tsentralnoi-evrazii-khakatona-s-uchastiem-anthropic",
+      "summary": "Darina Berentayeva 的论文阅读原型。主办方称，它从 arXiv 链接或 PDF 选取关键图表，尝试重建为可交互模拟。并未独立验证其复现能力。",
+      "takeaway": "先挑一张图：把论文中的实测点和可调参数生成的模拟曲线并排放，显示数据出处与初始参数。没有数据时标「演示」，不要标「已复现」。",
+      "tags": [
+        "Claude Code",
+        "论文阅读",
+        "交互图表"
+      ],
+      "award": {
+        "label": "Delight 赛道第 1",
+        "url": "https://astanahub.com/en/article/astana-hub-obiavil-pobeditelei-pervogo-v-tsentralnoi-evrazii-khakatona-s-uchastiem-anthropic"
+      }
+    },
+    {
+      "slug": "tiri-mura",
+      "name": "TIRI MURA",
+      "sourceUrl": "https://astanahub.com/en/article/astana-hub-obiavil-pobeditelei-pervogo-v-tsentralnoi-evrazii-khakatona-s-uchastiem-anthropic",
+      "summary": "STEPPE DIGITAL 的数字博物馆原型。主办方列出 3D 展厅、带二维码的展品卡、三语语音导览，以及使用馆藏目录的 AI 导览。",
+      "takeaway": "让网页、展柜二维码和导览问答共用同一个可引用的馆藏条目；先测试一件展品，确保三处的译名、说明与来源一致。",
+      "tags": [
+        "Claude Code",
+        "数字博物馆",
+        "多语导览"
+      ],
+      "award": {
+        "label": "Delight 赛道第 2",
+        "url": "https://astanahub.com/en/article/astana-hub-obiavil-pobeditelei-pervogo-v-tsentralnoi-evrazii-khakatona-s-uchastiem-anthropic"
+      }
+    }
+  ]
+}
