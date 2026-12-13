@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const habitTrackingStudies = [
+export const order = 160;
+export const curations = [
   defineSourceProduct({
     id: "loop-habits",
     screenshot: {

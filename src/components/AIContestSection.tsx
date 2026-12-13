@@ -1,8 +1,9 @@
 "use client";
 
+import { hasTag } from "@/lib/search-query";
 import { useMemo } from "react";
 import { AIContestCard } from "@/lib/data";
-import { filterAIContestCards } from "@/lib/filters";
+import { filterAIContestCards, type ViewDensityMode } from "@/lib/filters";
 import {
   BookmarkPillButton,
   EmptySectionState,
@@ -18,16 +19,18 @@ const badgeColors: Record<string, string> = {
 
 interface AIContestSectionProps {
   searchQuery?: string;
+  selectedTags: readonly string[];
   onSelectTag?: (tag: string) => void;
   likedIds?: string[];
   onToggleLike?: (id: string) => void;
   onInspectDossier?: (item: AIContestCard) => void;
-  viewMode?: "comfort" | "compact";
+  viewMode?: ViewDensityMode;
   favoritesOnly?: boolean;
 }
 
 export default function AIContestSection({
   searchQuery = "",
+  selectedTags,
   onSelectTag,
   likedIds = [],
   onToggleLike,
@@ -36,11 +39,12 @@ export default function AIContestSection({
   favoritesOnly = false,
 }: AIContestSectionProps) {
   const filteredCards = useMemo(
-    () => filterAIContestCards(searchQuery, favoritesOnly, likedIds),
-    [searchQuery, favoritesOnly, likedIds]
+    () => filterAIContestCards(searchQuery, favoritesOnly, likedIds, selectedTags),
+    [searchQuery, favoritesOnly, likedIds, selectedTags]
   );
 
   const isCompact = viewMode === "compact";
+  const isGallery = viewMode === "gallery";
 
   return (
     <section
@@ -82,13 +86,13 @@ export default function AIContestSection({
           <EmptySectionState
             favoritesOnly={favoritesOnly}
             favoritesText="算法美学展区中暂无已收藏作品，点击展品卡片右上角的「♡ 收藏」即可加入。"
-            emptyText={`暂无匹配“${searchQuery}”的生成式艺术佳作。`}
+            emptyText="暂无匹配的生成式艺术佳作。"
             className="py-12 text-center text-sm text-white/60 bg-white/5 rounded-2xl border border-white/10"
           />
         ) : (
           <div
             className={`grid grid-cols-1 sm:grid-cols-2 ${
-              isCompact ? "lg:grid-cols-3 gap-4" : "lg:grid-cols-3 gap-6"
+              isGallery ? "xl:grid-cols-3 gap-5 [&_button]:min-h-7" : isCompact ? "lg:grid-cols-3 gap-4" : "lg:grid-cols-3 gap-6"
             }`}
           >
             {filteredCards.map((card, idx) => {
@@ -102,13 +106,14 @@ export default function AIContestSection({
                   {/* Luminous Latent-Space Plate */}
                   <div
                     className={`relative w-full ${
-                      isCompact ? "h-[140px]" : "h-[190px]"
+                      isGallery ? "aspect-[4/3]" : isCompact ? "h-[140px]" : "h-[190px]"
                     } bg-gradient-to-br ${card.image} flex flex-col justify-between p-5 overflow-hidden`}
                   >
                     <div className="absolute inset-3 border border-white/20 rounded-xl pointer-events-none" />
 
                     {/* Generative wave / mesh overlay */}
                     <svg
+                      aria-hidden="true"
                       viewBox="0 0 180 120"
                       className="absolute inset-0 w-full h-full opacity-40 group-hover:scale-110 transition-transform duration-700 pointer-events-none"
                       fill="none"
@@ -142,7 +147,7 @@ export default function AIContestSection({
                     </svg>
 
                     <div className="relative z-10 flex items-center justify-between text-[10px] font-mono-meta text-white/80">
-                      <span>{card.catalogNo}</span>
+                      <span>{isGallery ? "馆藏图案" : card.catalogNo}</span>
                       <div className="flex items-center gap-1.5">
                         <BookmarkPillButton
                           liked={isLiked}
@@ -171,13 +176,13 @@ export default function AIContestSection({
                         {card.title}
                       </button>
                     </h3>
-                    <p
+                    {!isGallery && <p
                       className={`text-xs text-white/70 leading-[1.7] ${
                         isCompact ? "line-clamp-2" : ""
                       }`}
                     >
                       {card.curatorNote}
-                    </p>
+                    </p>}
 
                     {card.tags && (
                       <div className="relative z-10 flex flex-wrap gap-1.5 pt-1">
@@ -185,6 +190,7 @@ export default function AIContestSection({
                           <TagChipButton
                             key={tag}
                             tag={tag}
+                            selected={hasTag(selectedTags, tag)}
                             onSelectTag={onSelectTag}
                             variant="dark"
                           />
@@ -192,9 +198,9 @@ export default function AIContestSection({
                       </div>
                     )}
 
-                    <p className="text-[10px] font-mono-meta text-white/45 mt-auto pt-3 border-t border-white/10">
+                    {!isGallery && <p className="text-[10px] font-mono-meta text-white/45 mt-auto pt-3 border-t border-white/10">
                       {card.meta}
-                    </p>
+                    </p>}
                   </div>
                 </article>
               );

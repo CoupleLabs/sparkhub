@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const readingInboxesStudies = [
+export const order = 90;
+export const curations = [
   defineSourceProduct({
     id: "readwise-reader",
     issueNo: "CURATION · 46",

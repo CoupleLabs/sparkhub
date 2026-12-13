@@ -1,5 +1,6 @@
 "use client";
 
+import { hasTag } from "@/lib/search-query";
 import { dailyCurations, featuredCards, hotTags } from "@/lib/data";
 
 const tagColors: Record<string, string> = {
@@ -13,12 +14,16 @@ interface HeroProps {
   searchQuery?: string;
   onSearchChange?: (value: string) => void;
   onSubmitSearch?: () => void;
+  selectedTags: readonly string[];
+  onSelectTag: (tag: string) => void;
 }
 
 export default function Hero({
   searchQuery = "",
   onSearchChange,
   onSubmitSearch,
+  selectedTags,
+  onSelectTag,
 }: HeroProps) {
   return (
     <section
@@ -129,14 +134,13 @@ export default function Hero({
                   CURATED INDEX / 策展索引：
                 </span>
                 {hotTags.map((tag) => {
-                  const isSelected = searchQuery === tag.label;
+                  const isSelected = hasTag(selectedTags, tag.label);
                   return (
                     <button
                       key={tag.label}
                       type="button"
-                      onClick={() =>
-                        onSearchChange?.(isSelected ? "" : tag.label)
-                      }
+                      aria-pressed={isSelected}
+                      onClick={() => onSelectTag(tag.label)}
                       className={`inline-flex items-center gap-1 h-7 px-3 rounded-full text-xs font-medium border transition-all cursor-pointer ${
                         isSelected
                           ? "bg-dark text-surface border-dark shadow-sm"

@@ -2,7 +2,8 @@ import type { DailyCurationItem } from "../../lib/data";
 
 const codeSummit = "https://ai.engineer/code/2026/talks";
 
-export const december01Curations = [
+export const order = 20;
+export const curations = [
   {
     id: "aie-code-2026-lovable-long-running-agents",
     issueNo: "CURATION · 22",

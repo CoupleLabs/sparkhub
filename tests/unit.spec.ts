@@ -1,7 +1,11 @@
-import { publishedCurations } from "@/lib/curation-details";
-import { productTopics } from "@/lib/product-topics";
-import { homeCompetitionEditions } from "@/lib/project-index";
-import { projectEditions, projectEditionSummaries } from "@/lib/project-catalog";
+import { createJiti } from "jiti";
+import { curationDetailPath, publishedCurations } from "@/lib/curation-details";
+import { bookmarkId } from "@/lib/curation-targets";
+import { backupJson, editEntry, newEntry, readEntries } from "@/lib/folio-state";
+import { findProductTopic, productTopics } from "@/lib/product-topics";
+import { matchesKeywords } from "@/lib/search-query";
+import { homeCompetitionEditions, projectPath } from "@/lib/project-index";
+import { projectEditions, projectEditionSummaries, searchableProjects } from "@/lib/project-catalog";
 import { editionFilterQuery, filterProjectSummaries, relatedProjects, splitCompetitionEditions } from "@/lib/project-index";
 import { test, expect } from "@playwright/test";
 import {
@@ -27,17 +31,14 @@ import {
   DEFAULT_SITE_URL,
   getFolioItems,
 } from "@/lib/folio";
-import {
-  parseFolioIds,
-  VALID_FOLIO_IDS,
-} from "@/lib/useCuratorialFolio";
+import { parseFolioIds } from "@/lib/useCuratorialFolio";
 import {
   aiContestToDossier,
   dailyToDossier,
   hackathonProductToDossier,
   pickRandomDossier,
 } from "@/lib/dossier";
-import { isCalendarDate, validateCuratorialCatalog } from "@/lib/catalog-schema";
+import { isCalendarDate, validateCuratorialCatalog, VALID_FOLIO_IDS } from "@/lib/catalog-schema";
 import {
   CURATORIAL_GRADIENTS,
   VALID_CURATORIAL_GRADIENTS,
@@ -49,11 +50,89 @@ import {
   buildWebsiteJsonLd,
   SITE_URL,
 } from "@/lib/seo";
-import { sourceProducts, productSources } from "@/lib/source-products";
+import { sourceProducts, productSources, sourceProductPath } from "@/lib/source-products";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 
+test.describe("related works", () => {
+  // Use Next's server-side marker outside its bundler, without changing client resolution.
+  const load = createJiti(__filename, { alias: { "server-only": require.resolve("next/dist/compiled/server-only/empty.js") } });
+  const { relatedWorks }: typeof import("@/lib/related-works") = load("../src/lib/related-works");
+  const figma = (slug: string) => projectPath("figma-make-a-thon-mar-2026", slug);
+  const ids = (id: string) => relatedWorks(id).recommendations.map(item => item.id);
+
+  test("the seven projects without shared tags have reviewed matches or an intentional gap", () => {
+    const archive = projectPath("ai-creativity-awards-2026", "hallucinations-of-the-unseen");
+    const tekton = projectPath("claude-opus-48-build-day-2026", "tekton");
+    const moon = projectPath("apple-design-awards-2026", "moonlitt");
+    expect(ids(archive)).toContain(tekton);
+    expect(ids(tekton)).toContain(archive);
+    expect(relatedWorks(tekton).recommendations[0].reason).toContain("来源追溯 / 来源可追溯");
+    expect(relatedWorks(moon)).toMatchObject({ recommendations: [], sharedProjects: [] });
+    expect(ids(figma("common-thread"))).toEqual(["excalidraw", "figjam-voting", "kinopio"]);
+    expect(ids(figma("duet-booth"))).toEqual(["siggraph-asia-2026-canvascomposer"]);
+    expect(ids(figma("tokyo"))).toEqual([projectPath("ai-film-frontiers-2026", "but")]);
+    expect(ids(figma("reframe-it"))).toEqual(["ultramock"]);
+  });
+
+  test("editorial choices precede topics, then specific techniques", () => {
+    expect(ids("excalidraw").slice(0, 2)).toEqual([figma("common-thread"), "figjam-voting"]);
+    expect(ids("ultramock")[0]).toBe(figma("reframe-it"));
+    expect(ids("penpot-inspect")).toEqual(["zeplin-version-diff", "figma-dev-mode", "color-schemer-semantic-tokens"]);
+    expect(relatedWorks("penpot-inspect").recommendations[2].reason).toBe("共同手法 · 设计交付");
+  });
+
+  test("all routes retain originals and shared-tag destinations with one link per bookmark", () => {
+    const veil = projectPath("vexohacks-2026", "veil");
+    expect(relatedWorks("veil-vexohacks-prototype")).toEqual(relatedWorks(veil));
+    expect(ids(veil)[0]).toBe(projectPath("genai-zurich-2026", "gocalma-redact"));
+    const originals = new Map<string, string>();
+    for (const item of sourceProducts) originals.set(sourceProductPath(item), item.href);
+    for (const item of publishedCurations) originals.set(curationDetailPath(item.id)!, item.href);
+    for (const item of searchableProjects) originals.set(item.path, item.sourceUrl);
+    for (const id of [...sourceProducts.map(item => item.id), ...publishedCurations.map(item => item.id), ...searchableProjects.map(item => item.path)]) {
+      const { recommendations, sharedProjects } = relatedWorks(id);
+      const all = [...recommendations, ...sharedProjects];
+      const keys = all.map(item => bookmarkId(item.id));
+      expect(new Set([bookmarkId(id), ...keys]).size, id).toBe(keys.length + 1);
+      expect(all.every(item => item.reason && originals.get(item.path) === item.source), id).toBe(true);
+    }
+    for (const edition of projectEditions) for (const project of edition.projects) {
+      const { recommendations, sharedProjects } = relatedWorks(projectPath(edition.id, project.slug));
+      const legacy = relatedProjects(projectEditions, edition.id, project).map(item => projectPath(item.editionId, item.project.slug));
+      expect(sharedProjects.map(item => item.path)).toEqual(legacy.filter(path => !recommendations.some(item => item.path === path)));
+    }
+  });
+});
+
 test.describe("Catalog & Folio unit tests", () => {
+  test("personal backups round-trip independent folders, unknown legacy dates and recent order", () => {
+    const id = "givemotion-render-parts";
+    const legacy = readEntries('["mobbin","mobbin"]', VALID_FOLIO_IDS);
+    expect(legacy[0].savedAt).toBeNull();
+    const original = [...legacy, newEntry(id, "2026-12-12T00:00:00.000Z")];
+    const updated = editEntry(original, id, { folders: ["动效", "提案", "动效"], tags: ["取材"], note: "拆解镜头切换" });
+    const restored = readEntries(backupJson(updated), VALID_FOLIO_IDS, true);
+    expect(restored.map(entry => entry.id)).toEqual([id, "mobbin"]);
+    expect(restored[0].folders).toEqual(["动效", "提案"]);
+    const next = editEntry(restored, id, { folders: ["提案"] });
+    expect(next[0]).toMatchObject({ folders: ["提案"], tags: ["取材"], note: "拆解镜头切换" });
+    expect(original[1].note).toBe("");
+    const md = buildFolioMarkdown(getFolioItems([id]), "2026-12-12", undefined, next);
+    expect(md).toContain("**策展手记**");
+    expect(md).toContain("**个人备注**：拆解镜头切换");
+    expect(md).toContain("**所属画夹**：提案");
+  });
+
+  test("backup validation rejects malformed metadata, stale IDs and ambiguous duplicates", () => {
+    const entry = newEntry("mobbin", null);
+    for (const input of ["bad json", '{"version":2,"entries":[]}', '["missing"]',
+      backupJson([entry, entry]), backupJson([{ ...entry, savedAt: "yesterday" }]),
+      backupJson([{ ...entry, note: "x".repeat(2001) }]), backupJson([{ ...entry, tags: [""] }])]) {
+      expect(() => readEntries(input, VALID_FOLIO_IDS, true)).toThrow();
+    }
+  });
+
   test("validateCuratorialCatalog passes all schema, gradient, URL, and referential integrity checks", () => {
     expect(VALID_CURATORIAL_GRADIENTS.size).toBe(CURATORIAL_GRADIENTS.length);
     expect(validateCuratorialCatalog()).toEqual([]);
@@ -83,9 +162,29 @@ test.describe("Catalog & Folio unit tests", () => {
     });
   });
 
+  test("Veil legacy and project bookmarks resolve to one entry without merging other winners", () => {
+    const legacy = "veil-vexohacks-prototype";
+    const path = "/hackathons/vexohacks-2026/projects/veil";
+    const valid = new Set([...VALID_FOLIO_IDS, ...searchableProjects.map(project => project.path)]);
+    for (const saved of [[legacy], [path], [legacy, path], [path, legacy]]) {
+      const parsed = parseFolioIds(JSON.stringify(saved), valid);
+      expect(parsed).toEqual([path]);
+      expect(filterDailyCurations("", "all", true, parsed).map(item => item.id)).toEqual([legacy]);
+      const items = getFolioItems(saved, searchableProjects);
+      expect(items).toHaveLength(1);
+      expect(items[0]).toMatchObject({ id: path, detailPath: path, href: "https://devpost.com/software/veil-6nywez" });
+      const markdown = buildFolioMarkdown(items, "2026-12-12");
+      expect(markdown).toContain(path);
+      expect(markdown).toContain("https://devpost.com/software/veil-6nywez");
+    }
+    const winners = searchableProjects.filter(p => p.path.startsWith("/hackathons/tipstat-memory-hack-2026/"));
+    expect(new Set(winners.map(p => p.sourceUrl)).size).toBe(1);
+    expect(getFolioItems(winners.map(p => p.path), winners)).toHaveLength(3);
+  });
+
   test("parseFolioIds filters out unknown stale IDs, non-strings, and duplicates", () => {
-    expect(parseFolioIds("not valid json")).toEqual([]);
-    expect(parseFolioIds('{"not":"an array"}')).toEqual([]);
+    expect(parseFolioIds("not valid json", VALID_FOLIO_IDS)).toEqual([]);
+    expect(parseFolioIds('{"not":"an array"}', VALID_FOLIO_IDS)).toEqual([]);
 
     const raw = JSON.stringify([
       "1",
@@ -97,7 +196,7 @@ test.describe("Catalog & Folio unit tests", () => {
       "jayu-ai-assistant",
       "mobbin",
     ]);
-    const parsed = parseFolioIds(raw);
+    const parsed = parseFolioIds(raw, VALID_FOLIO_IDS);
     expect(parsed).toEqual(["1", "c13", "jayu-ai-assistant", "mobbin"]);
     expect(getFolioItems(parsed)).toHaveLength(parsed.length);
   });
@@ -123,6 +222,7 @@ test.describe("URL filter state parser & serializer unit tests", () => {
     );
     expect(valid).toEqual({
       searchQuery: "WebGL",
+      selectedTags: [],
       activeWing: "featured",
       favoritesOnly: true,
       viewMode: "compact",
@@ -137,6 +237,7 @@ test.describe("URL filter state parser & serializer unit tests", () => {
     );
     expect(invalid).toEqual({
       searchQuery: "",
+      selectedTags: [],
       activeWing: "all",
       favoritesOnly: false,
       viewMode: "comfort",
@@ -145,6 +246,15 @@ test.describe("URL filter state parser & serializer unit tests", () => {
       hackathonPlatform: "all",
       sourceSection: "all",
     });
+  });
+
+  test("repeated tags preserve order and spacing within labels independently of the original query", () => {
+    const parsed = parseFilterSearchParams("?q=++GiveMotion++分镜+&tag=AI+++视频&tag=&tag=动效&tag=+ai+视频+&tag=C%2B%2B");
+    expect(parsed.searchQuery).toBe("  GiveMotion  分镜 ");
+    expect(parsed.selectedTags).toEqual(["AI 视频", "动效", "C++"]);
+    const serialized = serializeFilterSearchParams(parsed);
+    expect(new URLSearchParams(serialized).getAll("tag")).toEqual(parsed.selectedTags);
+    expect(parseFilterSearchParams(serialized)).toEqual(parsed);
   });
 
   test("serializeFilterSearchParams omits default values and round-trips non-default state", () => {
@@ -165,6 +275,42 @@ test.describe("URL filter state parser & serializer unit tests", () => {
 });
 
 test.describe("Filter functions unit tests", () => {
+  test("keyword search combines fields, preserves spaced labels and understands build intent", () => {
+    expect(matchesKeywords("  ", [])).toBe(true);
+    expect(matchesKeywords("我想做一个分镜App", ["分镜工具"])).toBe(true);
+    expect(matchesKeywords("我想做一个 动效 分镜 App", ["分镜工具", "动效"])).toBe(true);
+    expect(matchesKeywords("  AI   应用 ", ["AI 应用"])).toBe(true);
+    expect(matchesKeywords("AI 应用", ["AI 视频"])).toBe(false);
+    expect(matchesKeywords("分镜\tGIVEmotion", ["givemotion", "分镜"])).toBe(true);
+    expect(matchesKeywords("分镜 缺失", ["分镜", "动效"])).toBe(false);
+    for (const query of ["动效 分镜", "分镜 动效"]) {
+      expect(filterDailyCurations(query, "all").map(item => item.id)).toContain("givemotion-render-parts");
+    }
+  });
+
+  test("reading aliases and whole phrases resolve to all four product records", () => {
+    const expected = sourceProducts.filter(item => item.topicId === "reading-inboxes").map(item => item.id);
+    expect(expected).toHaveLength(4);
+    for (const query of ["稍后读", "稍后阅读", "  Read   LATER ", "我想做一个稍后阅读App"]) {
+      expect(findProductTopic(query)?.id).toBe("reading-inboxes");
+      expect(filterDailyCurations(query, "product").map(item => item.id)).toEqual(expected);
+    }
+  });
+
+  test("exact tag intersections combine with per-wing fields, categories and favorites", () => {
+    const daily = (tags: string[]) =>
+      filterDailyCurations("Leonardo 重渲", "website", true, ["givemotion-render-parts"], tags);
+    expect(daily(["ai 视频", "动效"])).toHaveLength(1);
+    expect(daily(["AI", "动效"])).toHaveLength(0);
+    expect(daily(["动效", "Leonardo"])).toHaveLength(0);
+    expect(filterFeaturedCards("Zurich Fintech", "web", false, [], ["仪表盘", "金融科技"]).map(c => c.id)).toEqual(["1"]);
+    expect(filterFeaturedCards("", "web", false, [], ["仪表盘", "不存在"])).toEqual([]);
+    expect(filterAIContestCards("金奖 光影", false, [], ["midjourney", "概念建筑"]).map(c => c.id)).toEqual(["a1"]);
+    expect(filterAIContestCards("", false, [], ["Midjourney", "不存在"])).toEqual([]);
+    expect(filterSources("Mobbin iOS", "core", false, [], ["真实产品", "组件"]).map(s => s.id)).toEqual(["mobbin"]);
+    expect(filterSources("", "core", false, [], ["真实产品", "不存在"])).toEqual([]);
+  });
+
   test("filterDailyCurations handles query trimming, category, and favorites", () => {
     const all = filterDailyCurations("", "all");
     expect(all.length).toBe(dailyCurations.length);
@@ -293,7 +439,7 @@ test("curations only show a sourced event date and preserve bookmark compatibili
   expect(isCalendarDate("2024-02-29")).toBe(true);
   expect(isCalendarDate("2026-02-29")).toBe(false);
   expect(isCalendarDate("2026-11-31")).toBe(false);
-  expect(parseFolioIds('["c13","hoverstates-web-inspiration"]')).toEqual(["c13", "hoverstates-web-inspiration"]);
+  expect(parseFolioIds('["c13","hoverstates-web-inspiration"]', VALID_FOLIO_IDS)).toEqual(["c13", "hoverstates-web-inspiration"]);
 });
 
 test("edition index separates award types, searches AND terms and returns related project tags", () => {
@@ -435,7 +581,7 @@ test("Paris official track winners stay separate and searchable, and EgoPlay use
   expect(talk.eventDate).toBe("2026-12-01");
   expect(talk.eventSource).toContain("papers_1844");
   expect(talk.href).toBe("https://guochengqian.github.io/talks/egoplay/");
-  expect(parseFolioIds(JSON.stringify([talk.id]))).toEqual([talk.id]);
+  expect(parseFolioIds(JSON.stringify([talk.id]), VALID_FOLIO_IDS)).toEqual([talk.id]);
 });
 
 test("Many-Videos Browsing keeps its program date, author material and bookmark identity", () => {
@@ -444,7 +590,7 @@ test("Many-Videos Browsing keeps its program date, author material and bookmark 
   expect(talk.eventSource).toContain("papers_1484");
   expect(talk.href).toBe("https://anranqi.github.io/img/mvb_author.pdf");
   expect(talk.summary).toContain("不是用画线控制生成");
-  expect(parseFolioIds(JSON.stringify([talk.id]))).toEqual([talk.id]);
+  expect(parseFolioIds(JSON.stringify([talk.id]), VALID_FOLIO_IDS)).toEqual([talk.id]);
 });
 
 test("AI Creativity Awards records publication date and category recognition without overall ranks", () => {

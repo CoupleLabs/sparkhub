@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const journalAppStudies = [
+export const order = 190;
+export const curations = [
   defineSourceProduct({
     id: "day-one-revisit",
     issueNo: "CURATION · 78",

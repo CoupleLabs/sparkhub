@@ -9,13 +9,40 @@ const subscribe = (listener: () => void) => {
   return () => window.removeEventListener("popstate", listener);
 };
 
-export function CurationReturnLink() {
+function useCurationNavigation() {
   const search = useSyncExternalStore(subscribe, () => window.location.search, () => "");
   const params = new URLSearchParams(search);
   const root = params.get("from") === "catalog" ? "/catalog" : "/";
   const filters = parseFilterSearchParams(params);
-  const query = serializeFilterSearchParams({ ...filters, searchQuery: filters.searchQuery.slice(0, 200) });
+  return { root, filters };
+}
+
+export function CurationReturnLink() {
+  const { root, filters } = useCurationNavigation();
+  const query = serializeFilterSearchParams(filters);
   return <Link className="text-sm text-secondary underline underline-offset-4 hover:text-accent" href={root + (query ? "?" + query : "") + "#daily-curations"}>← 返回每日漫游</Link>;
+}
+
+export function CurationTags({ tags }: { tags: readonly string[] }) {
+  const { root, filters } = useCurationNavigation();
+  return (
+    <ul aria-label="主题标签" className="flex flex-wrap gap-2 text-sm text-secondary">
+      {tags.map(tag => {
+        const query = serializeFilterSearchParams({
+          ...filters,
+          selectedTags: [...filters.selectedTags, tag],
+        });
+        return (
+          <li key={tag}>
+            <Link href={`${root}?${query}#daily-curations`}
+              className="inline-block rounded-full border border-border px-3 py-1 hover:border-accent hover:text-accent">
+              {tag}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
 }
 
 export function CurationShareButton({ canonicalUrl }: { canonicalUrl: string }) {

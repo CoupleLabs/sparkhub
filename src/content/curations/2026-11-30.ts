@@ -1,6 +1,7 @@
 import type { DailyCurationItem } from "../../lib/data";
 
-export const november30Curations = [
+export const order = 10;
+export const curations = [
   {
     id: "vexohacks-2026-wearables",
     issueNo: "CURATION · 19",

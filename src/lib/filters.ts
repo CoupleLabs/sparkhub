@@ -1,4 +1,6 @@
-import { findProductTopic, normalizeBuildQuery } from "./product-topics";
+import { matchesKeywords, matchesTags, uniqueTags } from "./search-query";
+import { findProductTopic } from "./product-topics";
+import { bookmarkId } from "./curation-targets";
 import {
   aiContestCards,
   AIContestCard,
@@ -33,10 +35,11 @@ export type WingId =
   | "ai-contests"
   | "sources";
 
-export type ViewDensityMode = "comfort" | "compact";
+export type ViewDensityMode = "comfort" | "compact" | "gallery";
 
 export interface ExhibitionFilterState {
   searchQuery: string;
+  selectedTags: string[];
   activeWing: WingId;
   favoritesOnly: boolean;
   viewMode: ViewDensityMode;
@@ -85,9 +88,10 @@ export function parseFilterSearchParams(
 
   return {
     searchQuery: qParam ?? "",
+    selectedTags: uniqueTags(params.getAll("tag")),
     activeWing: wingParam && VALID_WINGS.has(wingParam) ? wingParam : "all",
     favoritesOnly: favParam === "1" || favParam === "true",
-    viewMode: viewParam === "compact" ? "compact" : "comfort",
+    viewMode: viewParam === "compact" || viewParam === "gallery" ? viewParam : "comfort",
     dailyCategory:
       dailyParam && VALID_DAILY_CATEGORIES.has(dailyParam)
         ? dailyParam
@@ -110,9 +114,10 @@ export function serializeFilterSearchParams(
 ): string {
   const params = new URLSearchParams();
   if (state.searchQuery.trim()) params.set("q", state.searchQuery);
+  for (const tag of uniqueTags(state.selectedTags)) params.append("tag", tag);
   if (state.activeWing !== "all") params.set("wing", state.activeWing);
   if (state.favoritesOnly) params.set("fav", "1");
-  if (state.viewMode === "compact") params.set("view", "compact");
+  if (state.viewMode !== "comfort") params.set("view", state.viewMode);
   if (state.dailyCategory !== "all") params.set("daily", state.dailyCategory);
   if (state.activeCategory !== "all") params.set("cat", state.activeCategory);
   if (state.hackathonPlatform !== "all") {
@@ -132,18 +137,17 @@ export function filterDailyCurations(
   query: string,
   category: CurationCategory,
   favoritesOnly = false,
-  likedIds: string[] = []
+  likedIds: string[] = [],
+  selectedTags: readonly string[] = []
 ): DailyCurationItem[] {
-  const normalized = query.trim().toLowerCase();
-  const intent = normalizeBuildQuery(query);
   const topic = findProductTopic(query);
   return dailyCurations.filter(
     (item) =>
       (category === "all" || item.category === category) &&
-      (!favoritesOnly || likedIds.includes(item.id)) &&
-      (!normalized ||
-        ("sourceId" in item && topic?.id === item.topicId) ||
-        [
+      (!favoritesOnly || likedIds.includes(bookmarkId(item.id))) &&
+      matchesTags(selectedTags, item.tags) &&
+      (("sourceId" in item && topic?.id === item.topicId) ||
+        matchesKeywords(query, [
           ...("sourceId" in item ? [item.strength, item.tradeoff, item.reading?.title ?? "", item.reading?.publisher ?? "", item.reading?.focus ?? ""] : []),
           item.title,
           item.categoryLabel,
@@ -152,7 +156,7 @@ export function filterDailyCurations(
           item.curatorNote,
           item.sourceName,
           ...item.tags,
-        ].some((value) => value.toLowerCase().includes(normalized) || value.toLowerCase().includes(intent)))
+        ]))
   );
 }
 
@@ -160,20 +164,16 @@ export function filterFeaturedCards(
   query: string,
   categoryId: string = "all",
   favoritesOnly = false,
-  likedIds: string[] = []
+  likedIds: string[] = [],
+  selectedTags: readonly string[] = []
 ): DesignCard[] {
-  const normalized = query.trim().toLowerCase();
-  return featuredCards.filter(
-    (card) =>
-      (categoryId === "all" || card.categoryId === categoryId) &&
+  return featuredCards.filter(card => {
+    const tags = card.tags.map(tag => tag.label);
+    return (categoryId === "all" || card.categoryId === categoryId) &&
       (!favoritesOnly || likedIds.includes(card.id)) &&
-      (!normalized ||
-        card.title.toLowerCase().includes(normalized) ||
-        card.subtitle.toLowerCase().includes(normalized) ||
-        card.author.toLowerCase().includes(normalized) ||
-        card.medium.toLowerCase().includes(normalized) ||
-        card.tags.some((t) => t.label.toLowerCase().includes(normalized)))
-  );
+      matchesTags(selectedTags, tags) &&
+      matchesKeywords(query, [card.title, card.subtitle, card.author, card.medium, ...tags]);
+  });
 }
 
 export function filterHackathonEditions(
@@ -182,23 +182,15 @@ export function filterHackathonEditions(
   favoritesOnly = false,
   likedIds: string[] = []
 ): FilteredHackathonEdition[] {
-  const normalized = query.trim().toLowerCase();
-
   return hackathonEditions
     .map((edition) => {
       const matchingProducts = edition.products.filter((p) => {
         const matchesPlatform =
           selectedPlatform === "all" || p.platformCategory === selectedPlatform;
         const matchesFavorite = !favoritesOnly || likedIds.includes(p.id);
-        const matchesSearch =
-          !normalized ||
-          p.title.toLowerCase().includes(normalized) ||
-          p.tagline.toLowerCase().includes(normalized) ||
-          p.summary.toLowerCase().includes(normalized) ||
-          p.targetPlatform.toLowerCase().includes(normalized) ||
-          p.award.toLowerCase().includes(normalized) ||
-          p.team.name.toLowerCase().includes(normalized) ||
-          p.techStack.some((t) => t.toLowerCase().includes(normalized));
+        const matchesSearch = matchesKeywords(query, [
+          p.title, p.tagline, p.summary, p.targetPlatform, p.award, p.team.name, ...p.techStack,
+        ]);
 
         return matchesPlatform && matchesFavorite && matchesSearch;
       });
@@ -214,14 +206,10 @@ export function filterHackathonEditions(
         return null;
       }
 
-      const editionMatchesSearch =
-        !normalized ||
-        edition.name.toLowerCase().includes(normalized) ||
-        edition.englishName.toLowerCase().includes(normalized) ||
-        edition.organizer.toLowerCase().includes(normalized) ||
-        edition.dateDisplay.toLowerCase().includes(normalized) ||
-        edition.description.toLowerCase().includes(normalized) ||
-        edition.location.toLowerCase().includes(normalized);
+      const editionMatchesSearch = matchesKeywords(query, [
+        edition.name, edition.englishName, edition.organizer,
+        edition.dateDisplay, edition.description, edition.location,
+      ]);
 
       if (!editionMatchesSearch) {
         return null;
@@ -263,18 +251,16 @@ export function filterHackathonProducts(
 export function filterAIContestCards(
   query: string,
   favoritesOnly = false,
-  likedIds: string[] = []
+  likedIds: string[] = [],
+  selectedTags: readonly string[] = []
 ): AIContestCard[] {
-  const normalized = query.trim().toLowerCase();
   return aiContestCards.filter(
     (card) =>
       (!favoritesOnly || likedIds.includes(card.id)) &&
-      (!normalized ||
-        card.title.toLowerCase().includes(normalized) ||
-        card.curatorNote.toLowerCase().includes(normalized) ||
-        card.meta.toLowerCase().includes(normalized) ||
-        card.badge.toLowerCase().includes(normalized) ||
-        (card.tags?.some((t) => t.toLowerCase().includes(normalized)) ?? false))
+      matchesTags(selectedTags, card.tags ?? []) &&
+      matchesKeywords(query, [
+        card.title, card.curatorNote, card.meta, card.badge, ...(card.tags ?? []),
+      ])
   );
 }
 
@@ -282,9 +268,9 @@ export function filterSources(
   query: string,
   section: SourceFilter,
   favoritesOnly = false,
-  likedIds: string[] = []
+  likedIds: string[] = [],
+  selectedTags: readonly string[] = []
 ): InspirationSource[] {
-  const normalized = query.trim().toLowerCase();
   return inspirationSources.filter(
     (source) =>
       (section === "all" ||
@@ -292,6 +278,7 @@ export function filterSources(
           ? source.core
           : source.sections.includes(section))) &&
       (!favoritesOnly || likedIds.includes(source.id)) &&
-      matchesSourceQuery(source, normalized)
+      matchesTags(selectedTags, source.focus) &&
+      matchesSourceQuery(source, query)
   );
 }

@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const journalCurations = [
+export const order = 70;
+export const curations = [
   defineSourceProduct({
     id: "rednotebook", issueNo: "CURATION · 33", name: "RedNotebook",
     sourceId: "github-projects", topicId: "journals-and-notes", accent: "accent",

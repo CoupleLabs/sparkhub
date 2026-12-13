@@ -1,8 +1,10 @@
 import type { DailyCurationItem } from "../../lib/data";
 
-export const elevenCreativeFlowsCurations = [
+export const order = 250;
+export const curations = [
   {
     id: "elevencreative-flows-studio",
+    detail: "article",
     issueNo: "CURATION · 88",
     category: "product",
     categoryLabel: "创作工具 · 生成与剪辑",

@@ -43,7 +43,7 @@ export const productTopics = [
     intro: "主动收藏的文章和持续涌入的订阅需要不同的入口。比较四种产品怎样安排挑选、阅读和归档。",
     question: "先挑一篇，还是接着读？",
     prototype: "导入十条新文章，给用户五分钟选出今天要读的两篇。隔天重开，观察星标、归档和未读是否表达了三种不同意图。",
-    aliases: ["稍后读", "阅读器", "订阅阅读", "文章收藏", "阅读清单", "rss", "rss阅读器", "read later", "feed reader"],
+    aliases: ["稍后读", "稍后阅读", "阅读器", "订阅阅读", "文章收藏", "阅读清单", "rss", "rss阅读器", "read later", "feed reader"],
   },
   {
     id: "task-boards",
@@ -123,7 +123,7 @@ export type ProductTopicId = typeof productTopics[number]["id"];
 export const topicPath = (id: ProductTopicId) => `/topics/${id}`;
 
 export function normalizeBuildQuery(value: string) {
-  const text = value.trim().toLowerCase();
+  const text = value.trim().toLowerCase().replace(/\s+/g, " ");
   const intent = text.replace(/^(?:我(?:想要|想|要|准备)|想要|想)(?:构建|搭建|开发|设计|做|找)(?:一[个款种]|个)?/, "")
     .replace(/^(?:构建|搭建|开发|设计|做|找)一[个款种]/, "")
     .replace(/(?:的软件|的产品|应用程序|应用|软件|\s*app)?(?:怎么做|怎么设计)?[？?]?$/i, "");

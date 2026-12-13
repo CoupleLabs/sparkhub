@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { sameTag, uniqueTags } from "@/lib/search-query";
 import Link from "next/link";
 import ProductBookmarkButton from "./ProductBookmarkButton";
 import ProjectMedia from "./ProjectMedia";
@@ -34,16 +35,23 @@ export default function EditionProjects({ editionId, projects, feed = false }: {
     for (const tag of project.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
   }
   const tags = [...counts.keys()].sort((a, b) => counts.get(b)! - counts.get(a)!);
-  const selected = params.get("tag") || "";
-  const tag = counts.has(selected) ? selected : "";
-  const displayedTags = showAllTags ? tags : tags.filter((value, i) => i < 4 || value === tag);
-  const change = (q: string, topic: string, winners: boolean) => {
-    const state = editionFilterQuery(q, topic, winners);
+  const selected = uniqueTags(params.getAll("tag")).flatMap(value => {
+    const tag = tags.find(label => sameTag(label, value));
+    return tag ? [tag] : [];
+  });
+  const displayedTags = showAllTags ? tags : tags.filter((value, i) => i < 4 || selected.includes(value));
+  const change = (q: string, topics: string[], winners: boolean) => {
+    const state = editionFilterQuery(q, topics, winners);
     window.history.replaceState(null, "", window.location.pathname + (state ? "?" + state : ""));
     window.dispatchEvent(new Event(FILTERS_EVENT));
   };
-  const visible = filterProjectSummaries(projects, query, tag, awards);
-  const returnState = editionFilterQuery(query, tag, awards);
+  const toggleTag = (tag: string) => {
+    const next = selected.includes(tag) ? selected.filter(value => value !== tag) : [...selected, tag];
+    change(query, next, awards);
+  };
+  const reset = () => change("", [], false);
+  const visible = filterProjectSummaries(projects, query, selected, awards);
+  const returnState = editionFilterQuery(query, selected, awards);
 
   return <section aria-labelledby="edition-projects" className={styles.gallery}>
     <div className={styles.galleryBar}>
@@ -58,19 +66,20 @@ export default function EditionProjects({ editionId, projects, feed = false }: {
         <label className={styles.search}>
           <span aria-hidden="true" className={styles.lens} />
           <input type="search" aria-label="搜索本届作品" placeholder="搜索本届作品" maxLength={100} value={query}
-            onChange={e => change(e.target.value, tag, awards)} />
-          {query && <button type="button" aria-label="清空作品搜索" onClick={() => change("", tag, awards)}>×</button>}
+            onChange={e => change(e.target.value, selected, awards)} />
+          {query && <button type="button" aria-label="清空作品搜索" onClick={() => change("", selected, awards)}>×</button>}
         </label>
         {hasAwards && <label className={styles.awards}>
-          <input type="checkbox" checked={awards} aria-label="仅看已核实获奖" onChange={e => change(query, tag, e.target.checked)} />
+          <input type="checkbox" checked={awards} aria-label="仅看已核实获奖" onChange={e => change(query, selected, e.target.checked)} />
           <span aria-hidden="true" className={styles.switchTrack} />仅看获奖
         </label>}
       </div>
     </div>
     <div role="group" aria-label="按标签筛选作品" className={styles.filters}>
-      <button type="button" aria-pressed={!tag} onClick={() => change(query, "", awards)}>全部作品</button>
-      {displayedTags.map(value => <button key={value} type="button" aria-pressed={tag === value} onClick={() => change(query, tag === value ? "" : value, awards)}>{value}</button>)}
+      <button type="button" aria-pressed={selected.length === 0} onClick={() => change(query, [], awards)}>全部作品</button>
+      {displayedTags.map(value => <button key={value} type="button" aria-pressed={selected.includes(value)} onClick={() => toggleTag(value)}>{value}</button>)}
       {tags.length > 4 && <button type="button" className={styles.more} aria-expanded={showAllTags} onClick={() => setShowAllTags(!showAllTags)}>{showAllTags ? "收起标签 −" : "更多标签 ＋"}</button>}
+      {returnState && visible.length > 0 && <button type="button" onClick={reset}>清空筛选</button>}
     </div>
 
     {visible.length ? <ul className={styles.grid} data-mixed={visible.some(item => !item.preview && !item.youtubeDemoId)}>
@@ -94,13 +103,13 @@ export default function EditionProjects({ editionId, projects, feed = false }: {
                 <p className={styles.abstract}>{project.summary}</p>
                 {project.demoUrl && <a className={styles.demoLink} href={project.demoUrl} target="_blank" rel="noreferrer">看原始演示 ↗</a>}
                 <div className={styles.keywords}>{project.tags.map(value =>
-                  <button key={value} type="button" aria-pressed={tag === value} onClick={() => change(query, tag === value ? "" : value, awards)}>#{value}</button>
+                  <button key={value} type="button" aria-pressed={selected.includes(value)} onClick={() => toggleTag(value)}>#{value}</button>
                 )}</div>
               </div>
             </div>
           </article>
         </li>;
       })}
-    </ul> : <div className={styles.empty}>没有符合条件的作品。<button type="button" onClick={() => change("", "", false)}>清空筛选 ↗</button></div>}
+    </ul> : <div className={styles.empty}>没有符合条件的作品。<button type="button" onClick={reset}>清空筛选 ↗</button></div>}
   </section>;
 }

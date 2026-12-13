@@ -3,12 +3,23 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "curations": "node scripts/register-curations.mjs",
+    "preinbox": "npm run curations",
+    "inbox": "node scripts/inbox.mjs",
+    "preevidence": "npm run curations",
+    "evidence": "node scripts/evidence.mjs",
+    "postinstall": "npm run curations",
+    "predev": "npm run curations",
+    "prebuild": "npm run curations",
+    "pretypecheck": "npm run curations",
+    "pretest:unit": "npm run curations",
+    "pretest:e2e": "npm run curations",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test:unit": "node --test scripts/*.test.mjs && PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 playwright test tests/unit.spec.ts",
+    "test:unit": "node --test scripts/*.test.mjs && PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 playwright test tests/unit.spec.ts tests/curation-registration.spec.ts",
     "test:e2e": "playwright test",
     "import:hackathon": "node scripts/import-hackathon-edition.mjs"
   },
@@ -28,6 +39,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.0",
+    "jiti": "2.7.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

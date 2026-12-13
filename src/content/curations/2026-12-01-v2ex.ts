@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const v2exCurations = [
+export const order = 60;
+export const curations = [
   defineSourceProduct({
     id: "paperlens-ocr-review",
     projectUrl: "https://github.com/fatelei/paperlens",

@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const designHandoffStudies = [
+export const order = 140;
+export const curations = [
   defineSourceProduct({
     id: "penpot-inspect",
     screenshot: {

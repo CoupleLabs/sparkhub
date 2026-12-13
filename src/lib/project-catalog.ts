@@ -30,7 +30,7 @@ export const projectEditionSummaries: ProjectEditionSummary[] = projectEditions.
 export const getProjectEdition = (id: string) => projectEditions.find(edition => edition.id === id);
 
 export const searchableProjects = projectEditions.flatMap(edition =>
-  edition.projects.map(({ slug, name, tags, summary, sourceUrl }) => ({
-    path: projectPath(edition.id, slug), editionName: edition.name, name, tags, summary, sourceUrl,
+  edition.projects.map(({ slug, name, tags, summary, sourceUrl, demoUrl, preview }) => ({
+    path: projectPath(edition.id, slug), editionName: edition.name, name, tags, summary, sourceUrl, demoUrl, preview,
   }))
 );

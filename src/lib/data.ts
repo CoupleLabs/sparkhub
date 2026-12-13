@@ -1,35 +1,5 @@
-import { giveMotionCurations } from "../content/curations/givemotion";
-import { qwenSvgCurations } from "../content/curations/qwen-svg";
-import { nodetoolCurations } from "../content/curations/nodetool";
-import { colorSchemerCurations } from "../content/curations/color-schemer";
-import { callableLipsyncCurations } from "../content/curations/callable-lipsync";
-import { excalideoCurations } from "../content/curations/excalideo";
-import { elevenCreativeFlowsCurations } from "../content/curations/elevencreative-flows";
-import { ultramockCurations } from "../content/curations/ultramock";
-import { d20BenchCurations } from "../content/curations/2026-12-06-d20-bench";
-import { videoMattingCurations } from "../content/curations/2026-12-06-video-matting";
-import { siggraphAsiaCurations } from "../content/curations/2026-12-02-siggraph-asia";
-import { imageDeliveryCurations } from "../content/curations/2026-12-02-image-workflows";
-import { journalAppStudies } from "../content/curations/research-journals-and-notes";
-import { brainstormingStudies } from "../content/curations/research-brainstorming";
-import { expenseBudgetsStudies } from "../content/curations/research-expense-budgets";
-import { habitTrackingStudies } from "../content/curations/research-habit-tracking";
-import { schedulingStudies } from "../content/curations/research-scheduling";
-import { designHandoffStudies } from "../content/curations/research-design-handoff";
-import { podcastPlayersStudies } from "../content/curations/research-podcast-players";
-import { photoLibrariesStudies } from "../content/curations/research-photo-libraries";
-import { formStudies } from "../content/curations/research-forms-and-surveys";
-import { taskBoardsStudies } from "../content/curations/research-task-boards";
-import { readingInboxesStudies } from "../content/curations/research-reading-inboxes";
-import { assetLibrariesStudies } from "../content/curations/research-asset-libraries";
-import { brainstormingCurations } from "../content/curations/brainstorming";
-import { journalCurations } from "../content/curations/journals-and-notes";
+import { curationBatches } from "../../build/curations";
 import { defineSourceProduct, type SourceProduct } from "./source-product-record";
-import { v2exCurations } from "../content/curations/2026-12-01-v2ex";
-import { discoveryCurations } from "../content/curations/2026-12-01-discovery";
-import { creativeWorkflowCurations } from "../content/curations/2026-12-01-creative-workflows";
-import { december01Curations } from "../content/curations/2026-12-01";
-import { november30Curations } from "../content/curations/2026-11-30";
 import { CURATORIAL_GRADIENTS, CuratorialGradient } from "./palettes";
 
 export type AccentTone = "accent" | "purple" | "green" | "yellow";
@@ -70,6 +40,7 @@ export type CurationCategory = "all" | "product" | "event" | "website";
 
 export interface CurationFields {
   id: string;
+  detail?: "article";
   issueNo: string;
   categoryLabel: string;
   title: string;
@@ -435,38 +406,21 @@ export const featuredCards: DesignCard[] = [
   },
 ];
 
+type CurationBatch = { order: number; curations: DailyCurationItem[] };
+
+export function orderCurations(batches: CurationBatch[]) {
+  const orders = new Set<number>();
+  for (const { order, curations } of batches) {
+    if (!Number.isSafeInteger(order) || order < 1 || orders.has(order)) {
+      throw new Error(`Invalid or duplicate curation order ${order} for ${curations[0]?.id}`);
+    }
+    orders.add(order);
+  }
+  return [...batches].sort((a, b) => b.order - a.order).flatMap(batch => batch.curations);
+}
+
 export const dailyCurations: DailyCurationItem[] = [
-  ...giveMotionCurations,
-  ...qwenSvgCurations,
-  ...nodetoolCurations,
-  ...colorSchemerCurations,
-  ...callableLipsyncCurations,
-  ...excalideoCurations,
-  ...elevenCreativeFlowsCurations,
-  ...ultramockCurations,
-  ...d20BenchCurations,
-  ...videoMattingCurations,
-  ...siggraphAsiaCurations,
-  ...imageDeliveryCurations,
-  ...journalAppStudies,
-  ...brainstormingStudies,
-  ...expenseBudgetsStudies,
-  ...habitTrackingStudies,
-  ...schedulingStudies,
-  ...designHandoffStudies,
-  ...podcastPlayersStudies,
-  ...photoLibrariesStudies,
-  ...formStudies,
-  ...taskBoardsStudies,
-  ...readingInboxesStudies,
-  ...assetLibrariesStudies,
-  ...journalCurations,
-  ...v2exCurations,
-  ...discoveryCurations,
-  ...brainstormingCurations,
-  ...creativeWorkflowCurations,
-  ...december01Curations,
-  ...november30Curations,
+  ...orderCurations(curationBatches),
   {
     id: "c13",
     issueNo: "CURATION · 13",

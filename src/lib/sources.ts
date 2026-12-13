@@ -1,10 +1,12 @@
+import { matchesKeywords } from "./search-query";
+
 /**
  * Inspiration Source Atlas · 灵感信源图谱
  *
  * SparkHub 的灵感信源登记表，同时承担两项职责：
  * 1. 前台展示：WING V「灵感信源图谱」按板块（App / SaaS / Web / 设计系统 …）陈列信源；
- * 2. 巡航清单：每日漫游志（dailyCurations）在采撷新条目时，按 `cadence` 决定扫描频率，
- *    按 `diet` 控制「真实产品 70% · 视觉案例 20% · 跨界实验 10%」的配比。
+ * 2. 巡航清单：`cadence` 给出建议回访频率，`diet` 标记内容类型。
+ *    真实产品 70%、视觉案例 20%、跨界实验 10% 为编辑目标。
  *
  * 维护约定：
  * - 一个站点只登记一次，`sections` 第一个值为主板块，其余为交叉陈列板块。
@@ -1327,14 +1329,8 @@ export function getScanPlan() {
 }
 
 export function matchesSourceQuery(source: InspirationSource, query: string) {
-  const q = query.trim().toLowerCase();
-  if (!q) return true;
-  return (
-    source.name.toLowerCase().includes(q) ||
-    source.summary.toLowerCase().includes(q) ||
-    source.url.toLowerCase().includes(q) ||
-    (source.group?.toLowerCase().includes(q) ?? false) ||
-    source.focus.some((f) => f.toLowerCase().includes(q)) ||
-    (source.platforms?.some((p) => p.toLowerCase().includes(q)) ?? false)
-  );
+  return matchesKeywords(query, [
+    source.name, source.summary, source.url, source.group ?? "",
+    ...source.focus, ...(source.platforms ?? []),
+  ]);
 }

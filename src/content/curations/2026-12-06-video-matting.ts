@@ -1,8 +1,10 @@
 import type { DailyCurationItem } from "../../lib/data";
 
-export const videoMattingCurations = [
+export const order = 220;
+export const curations = [
   {
     id: "neurips-2026-videomama-plusplus",
+    detail: "article",
     issueNo: "CURATION · 84",
     category: "event",
     categoryLabel: "AI 大会论文 · 视频抠像",

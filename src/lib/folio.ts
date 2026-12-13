@@ -1,4 +1,5 @@
 import type { SearchableProject } from "./project-index";
+import type { FolioEntry } from "./folio-state";
 import {
   aiContestCards,
   dailyCurations,
@@ -7,6 +8,7 @@ import {
 import { allHackathonProducts } from "./hackathons";
 import { sourceProductDetailPath, productSources, sourcePath } from "./source-products";
 import { curationDetailPath } from "./curation-details";
+import { bookmarkId, linkedCurationPath } from "./curation-targets";
 import { inspirationSources } from "./sources";
 
 export interface FolioItem {
@@ -17,6 +19,7 @@ export interface FolioItem {
   title: string;
   authorOrHost: string;
   summary: string;
+  curatorNote?: string;
   tags: string[];
   href?: string;
   detailPath?: string;
@@ -28,7 +31,7 @@ export const DEFAULT_SITE_URL =
 
 export function getFolioItems(likedIds: readonly string[], projects: readonly SearchableProject[] = []): FolioItem[] {
   if (likedIds.length === 0) return [];
-  const likedSet = new Set(likedIds);
+  const likedSet = new Set(likedIds.map(bookmarkId));
   const list: FolioItem[] = [];
 
   featuredCards.forEach((c) => {
@@ -49,18 +52,21 @@ export function getFolioItems(likedIds: readonly string[], projects: readonly Se
   });
 
   dailyCurations.forEach((d) => {
-    if (likedSet.has(d.id)) {
+    const id = bookmarkId(d.id);
+    // Prefer the indexed project. Keep the editorial link usable while its index is offline.
+    if (likedSet.has(id) && (id === d.id || !projects.some(project => project.path === id))) {
       list.push({
-        id: d.id,
+        id,
         type: "daily",
         typeLabel: "每日漫游",
         catalogNo: d.issueNo,
         title: d.title,
         authorOrHost: d.creatorOrHost,
         summary: d.summary,
+        curatorNote: d.curatorNote,
         tags: d.tags,
         href: d.href,
-        detailPath: curationDetailPath(d.id) ?? sourceProductDetailPath(d.id),
+        detailPath: curationDetailPath(d.id) ?? linkedCurationPath(d.id) ?? sourceProductDetailPath(d.id),
         accent: d.accent,
       });
     }
@@ -134,8 +140,11 @@ export function getFolioItems(likedIds: readonly string[], projects: readonly Se
 export function buildFolioMarkdown(
   items: readonly FolioItem[],
   today: string,
-  siteUrl: string = DEFAULT_SITE_URL
+  siteUrl: string = DEFAULT_SITE_URL,
+  entries: readonly FolioEntry[] = [],
 ): string {
+  const metadata = new Map(entries.map(entry => [entry.id, entry]));
+  const personalText = (value: string) => value.replace(/[\\`*_{}[\]<>#!|~]/g, "\\$&").replace(/\r?\n|\r/g, "\n  ");
   let md = `# SparkHub 个人策展档案 · Curatorial Folio\n\n`;
   md += `> 导出日期：${today} | 典藏总量：${items.length} 件灵感馆藏\n`;
   md += `> 来源：SparkHub 数字艺术与灵感策展志 (${siteUrl})\n\n---\n\n`;
@@ -145,6 +154,12 @@ export function buildFolioMarkdown(
     md += `- **类别**：${item.typeLabel}\n`;
     md += `- **作者 / 出处**：${item.authorOrHost}\n`;
     md += `- **文献摘要**：${item.summary}\n`;
+    const personal = metadata.get(item.id);
+    if (personal?.savedAt) md += `- **收藏时间**：${personal.savedAt}\n`;
+    if (personal?.folders.length) md += `- **所属画夹**：${personal.folders.map(personalText).join("、")}\n`;
+    if (personal?.tags.length) md += `- **个人标签**：${personal.tags.map(personalText).join("、")}\n`;
+    if (item.curatorNote) md += `- **策展手记**：${item.curatorNote}\n`;
+    if (personal?.note) md += `- **个人备注**：${personalText(personal.note)}\n`;
     if (item.tags.length > 0) {
       md += `- **标签**：${item.tags.map((t) => `#${t}`).join(" ")}\n`;
     }

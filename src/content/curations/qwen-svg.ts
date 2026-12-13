@@ -1,8 +1,10 @@
 import type { DailyCurationItem } from "../../lib/data";
 
-export const qwenSvgCurations = [
+export const order = 300;
+export const curations = [
   {
     id: "qwen-svg-editable-motion",
+    detail: "article",
     issueNo: "CURATION · 93",
     category: "website",
     categoryLabel: "研究样例 · 可编辑动效",

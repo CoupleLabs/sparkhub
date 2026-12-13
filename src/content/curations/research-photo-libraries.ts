@@ -1,6 +1,7 @@
 import { defineSourceProduct } from "../../lib/source-product-record";
 
-export const photoLibrariesStudies = [
+export const order = 120;
+export const curations = [
   defineSourceProduct({
     id: "immich-people",
     screenshot: {

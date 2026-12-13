@@ -3,6 +3,7 @@ import {
   aiContestCards,
   categories,
   dailyCurations,
+  type DailyCurationItem,
   DesignCard,
   featuredCards,
 } from "./data";
@@ -18,7 +19,9 @@ import {
   SOURCES_LAST_VERIFIED,
   sourceSections,
 } from "./sources";
-import { VALID_FOLIO_IDS } from "./useCuratorialFolio";
+import { curationTargets } from "./curation-targets";
+import { getProjectEdition } from "./project-catalog";
+import { productTopics } from "./product-topics";
 
 const VALID_ACCENTS: ReadonlySet<AccentTone> = new Set([
   "accent",
@@ -54,21 +57,27 @@ function isValidHttpsUrl(value: string): boolean {
   }
 }
 
-export function validateCuratorialCatalog(): string[] {
-  const errors: string[] = [];
-
-  // 1. Global ID uniqueness and VALID_FOLIO_IDS parity
-  const allCatalogIds = [
+function catalogIds(curations: readonly DailyCurationItem[]) {
+  return [
     ...featuredCards.map((c) => c.id),
-    ...dailyCurations.map((d) => d.id),
+    ...curations.map((d) => d.id),
     ...allHackathonProducts.map((p) => p.id),
     ...aiContestCards.map((a) => a.id),
     ...inspirationSources.map((s) => s.id),
   ];
+}
 
+export const VALID_FOLIO_IDS: ReadonlySet<string> = new Set(catalogIds(dailyCurations));
+
+const ROUTE_SEGMENT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export function validateCuratorialCatalog(curations = dailyCurations): string[] {
+  const errors: string[] = [];
+
+  // 1. Global ID uniqueness before deduplication for bookmarks
   const seenIds = new Set<string>();
-  for (const id of allCatalogIds) {
-    if (!id.trim()) {
+  for (const id of catalogIds(curations)) {
+    if (!id?.trim()) {
       errors.push("Catalog contains an empty item ID");
     } else if (seenIds.has(id)) {
       errors.push(`Duplicate catalog item ID: "${id}"`);
@@ -76,24 +85,46 @@ export function validateCuratorialCatalog(): string[] {
     seenIds.add(id);
   }
 
-  for (const id of seenIds) {
-    if (!VALID_FOLIO_IDS.has(id)) {
-      errors.push(`Catalog ID "${id}" is missing from VALID_FOLIO_IDS`);
-    }
-  }
-  for (const id of VALID_FOLIO_IDS) {
-    if (!seenIds.has(id)) {
-      errors.push(`VALID_FOLIO_IDS contains stale ID "${id}" not in catalog`);
-    }
-  }
-
   // 2. Wing I: Daily Curations
-  for (const item of dailyCurations) {
+  for (const [id, { editionId, projectSlug }] of curationTargets) {
+    const edition = getProjectEdition(editionId);
+    if (!curations.some(item => item.id === id) || !edition ||
+        (projectSlug !== undefined && !edition.projects.some(project => project.slug === projectSlug))) {
+      errors.push(`Broken curation target: ${id} → ${editionId}/${projectSlug ?? "feed"}`);
+    }
+  }
+  const productSlugs = new Set(allHackathonProducts.map(product => product.id));
+  for (const item of curations) {
+    if (!ROUTE_SEGMENT.test(item.id)) {
+      errors.push(`Invalid curation ID "${item.id}"`);
+    }
+    if (item.detail !== undefined && item.detail !== "article") {
+      errors.push(`Unknown detail type for "${item.id}"`);
+    }
+    const routes = [item.detail === "article", "sourceId" in item, curationTargets.has(item.id)];
+    if (routes.filter(Boolean).length > 1) {
+      errors.push(`Conflicting detail routes for "${item.id}"`);
+    }
+    if ("sourceId" in item) {
+      if (!inspirationSources.some(source => source.id === item.sourceId)) {
+        errors.push(`Unknown source "${item.sourceId}" for "${item.id}"`);
+      }
+      if (!productTopics.some(topic => topic.id === item.topicId)) {
+        errors.push(`Unknown topic "${item.topicId}" for "${item.id}"`);
+      }
+      if (!item.slug || !ROUTE_SEGMENT.test(item.slug) || productSlugs.has(item.slug)) {
+        errors.push(`Invalid or duplicate product route "/products/${item.slug}"`);
+      }
+      productSlugs.add(item.slug);
+    }
+    if (!item.sourceName?.trim() || !item.creatorOrHost?.trim()) {
+      errors.push(`Daily curation "${item.id}" is missing provenance`);
+    }
     if (!item.title.trim() || !item.summary.trim() || !item.curatorNote.trim()) {
       errors.push(`Daily curation "${item.id}" has empty text fields`);
     }
     if (
-      (item.eventDate || item.eventSource) &&
+      (item.eventDate !== undefined || item.eventSource !== undefined) &&
       (item.category !== "event" || !item.eventDate ||
         !isCalendarDate(item.eventDate) || !item.eventSource ||
         !isValidHttpsUrl(item.eventSource))

@@ -1,8 +1,10 @@
 import type { DailyCurationItem } from "../../lib/data";
 
-export const colorSchemerCurations = [
+export const order = 280;
+export const curations = [
   {
     id: "color-schemer-semantic-tokens",
+    detail: "article",
     issueNo: "CURATION · 91",
     category: "product",
     categoryLabel: "设计工具 · 色彩系统",

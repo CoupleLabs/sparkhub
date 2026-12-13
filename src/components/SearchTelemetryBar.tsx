@@ -5,6 +5,8 @@ import { SearchTelemetryStats } from "@/lib/useExhibitionFilters";
 interface SearchTelemetryBarProps {
   searchQuery: string;
   stats: SearchTelemetryStats;
+  selectedTags: readonly string[];
+  onRemoveTag: (tag: string) => void;
   projectsPending: boolean;
   onNavigateSection: (sectionId: string) => void;
   onResetSearch: () => void;
@@ -13,6 +15,8 @@ interface SearchTelemetryBarProps {
 export default function SearchTelemetryBar({
   searchQuery,
   stats,
+  selectedTags,
+  onRemoveTag,
   projectsPending,
   onNavigateSection,
   onResetSearch,
@@ -24,14 +28,28 @@ export default function SearchTelemetryBar({
       className="bg-darkroom text-darkroom-fg border-b border-border px-6 lg:px-12 py-3"
     >
       <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3 text-xs font-mono-meta">
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-3 [overflow-wrap:anywhere]">
           <span className="inline-flex items-center gap-1.5 text-darkroom-blush">
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
             <span>ARCHIVE FILTER ACTIVE</span>
           </span>
           <span className="text-white/40">|</span>
+          {searchQuery.trim() && (
+            <span>关键词 “<strong className="whitespace-pre-wrap text-white">{searchQuery}</strong>”</span>
+          )}
+          {selectedTags.map(tag => (
+            <button
+              key={tag}
+              type="button"
+              onClick={() => onRemoveTag(tag)}
+              aria-label={`移除标签 ${tag}`}
+              className="max-w-full rounded-full border border-white/40 px-3 py-1.5 text-white hover:border-white"
+            >
+              #{tag} <span aria-hidden="true">✕</span>
+            </button>
+          ))}
           <span>
-            关键词 “<strong className="text-white">{searchQuery}</strong>” 共命中{" "}
+            共命中{" "}
             <strong className="text-darkroom-blush">{stats.total}</strong> 项馆藏{projectsPending && "（赛事作品待加载）"}
           </span>
           <a

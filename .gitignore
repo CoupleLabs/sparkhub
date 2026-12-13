@@ -22,6 +22,7 @@
 
 # production
 /build
+/.sparkhub/
 
 # misc
 .DS_Store

@@ -1,8 +1,10 @@
 import type { DailyCurationItem } from "../../lib/data";
 
-export const d20BenchCurations = [
+export const order = 230;
+export const curations = [
   {
     id: "d20-bench",
+    detail: "article",
     issueNo: "CURATION · 85",
     category: "product",
     categoryLabel: "独立工具 · AI 游戏评测",

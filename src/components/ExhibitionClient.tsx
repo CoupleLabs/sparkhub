@@ -24,7 +24,8 @@ import {
   pickRandomDossier,
 } from "@/lib/dossier";
 import { curationDetailPath } from "@/lib/curation-details";
-import { serializeFilterSearchParams, ViewDensityMode, WingId } from "@/lib/filters";
+import { bookmarkId, linkedCurationPath } from "@/lib/curation-targets";
+import type { ViewDensityMode, WingId } from "@/lib/filters";
 import { useCuratorialFolio } from "@/lib/useCuratorialFolio";
 import { useExhibitionFilters } from "@/lib/useExhibitionFilters";
 
@@ -66,7 +67,7 @@ export default function ExhibitionClient({
     activeCategory,
     setActiveCategory,
     dailyCategory,
-    hackathonPlatform,
+    filterQuery,
     setDailyCategory,
     sourceSection,
     setSourceSection,
@@ -83,12 +84,15 @@ export default function ExhibitionClient({
     matchingEditions,
     matchingProjects,
     searchStats,
+    searching,
+    selectedTags,
+    resetSearch,
     handleToggleTag,
     handleHeaderNavigate,
   } = useExhibitionFilters(likedIds, editions);
 
-  const curationFilters = serializeFilterSearchParams({ searchQuery: searchQuery.slice(0, 200), activeWing, favoritesOnly, viewMode, dailyCategory, activeCategory, hackathonPlatform, sourceSection });
-  const curationQuery = [catalogView ? "from=catalog" : "", curationFilters].filter(Boolean).join("&");
+  const curationQuery = [catalogView ? "from=catalog" : "", filterQuery].filter(Boolean).join("&");
+  const projectQuery = [filterQuery, catalogView ? "from=catalog" : "from=home"].filter(Boolean).join("&");
   const topic = findProductTopic(deferredSearchQuery);
   function openSearchTopic() {
     const match = findProductTopic(searchQuery);
@@ -105,7 +109,7 @@ export default function ExhibitionClient({
         onOpenFolio={() => setFolioOpen(true)}
         onRandomSerendipity={() => {
           const item = pickRandomDossier();
-          const path = curationDetailPath(item.id) ?? sourceProductDetailPath(item.id);
+          const path = curationDetailPath(item.id) ?? linkedCurationPath(item.id) ?? sourceProductDetailPath(item.id);
           if (path) router.push(path);
           else setInspectingDossier(item);
         }}
@@ -115,9 +119,21 @@ export default function ExhibitionClient({
 
       <main className="flex-1">
         {catalogView ? (
-          <CatalogIntro searchQuery={searchQuery} onSearchChange={setSearchQuery} />
+          <CatalogIntro
+            filterQuery={filterQuery}
+            selectedTags={selectedTags}
+            onSelectTag={handleToggleTag}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+          />
         ) : (
-          <Hero searchQuery={searchQuery} onSearchChange={setSearchQuery} onSubmitSearch={openSearchTopic} />
+          <Hero
+            selectedTags={selectedTags}
+            onSelectTag={handleToggleTag}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            onSubmitSearch={openSearchTopic}
+          />
         )}
 
         {topic && !favoritesOnly && (activeWing === "all" || activeWing === "daily-curations") && <div className="mx-auto max-w-[1440px] px-6 pb-5 lg:px-12">
@@ -129,7 +145,7 @@ export default function ExhibitionClient({
 
         <QuickViewToolbar
           activeWing={activeWing}
-          editionCount={editions.featured.length}
+          stats={searchStats}
           onSelectWing={setActiveWing}
           favoritesOnly={favoritesOnly}
           onToggleFavoritesOnly={() => setFavoritesOnly((prev) => !prev)}
@@ -138,13 +154,15 @@ export default function ExhibitionClient({
           onChangeViewMode={setViewMode}
         />
 
-        {searchStats && (
+        {searching && (
           <SearchTelemetryBar
+            selectedTags={selectedTags}
             searchQuery={deferredSearchQuery}
             stats={searchStats}
             projectsPending={!directory.projects}
             onNavigateSection={handleHeaderNavigate}
-            onResetSearch={() => setSearchQuery("")}
+            onResetSearch={resetSearch}
+            onRemoveTag={handleToggleTag}
           />
         )}
 
@@ -153,6 +171,7 @@ export default function ExhibitionClient({
             curationQuery={curationQuery}
             selectedTab={dailyCategory}
             onSelectTab={setDailyCategory}
+            selectedTags={selectedTags}
             searchQuery={deferredSearchQuery}
             onSelectTag={handleToggleTag}
             likedIds={likedIds}
@@ -171,6 +190,7 @@ export default function ExhibitionClient({
             <CategoryBar
               activeCategory={activeCategory}
               onSelectCategory={setActiveCategory}
+              selectedTags={selectedTags}
               searchQuery={deferredSearchQuery}
               favoritesOnly={favoritesOnly}
               likedIds={likedIds}
@@ -178,6 +198,7 @@ export default function ExhibitionClient({
 
             <FeaturedSection
               activeCategory={activeCategory}
+              selectedTags={selectedTags}
               searchQuery={deferredSearchQuery}
               onSelectTag={handleToggleTag}
               likedIds={likedIds}
@@ -191,14 +212,19 @@ export default function ExhibitionClient({
 
         {(activeWing === "all" || activeWing === "hackathons") && (
           <HackathonSection
+            viewMode={viewMode}
+            projectQuery={projectQuery}
             projects={matchingProjects} directory={directory} editions={matchingEditions}
             recent={editions.showingRecent} year={competitionYear}
+            selectedTags={selectedTags}
+            onSelectTag={handleToggleTag}
             searchQuery={deferredSearchQuery} favoritesOnly={favoritesOnly}
           />
         )}
 
         {(activeWing === "all" || activeWing === "ai-contests") && (
           <AIContestSection
+            selectedTags={selectedTags}
             searchQuery={deferredSearchQuery}
             onSelectTag={handleToggleTag}
             likedIds={likedIds}
@@ -215,6 +241,7 @@ export default function ExhibitionClient({
           <SourceAtlasSection
             selectedSection={sourceSection}
             onSelectSection={setSourceSection}
+            selectedTags={selectedTags}
             searchQuery={deferredSearchQuery}
             onSelectTag={handleToggleTag}
             likedIds={likedIds}
@@ -242,7 +269,7 @@ export default function ExhibitionClient({
           key={inspectingDossier.id}
           item={inspectingDossier}
           onClose={() => setInspectingDossier(null)}
-          liked={likedIds.includes(inspectingDossier.id)}
+          liked={likedIds.includes(bookmarkId(inspectingDossier.id))}
           onToggleLike={(id) => handleToggleLike(id)}
           onSelectTag={handleToggleTag}
         />

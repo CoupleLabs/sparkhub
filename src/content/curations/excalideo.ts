@@ -1,8 +1,10 @@
 import type { DailyCurationItem } from "../../lib/data";
 
-export const excalideoCurations = [
+export const order = 260;
+export const curations = [
   {
     id: "excalideo-ai-edit-history",
+    detail: "article",
     issueNo: "CURATION · 89",
     category: "product",
     categoryLabel: "创作工具 · AI 剪辑",

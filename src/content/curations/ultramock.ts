@@ -1,8 +1,10 @@
 import type { DailyCurationItem } from "../../lib/data";
 
-export const ultramockCurations = [
+export const order = 240;
+export const curations = [
   {
     id: "ultramock",
+    detail: "article",
     issueNo: "CURATION · 86",
     category: "product",
     categoryLabel: "设计工具 · 产品演示",

@@ -1,4 +1,5 @@
 import ProjectBookmarkProvider from "@/components/ProjectBookmarkProvider";
+import { VALID_FOLIO_IDS, validateCuratorialCatalog } from "@/lib/catalog-schema";
 import { searchableProjects } from "@/lib/project-catalog";
 import type { Metadata } from "next";
 import {
@@ -9,6 +10,10 @@ import {
   SITE_URL,
 } from "@/lib/seo";
 import "./globals.css";
+
+const errors = validateCuratorialCatalog();
+if (errors.length) throw new Error(errors.join("\n"));
+const bookmarkIds = [...VALID_FOLIO_IDS, ...searchableProjects.map(project => project.path)];
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
@@ -81,7 +86,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-full flex flex-col text-dark">
-        <ProjectBookmarkProvider ids={searchableProjects.map(project => project.path)}>{children}</ProjectBookmarkProvider>
+        <ProjectBookmarkProvider ids={bookmarkIds}>{children}</ProjectBookmarkProvider>
       </body>
     </html>
   );

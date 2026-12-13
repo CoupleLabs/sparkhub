@@ -5,10 +5,9 @@ import {
   useDeferredValue,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
-import { normalizeBuildQuery } from "./product-topics";
+import { hasTag, matchesKeywords, matchesTags, sameTag } from "./search-query";
 import { CurationCategory } from "./data";
 import { useProjectDirectory } from "./useProjectDirectory";
 import { matchEditionTitle, type homeCompetitionEditions } from "./project-index";
@@ -40,16 +39,18 @@ export function useExhibitionFilters(likedIds: string[], editions: ReturnType<ty
   const [hackathonPlatform, setHackathonPlatform] =
     useState<PlatformCategory>("all");
   const [sourceSection, setSourceSection] = useState<SourceFilter>("all");
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeWing, setActiveWing] = useState<WingId>("all");
   const [viewMode, setViewMode] = useState<ViewDensityMode>("comfort");
   const [favoritesOnly, setFavoritesOnly] = useState(false);
-  const urlReadyRef = useRef(false);
+  const [urlReady, setUrlReady] = useState(false);
 
   useEffect(() => {
     const syncFromUrl = () => {
       const next = parseFilterSearchParams(window.location.search);
       setSearchQuery(next.searchQuery);
+      setSelectedTags(next.selectedTags);
       setActiveWing(next.activeWing);
       setFavoritesOnly(next.favoritesOnly);
       setViewMode(next.viewMode);
@@ -57,42 +58,18 @@ export function useExhibitionFilters(likedIds: string[], editions: ReturnType<ty
       setActiveCategory(next.activeCategory);
       setHackathonPlatform(next.hackathonPlatform);
       setSourceSection(next.sourceSection);
+      setUrlReady(true);
     };
 
-    if (window.location.search) {
-      syncFromUrl();
-    }
+    syncFromUrl();
 
     window.addEventListener("popstate", syncFromUrl);
     return () => window.removeEventListener("popstate", syncFromUrl);
   }, []);
 
-  useEffect(() => {
-    if (!urlReadyRef.current) {
-      urlReadyRef.current = true;
-      return;
-    }
-
-    const searchStr = serializeFilterSearchParams({
-      searchQuery,
-      activeWing,
-      favoritesOnly,
-      viewMode,
-      dailyCategory,
-      activeCategory,
-      hackathonPlatform,
-      sourceSection,
-    });
-    const nextUrl = `${window.location.pathname}${
-      searchStr ? `?${searchStr}` : ""
-    }${window.location.hash}`;
-    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-
-    if (nextUrl !== currentUrl) {
-      window.history.replaceState(null, "", nextUrl);
-    }
-  }, [
+  const filterQuery = serializeFilterSearchParams({
     searchQuery,
+    selectedTags,
     activeWing,
     favoritesOnly,
     viewMode,
@@ -100,58 +77,48 @@ export function useExhibitionFilters(likedIds: string[], editions: ReturnType<ty
     activeCategory,
     hackathonPlatform,
     sourceSection,
-  ]);
+  });
+
+  useEffect(() => {
+    if (!urlReady) return;
+    const nextUrl = `${window.location.pathname}${
+      filterQuery ? `?${filterQuery}` : ""
+    }${window.location.hash}`;
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+
+    if (nextUrl !== currentUrl) {
+      window.history.replaceState(null, "", nextUrl);
+    }
+  }, [urlReady, filterQuery]);
 
   const deferredSearchQuery = useDeferredValue(searchQuery);
-  const normalizedQuery = deferredSearchQuery.trim().toLowerCase();
-
-  const searchingProjects = !!normalizedQuery || favoritesOnly;
-  const directory = useProjectDirectory(searchingProjects);
+  const searching = Boolean(deferredSearchQuery.trim() || selectedTags.length);
+  const searchingProjects = searching || favoritesOnly;
+  const browsingProjects = viewMode === "gallery" && (activeWing === "all" || activeWing === "hackathons");
+  const directory = useProjectDirectory(searchingProjects || browsingProjects);
   const matchingEditions = useMemo(() => {
-    if (favoritesOnly) return [];
-    return normalizedQuery ? matchEditionTitle(editions.searchable, normalizedQuery) : editions.featured;
-  }, [editions, normalizedQuery, favoritesOnly]);
+    // Edition headings have no project tags or bookmarks.
+    if (favoritesOnly || selectedTags.length) return [];
+    return searching
+      ? matchEditionTitle(editions.searchable, deferredSearchQuery)
+      : editions.featured;
+  }, [editions, searching, deferredSearchQuery, selectedTags, favoritesOnly]);
   const matchingProjects = useMemo(() => {
-    if (!searchingProjects) return [];
-    const terms = normalizeBuildQuery(normalizedQuery).split(/\s+/).filter(Boolean);
-    return (directory.projects ?? []).filter(project => {
-      const text = [project.name, ...project.tags, project.summary].join(" ").toLowerCase();
-      return (!favoritesOnly || likedIds.includes(project.path)) && terms.every(term => text.includes(term));
-    });
-  }, [searchingProjects, normalizedQuery, favoritesOnly, likedIds, directory.projects]);
+    if (!searchingProjects) return browsingProjects ? directory.projects ?? [] : [];
+    return (directory.projects ?? []).filter(project =>
+      (!favoritesOnly || likedIds.includes(project.path)) &&
+      matchesTags(selectedTags, project.tags) &&
+      matchesKeywords(deferredSearchQuery, [project.name, ...project.tags, project.summary])
+    );
+  }, [searchingProjects, browsingProjects, deferredSearchQuery, selectedTags, favoritesOnly, likedIds, directory.projects]);
 
-  const searchStats = useMemo<SearchTelemetryStats | null>(() => {
-    if (!normalizedQuery) return null;
-
-    const dailyCount = filterDailyCurations(
-      normalizedQuery,
-      dailyCategory,
-      favoritesOnly,
-      likedIds
-    ).length;
-
-    const featuredCount = filterFeaturedCards(
-      normalizedQuery,
-      activeCategory,
-      favoritesOnly,
-      likedIds
-    ).length;
-
+  const searchStats = useMemo<SearchTelemetryStats>(() => {
+    const filters = [favoritesOnly, likedIds, selectedTags] as const;
+    const dailyCount = filterDailyCurations(deferredSearchQuery, dailyCategory, ...filters).length;
+    const featuredCount = filterFeaturedCards(deferredSearchQuery, activeCategory, ...filters).length;
     const hackathonCount = matchingProjects.length + matchingEditions.length;
-
-    const aiCount = filterAIContestCards(
-      normalizedQuery,
-      favoritesOnly,
-      likedIds
-    ).length;
-
-    const sourceCount = filterSources(
-      normalizedQuery,
-      sourceSection,
-      favoritesOnly,
-      likedIds
-    ).length;
-
+    const aiCount = filterAIContestCards(deferredSearchQuery, ...filters).length;
+    const sourceCount = filterSources(deferredSearchQuery, sourceSection, ...filters).length;
     return {
       total: dailyCount + featuredCount + hackathonCount + aiCount + sourceCount,
       dailyCount,
@@ -161,7 +128,8 @@ export function useExhibitionFilters(likedIds: string[], editions: ReturnType<ty
       sourceCount,
     };
   }, [
-    normalizedQuery,
+    deferredSearchQuery,
+    selectedTags,
     activeCategory,
     dailyCategory,
     matchingEditions,
@@ -172,9 +140,15 @@ export function useExhibitionFilters(likedIds: string[], editions: ReturnType<ty
   ]);
 
   const handleToggleTag = useCallback((tag: string) => {
-    setSearchQuery((prev) =>
-      prev.trim().toLowerCase() === tag.trim().toLowerCase() ? "" : tag
+    setSelectedTags(tags => hasTag(tags, tag)
+      ? tags.filter(value => !sameTag(value, tag))
+      : [...tags, tag]
     );
+  }, []);
+
+  const resetSearch = useCallback(() => {
+    setSearchQuery("");
+    setSelectedTags([]);
   }, []);
 
   const handleHeaderNavigate = useCallback(
@@ -213,6 +187,10 @@ export function useExhibitionFilters(likedIds: string[], editions: ReturnType<ty
     setViewMode,
     favoritesOnly,
     setFavoritesOnly,
+    searching,
+    filterQuery,
+    selectedTags,
+    resetSearch,
     searchStats,
     matchingEditions,
     matchingProjects,
