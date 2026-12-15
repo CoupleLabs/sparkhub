@@ -1,0 +1,62 @@
+{
+  "id": "impossible-film-festival-2026",
+  "name": "I’Mpossible Film Festival · The Unfilmable Edition",
+  "kind": "design-award",
+  "date": "2026-12-12",
+  "dateBasis": "results",
+  "location": "线上",
+  "officialUrl": "https://impossiblefilmfest.com/2026/",
+  "galleryUrl": "https://impossiblefilmfest.com/2026/official-selection/",
+  "galleryLabel": "查看官方入选影片（43 部）",
+  "provenance": "主办方于 12 月 12 日公布首届结果：9 部影片获 8 项奖或表彰，其中一项特别表彰由两片共享。这里按类别精选 3 部，不是前三名。片名、导演、奖项和时长据官方作品页；编辑练习基于简介，未核验整片播放、制作流程或海报转载许可。",
+  "projects": [
+    {
+      "slug": "the-loop",
+      "name": "The Loop",
+      "sourceUrl": "https://impossiblefilmfest.com/2026/showcase/the-loop/",
+      "summary": "Bence Peter Szabo 执导，2 分 01 秒。主角每次试图摆脱噩梦，都会被送回起点；同一循环里，环境逐渐变暗、变形。",
+      "takeaway": "画同一构图的三个版本。让角色回到相同位置，每一轮只改变一个环境线索，看看观众能不能不听解说就识别循环与升级。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "循环结构"
+      ],
+      "award": {
+        "label": "AI 实验与概念奖",
+        "url": "https://impossiblefilmfest.com/2026/"
+      }
+    },
+    {
+      "slug": "performance-art",
+      "name": "Performance Art",
+      "sourceUrl": "https://impossiblefilmfest.com/2026/showcase/performance-art/",
+      "summary": "Alex Demilo 执导，1 分 37 秒。这段音乐回忆录取材于 1985 年布宜诺斯艾利斯的一场画廊表演，主办方将它作为独立微电影展示。",
+      "takeaway": "从长作品选一场只有一个核心动作的戏，剪成独立微片。给没看过正片的人看，检验开头是否已经交代地点、人物和动作。",
+      "tags": [
+        "AI 视频",
+        "微电影",
+        "场景剪辑"
+      ],
+      "award": {
+        "label": "AI 微电影奖",
+        "url": "https://impossiblefilmfest.com/2026/"
+      }
+    },
+    {
+      "slug": "labalab",
+      "name": "Labalab",
+      "sourceUrl": "https://impossiblefilmfest.com/2026/showcase/labalab/",
+      "summary": "Alireza Dabbagh 与 Mohammadali Zaresharifi 执导，30 分钟。影片以文献、照片和视觉重构拼接伊朗布什尔一位水手兼诗人的生平片段。",
+      "takeaway": "做历史重构时给素材做两列台账：原始史料和依据史料重构的镜头。先标清一个具体镜头能由哪份资料支持，再决定哪些细节需要注明推演。",
+      "tags": [
+        "AI 视频",
+        "纪录片",
+        "历史重构"
+      ],
+      "award": {
+        "label": "AI 纪录片重构奖",
+        "url": "https://impossiblefilmfest.com/2026/"
+      }
+    }
+  ]
+}
