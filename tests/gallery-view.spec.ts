@@ -93,7 +93,9 @@ for (const width of [390, 1280]) {
     await expect(card.getByRole("link", { name: /原始演示/ })).toHaveAttribute("href", /otaghdb.*demo\.gif$/);
     const search = page.getByRole("textbox", { name: "全馆检索", exact: true });
     await search.fill("Nihongo Quest");
-    await expect(wing.getByRole("link", { name: /原始演示/ })).toHaveAttribute("href", "https://nihongo-quest-six.vercel.app/");
+    const filteredDemo = wing.getByRole("link", { name: /原始演示/ });
+    await expect(filteredDemo).toHaveCount(1);
+    await expect(filteredDemo).toHaveAttribute("href", "https://nihongo-quest-six.vercel.app/");
     await expect(wing.locator("img, iframe")).toHaveCount(0);
     await search.fill("Veil");
     await wing.getByRole("button", { name: "#隐私设计" }).click();

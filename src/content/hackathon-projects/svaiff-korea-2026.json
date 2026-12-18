@@ -1,0 +1,37 @@
+{
+  "id": "svaiff-korea-2026",
+  "name": "SVAIFF KOREA 2026 · 首尔 AI 电影节",
+  "kind": "design-award",
+  "date": "2026-12-17",
+  "location": "韩国首尔 · Gabin Art Hall",
+  "officialUrl": "https://korea.svaiff.com/?lang=en",
+  "galleryUrl": "https://korea.svaiff.com/nominees",
+  "galleryLabel": "查看主办方公布的 49 件候选作品",
+  "provenance": "12 月 17 日是首尔场活动日期。这里从主办方 12 月 14 日公布的 49 件候选作品中选录两部动画，不是完整片单、现场展映名单或排名。核查时主办方结果页未列出对应奖项，因此不标获奖。依据公开作品简介和署名，未验证完整播放；策展手记是练习建议，不是作者制作实录。",
+  "projects": [
+    {
+      "slug": "flown",
+      "name": "Flown（鸡飞蛋打）",
+      "sourceUrl": "https://ai-arts.org/galleries/ai-arts/flown",
+      "summary": "张金库（XJK）编导的无对白动画短片。鸡舍里一只不会下蛋的小鸡反复尝试飞起来。",
+      "takeaway": "把三次起飞画成同一构图，只改变助跑、落点或同伴反应里的一个变量。不写对白，看看观众能否分辨每次失败之后角色学到了什么。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "无对白"
+      ]
+    },
+    {
+      "slug": "whats-your-name",
+      "name": "What's Your Name?",
+      "sourceUrl": "https://artefact-ai-film-festival.com/gallery/6aef37a751243",
+      "summary": "Jinze Guo 编剧、导演并制作的动画短片。转学后的孩子说不出想问的话，熟悉的校园空间随他的紧张变得陌生。",
+      "takeaway": "先画一格正常的走廊，再只拉长视线尽头，让空间替人物表达迟疑。最后切回正常透视，检验观众能否看出人物从想开口到真正发问的转折。",
+      "tags": [
+        "AI 视频",
+        "短片叙事",
+        "主观镜头"
+      ]
+    }
+  ]
+}
