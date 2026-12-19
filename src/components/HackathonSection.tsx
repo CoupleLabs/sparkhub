@@ -49,7 +49,7 @@ export default function HackathonSection({
       {editions.length > 0 ? <ul className="grid gap-3 sm:grid-cols-2">{editions.map(({ id, name, date, endDate, dateBasis, kind, projectCount }) => <li key={id}>
         <Link href={editionCatalogPath(id, kind)} className="block rounded-xl border border-border bg-surface p-5 hover:border-accent">
           <strong className="font-editorial text-xl">{name} <span aria-hidden="true">→</span></strong>
-          <span className="mt-1 block text-sm text-secondary">{kind === "open-call" ? "赛事征集" : kind === "design-award" ? "设计大赛" : "黑客松"} · {kind === "open-call" ? "开放 " : ""}{dateBasis === "results" ? "结果公布 " : ""}<time dateTime={date}>{date}</time>{endDate && <> 至 <time dateTime={endDate}>{endDate}</time></>}{kind !== "open-call" && <> · {projectCount} 件精选作品</>}</span>
+          <span className="mt-1 block text-sm text-secondary">{kind === "open-call" ? "赛事征集" : kind === "design-award" ? "设计大赛" : "黑客松"} · {kind === "open-call" ? "开放 " : ""}{dateBasis === "results" ? "结果公布 " : dateBasis === "shortlist" ? "入围公布 " : ""}<time dateTime={date}>{date}</time>{endDate && <> 至 <time dateTime={endDate}>{endDate}</time></>}{kind !== "open-call" && <> · {projectCount} 件精选作品</>}</span>
         </Link>
       </li>)}</ul> : null}
       {!isGallery && projects.length > 0 && <div>

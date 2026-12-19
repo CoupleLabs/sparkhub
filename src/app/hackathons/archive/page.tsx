@@ -30,7 +30,7 @@ export default function CompetitionArchivePage() {
       <h2 className="font-editorial text-2xl font-bold">{eventYear} 年</h2>
       <ul className="grid gap-3 sm:grid-cols-2">{items.map(item => <li key={item.id}>
         <Link href={editionCatalogPath(item.id, item.kind)} className="block rounded-xl border border-border bg-surface p-4 hover:border-accent">
-          <strong>{item.name}</strong><span className="block text-sm text-secondary">{item.kind === "open-call" ? "征集开放 " : ""}{item.dateBasis === "results" ? "结果公布 " : ""}{item.dateDisplay}{item.kind !== "open-call" && <> · {item.projectCount} 件馆藏</>}</span>
+          <strong>{item.name}</strong><span className="block text-sm text-secondary">{item.kind === "open-call" ? "征集开放 " : ""}{item.dateBasis === "results" ? "结果公布 " : item.dateBasis === "shortlist" ? "入围公布 " : ""}{item.dateDisplay}{item.kind !== "open-call" && <> · {item.projectCount} 件馆藏</>}</span>
         </Link>
       </li>)}</ul>
     </section>)}

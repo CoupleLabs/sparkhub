@@ -1,0 +1,30 @@
+{
+  "id": "1bfs-ai-film-award-2027",
+  "name": "1BFS AI Film Award 2027 · 迪拜短片入围",
+  "kind": "design-award",
+  "date": "2026-12-15",
+  "dateBasis": "shortlist",
+  "location": "阿联酋迪拜 · 线上公开投票",
+  "officialUrl": "https://www.1billionsummit.com/ai-award-2027",
+  "galleryUrl": "https://aifilm.1billionsummit.com/",
+  "galleryLabel": "查看主办方公布的 10 部入围短片",
+  "provenance": "本届名称是 2027，列表日期按主办方赛程的 2026 年 12 月 15 日入围与投票阶段，非峰会日期。12 月 17 日 WAM 公布片单。公开投票截止于迪拜时间 12 月 22 日 23:59，前五拟于 2027 年 1 月 6 日放映，大奖拟在 1 月 8–10 日峰会揭晓。本站选录两部，不标总评名次或获奖；核对了创作者链接与署名，未核验完整播放，也不转载剧照。",
+  "projects": [
+    {
+      "slug": "outside-the-gate",
+      "name": "Outside The Gate",
+      "sourceUrl": "https://www.youtube.com/watch?v=2Fv7ZxP8xZc",
+      "summary": "参赛署名蔡珊妮（Shanni Cai）。短片以西周衰落作为虚构隐喻，映照一位横店演员面对 AI 变化时的选择，不是历史纪录片。",
+      "takeaway": "两条时间线都安排一次角色被拒之门外，先用门的位置和开合方向连起场景，不加字幕解释，再请观众复述现代角色遇到的困境，检查隐喻有没有取代人物故事。",
+      "tags": ["AI 视频", "短片叙事", "历史隐喻"]
+    },
+    {
+      "slug": "maquette",
+      "name": "Maquette",
+      "sourceUrl": "https://player.vimeo.com/video/1252471395?h=a7b502a94b",
+      "summary": "George Freund 的奇幻短片。Nora 在选择要不要踏入一段人生前，可以先观看那段人生的缩影。",
+      "takeaway": "用一件重复出现的道具连接现实和缩影，每次只改变它的大小或位置。先剪一个不配旁白的短段落，检验观众能否认出层级切换，并说清主角最后在选什么。",
+      "tags": ["AI 视频", "短片叙事", "非线性叙事"]
+    }
+  ]
+}

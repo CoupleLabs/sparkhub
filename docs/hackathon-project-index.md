@@ -52,3 +52,7 @@ TUM 的结果文章同时给出多个项目的独立简介和奖项。主办方�
 ### 尚在征集的比赛
 
 有主办方规则、开放与截止时间但没有赛果时，使用 `kind: "open-call"`。索引卡片直接打开详情，不生成空作品 Feed，也不计入馆藏作品数。`date` 是征集开放日；带时区的截止时刻和各报名方向放在 `call` 下。中国—欧盟电影节条目以 [中英文官方公告](https://www.eucnff.com/ai-cinema/call-for-entries/) 为据；电影报名链接和产业创新申报链接分开，提交前的展映授权紧邻电影入口。
+
+### 1BFS AI Film Award 2027：入围与赛果不同
+
+[主办方投票片单](https://aifilm.1billionsummit.com/)和 [WAM 12 月 17 日片单报道](https://www.wam.ae/en/article/c3spu3l-billion-followers-summit-announces-shortlisted)交叉核对。按官方赛程的 2026 年 12 月 15 日入围与投票阶段建档；保留 2027 届次，主站按实质阶段日期归入 2026。新增 `dateBasis: "shortlist"`，活动首页、归档、详情与 Feed 明确显示「入围公布」，不显示「举办」或「结果公布」；原有日期口径不变。只精选两部，完整 10 部链接主办方。作品原链分别核对 YouTube oEmbed 标题与 Vimeo 页面；未确认全片播放，不嵌入媒体或转载剧照。

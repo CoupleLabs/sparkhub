@@ -23,7 +23,7 @@ export interface ProjectEdition {
   name: string;
   date: string;
   endDate?: string;
-  dateBasis?: "results";
+  dateBasis?: "results" | "shortlist";
   kind?: "design-award" | "open-call";
   call?: {
     deadline: string;

@@ -18,8 +18,8 @@ export function validateEdition(input) {
   if (!ownKeys(input, ["id", "name", "date", "endDate", "dateBasis", "kind", "location", "officialUrl", "galleryUrl", "galleryLabel", "provenance", "projects"]) ||
     !isId(input.id) || !text(input.name, 150) || !text(input.location, 160) ||
     !date(input.date) ||
-    (input.kind !== undefined && input.kind !== "design-award") || (input.dateBasis !== undefined && input.dateBasis !== "results") ||
-    (input.endDate !== undefined && (!date(input.endDate) || input.endDate < input.date || input.dateBasis === "results")) || !https(input.officialUrl) || !https(input.galleryUrl) ||
+    (input.kind !== undefined && input.kind !== "design-award") || (input.dateBasis !== undefined && !["results", "shortlist"].includes(input.dateBasis)) ||
+    (input.endDate !== undefined && (!date(input.endDate) || input.endDate < input.date || input.dateBasis !== undefined)) || !https(input.officialUrl) || !https(input.galleryUrl) ||
     (input.galleryLabel !== undefined && !text(input.galleryLabel, 100)) || !text(input.provenance, 500) || !Array.isArray(input.projects) || !input.projects.length || input.projects.length > 1000) {
     throw new Error("Invalid edition metadata or project count");
   }

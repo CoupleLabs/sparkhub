@@ -39,7 +39,7 @@ export default async function EditionFeed({ params }: Props) {
       <div>
         <p className={styles.eyebrow}>{edition?.kind === "design-award" ? "设计大赛" : "黑客松"} · {event.location}</p>
         <h1 className="font-editorial">{event.name}</h1>
-        <p className={styles.dates}>{edition?.kind === "design-award" ? "设计大赛" : "黑客松"} · {edition?.dateBasis === "results" ? "结果公布 " : "举办 "}<time dateTime={date}>{date}</time>{end && <> 至 <time dateTime={end}>{end}</time></>}</p>
+        <p className={styles.dates}>{edition?.kind === "design-award" ? "设计大赛" : "黑客松"} · {edition?.dateBasis === "results" ? "结果公布 " : edition?.dateBasis === "shortlist" ? "入围公布 " : "举办 "}<time dateTime={date}>{date}</time>{end && <> 至 <time dateTime={end}>{end}</time></>}</p>
       </div>
       <div className={styles.editionNote}>
         <p>{edition?.provenance ?? archive?.description}</p>

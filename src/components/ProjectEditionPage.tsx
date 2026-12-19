@@ -39,12 +39,12 @@ export default function ProjectEditionPage({ edition }: { edition: ProjectEditio
         <ThemeToggleButton />
       </nav>
       <header className="space-y-3 border-b border-border pb-6">
-        <p className="text-sm text-secondary">{edition.kind === "design-award" ? "设计大赛" : "黑客松"} · {edition.dateBasis === "results" ? "结果公布 " : "举办 "}<time dateTime={edition.date}>{edition.date}</time>{edition.endDate && <> 至 <time dateTime={edition.endDate}>{edition.endDate}</time></>} · {edition.location}</p>
+        <p className="text-sm text-secondary">{edition.kind === "design-award" ? "设计大赛" : "黑客松"} · {edition.dateBasis === "results" ? "结果公布 " : edition.dateBasis === "shortlist" ? "入围公布 " : "举办 "}<time dateTime={edition.date}>{edition.date}</time>{edition.endDate && <> 至 <time dateTime={edition.endDate}>{edition.endDate}</time></>} · {edition.location}</p>
         <h1 className="font-editorial text-3xl font-bold sm:text-5xl">{edition.name}</h1>
         <p className="text-sm leading-relaxed text-secondary">这里是已核验的精选作品，不是完整排名。{edition.kind !== "design-award" && "参赛作品不代表已商用。"}{edition.provenance}</p>
         <div className="flex flex-wrap gap-5 text-sm">
           <Link className="font-semibold text-accent hover:underline" href={editionFeedPath(edition.id)}>浏览本届作品 Feed →</Link>
-          <a className="underline underline-offset-4" href={edition.officialUrl}>{edition.dateBasis === "results" ? "主办方资料" : "主办方活动页"} ↗</a>
+          <a className="underline underline-offset-4" href={edition.officialUrl}>{edition.dateBasis ? "主办方资料" : "主办方活动页"} ↗</a>
           <a className="underline underline-offset-4" href={edition.galleryUrl}>{edition.galleryLabel ?? "查看官方完整展廊"} ↗</a>
         </div>
       </header>
